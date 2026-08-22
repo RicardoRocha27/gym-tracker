@@ -1,0 +1,67 @@
+/* Gym Tracker palette: near-black ground, card strata, one lime accent.
+   Loaded after shadcn's index.css so these roles win.
+
+   Tokens stay purely visual. Product meanings (sync states, PR badges) map onto
+   the semantic roles below from core/ or a slice -- naming a token --sync-offline
+   would put product knowledge in L0.
+
+   :root.dark rather than .dark: this file is inlined before shadcn's own .dark block,
+   so it needs the extra specificity to win instead of relying on source order. */
+
+:root.dark {
+  --background: oklch(0.145 0.005 95);
+  --foreground: oklch(0.97 0.004 95);
+
+  --card: oklch(0.205 0.006 95);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.225 0.006 95);
+  --popover-foreground: var(--foreground);
+
+  --muted: oklch(0.268 0.007 95);
+  --muted-foreground: oklch(0.652 0.008 95);
+
+  /* The lime. One primary action and one "now" indicator per screen -- it stops
+     meaning anything if it marks everything. Text on it is always near-black. */
+  --primary: oklch(0.9 0.208 124);
+  --primary-foreground: oklch(0.19 0.02 124);
+
+  --secondary: oklch(0.268 0.007 95);
+  --secondary-foreground: var(--foreground);
+  --accent: oklch(0.298 0.008 95);
+  --accent-foreground: var(--foreground);
+
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.9 0.208 124 / 45%);
+
+  --destructive: oklch(0.62 0.19 26);
+  --destructive-foreground: oklch(0.98 0.01 95);
+  --success: oklch(0.75 0.16 150);
+  --warning: oklch(0.8 0.15 78);
+  --info: oklch(0.72 0.11 235);
+
+  /* Charts: one hue, stepped down in lightness -- the mockups' "today" bar reads
+     as bright lime against dim olive siblings. */
+  --chart-1: oklch(0.9 0.208 124);
+  --chart-2: oklch(0.72 0.155 124);
+  --chart-3: oklch(0.58 0.12 124);
+  --chart-4: oklch(0.45 0.088 124);
+  --chart-5: oklch(0.35 0.06 124);
+
+  --sidebar: oklch(0.175 0.005 95);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.268 0.007 95);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: var(--ring);
+
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+}
