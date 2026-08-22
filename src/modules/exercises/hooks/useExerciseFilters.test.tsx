@@ -20,6 +20,7 @@ describe('useExerciseFilters', () => {
       muscleGroup: 'arms',
       equipment: null,
       category: 'strength',
+      favouritesOnly: false,
     })
     expect(result.current.isFiltered).toBe(true)
   })
@@ -57,6 +58,18 @@ describe('useExerciseFilters', () => {
     expect(result.current.isFiltered).toBe(false)
   })
 
+  it('reads the favourites flag out of the URL', () => {
+    expect(render('/exercises?fav=true').result.current.filters.favouritesOnly).toBe(true)
+    expect(render('/exercises').result.current.filters.favouritesOnly).toBe(false)
+  })
+
+  it('drops the favourites param when switched off, rather than writing fav=false', async () => {
+    const { result } = render('/exercises?fav=true')
+    await change(() => result.current.setFilters({ favouritesOnly: false }))
+    expect(result.current.filters.favouritesOnly).toBe(false)
+    expect(result.current.isFiltered).toBe(false)
+  })
+
   it('clears everything at once', async () => {
     const { result } = render('/exercises?q=squat&muscle=legs&category=strength')
     await change(() => result.current.clear())
@@ -65,6 +78,7 @@ describe('useExerciseFilters', () => {
       muscleGroup: null,
       equipment: null,
       category: null,
+      favouritesOnly: false,
     })
     expect(result.current.isFiltered).toBe(false)
   })

@@ -26,19 +26,12 @@ describe('useIncrementalReveal', () => {
     expect(result.current.hasMore).toBe(false)
   })
 
-  it('reveals everything at once when asked', () => {
-    const { result } = renderHook(() => useIncrementalReveal(873, 24))
-    act(() => result.current.revealAll())
-    expect(result.current.count).toBe(873)
-    expect(result.current.hasMore).toBe(false)
-  })
-
   it('starts over when the list changes, so a new filter does not inherit a long reveal', () => {
     const { result, rerender } = renderHook(({ total }) => useIncrementalReveal(total, 24), {
       initialProps: { total: 873 },
     })
-    act(() => result.current.revealAll())
-    expect(result.current.count).toBe(873)
+    act(() => result.current.revealMore())
+    expect(result.current.count).toBe(48)
 
     rerender({ total: 40 })
     expect(result.current.count).toBe(24)

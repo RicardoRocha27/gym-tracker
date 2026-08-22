@@ -74,6 +74,29 @@ describe('fetchExercises', () => {
     expect(arg('eq')).toEqual(['equipment', 'dumbbell'])
   })
 
+  it('embeds favourites as a left join by default, so every exercise still comes back', async () => {
+    await fetchExercises(emptyFilters)
+    expect(String(arg('select'))).toContain('exercise_favourites(user_id)')
+  })
+
+  it('switches to an inner join for favourites only, which is what filters them', async () => {
+    await fetchExercises({ ...emptyFilters, favouritesOnly: true })
+    expect(String(arg('select'))).toContain('exercise_favourites!inner(user_id)')
+  })
+
+  it('collapses the embed to a boolean so nothing downstream deals in join rows', async () => {
+    response = {
+      data: [
+        { id: 'a', name: 'A', exercise_favourites: [{ user_id: 'u1' }] },
+        { id: 'b', name: 'B', exercise_favourites: [] },
+      ],
+      error: null,
+    }
+    const rows = await fetchExercises(emptyFilters)
+    expect(rows.map((r) => r.is_favourite)).toEqual([true, false])
+    expect(rows[0]).not.toHaveProperty('exercise_favourites')
+  })
+
   it('orders by name, which is what makes the letter headings contiguous', async () => {
     await fetchExercises(emptyFilters)
     expect(arg('order')).toEqual(['name'])

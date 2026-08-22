@@ -15,13 +15,14 @@ export type ExerciseListItem = Pick<
   | 'tracking_format'
   | 'level'
   | 'owner_id'
->
+> & { is_favourite: boolean }
 
 export type ExerciseFilters = {
   search: string
   muscleGroup: MuscleGroup | null
   equipment: string | null
   category: ExerciseCategory | null
+  favouritesOnly: boolean
 }
 
 export const emptyFilters: ExerciseFilters = {
@@ -29,7 +30,24 @@ export const emptyFilters: ExerciseFilters = {
   muscleGroup: null,
   equipment: null,
   category: null,
+  favouritesOnly: false,
 }
 
-export const LIST_COLUMNS =
+const BASE_COLUMNS =
   'id, name, category, equipment, primary_muscles, images, tracking_format, level, owner_id'
+
+/**
+ * Favourites are embedded rather than fetched separately and merged in the browser: one
+ * request, one cache entry, and the join happens where there is an index. RLS restricts the
+ * embedded rows to the current user, so the array is empty or holds exactly their row --
+ * which is the whole of `is_favourite`.
+ *
+ * `!inner` turns the embed into an inner join, which is how a favourites-only filter is
+ * expressed; a left join would return every exercise with an empty array.
+ */
+export function listColumns(favouritesOnly: boolean) {
+  const join = favouritesOnly
+    ? 'exercise_favourites!inner(user_id)'
+    : 'exercise_favourites(user_id)'
+  return `${BASE_COLUMNS}, ${join}`
+}

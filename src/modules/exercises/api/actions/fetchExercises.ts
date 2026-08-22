@@ -1,7 +1,16 @@
 import { supabase } from '@/core/api/supabase'
 import { escapeLikePattern } from '../../utils/escapeLikePattern'
 import { muscleGroups } from '../../utils/muscleGroups'
-import { type ExerciseFilters, type ExerciseListItem, LIST_COLUMNS } from '../types'
+import { type ExerciseFilters, type ExerciseListItem, listColumns } from '../types'
+
+/**
+ * The select string is built at runtime, which defeats supabase-js's type inference -- it
+ * parses only literal selects. Stating the row shape here is the one cast that buys back,
+ * and it is checked against ExerciseListItem by the Omit.
+ */
+type FavouriteJoinRow = Omit<ExerciseListItem, 'is_favourite'> & {
+  exercise_favourites: { user_id: string }[] | null
+}
 
 /**
  * Filtering runs in Postgres -- the trigram index on name is what makes search cheap.
@@ -11,7 +20,7 @@ import { type ExerciseFilters, type ExerciseListItem, LIST_COLUMNS } from '../ty
  * raw. How much of it reaches the DOM is a rendering concern, handled by the page.
  */
 export async function fetchExercises(filters: ExerciseFilters) {
-  let query = supabase.from('exercises').select(LIST_COLUMNS)
+  let query = supabase.from('exercises').select(listColumns(filters.favouritesOnly))
 
   const search = filters.search.trim()
   if (search) query = query.ilike('name', `%${escapeLikePattern(search)}%`)
@@ -26,5 +35,12 @@ export async function fetchExercises(filters: ExerciseFilters) {
   // contiguous.
   const { data, error } = await query.order('name')
   if (error) throw error
-  return (data ?? []) as ExerciseListItem[]
+
+  // The embed's only job is presence: collapse it so nothing downstream deals in join rows.
+  return ((data ?? []) as unknown as FavouriteJoinRow[]).map(
+    ({ exercise_favourites, ...exercise }) => ({
+      ...exercise,
+      is_favourite: (exercise_favourites ?? []).length > 0,
+    }),
+  )
 }

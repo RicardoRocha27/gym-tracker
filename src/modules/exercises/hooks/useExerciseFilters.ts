@@ -1,4 +1,4 @@
-import { parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs'
+import { parseAsBoolean, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs'
 import { useCallback, useMemo } from 'react'
 import type { ExerciseCategory, ExerciseFilters } from '../api/types'
 import { muscleGroupNames } from '../utils/muscleGroups'
@@ -20,6 +20,7 @@ const parsers = {
   muscle: parseAsStringLiteral(muscleGroupNames),
   equipment: parseAsString,
   category: parseAsStringLiteral(CATEGORIES),
+  fav: parseAsBoolean.withDefault(false),
 }
 
 /**
@@ -38,6 +39,7 @@ export function useExerciseFilters() {
       muscleGroup: query.muscle,
       equipment: query.equipment,
       category: query.category,
+      favouritesOnly: query.fav,
     }),
     [query],
   )
@@ -49,6 +51,7 @@ export function useExerciseFilters() {
         ...('muscleGroup' in patch ? { muscle: patch.muscleGroup } : {}),
         ...('equipment' in patch ? { equipment: patch.equipment } : {}),
         ...('category' in patch ? { category: patch.category } : {}),
+        ...('favouritesOnly' in patch ? { fav: patch.favouritesOnly || null } : {}),
       })
     },
     [setQuery],
@@ -61,7 +64,8 @@ export function useExerciseFilters() {
     filters.search !== '' ||
     filters.muscleGroup !== null ||
     filters.equipment !== null ||
-    filters.category !== null
+    filters.category !== null ||
+    filters.favouritesOnly
 
   return { filters, setFilters, clear, isFiltered }
 }

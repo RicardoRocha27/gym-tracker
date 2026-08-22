@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import type { ExerciseListItem } from '../api/types'
 import { exerciseImageUrl } from '../utils/images'
+import { FavouriteButton } from './FavouriteButton'
 
 export function ExerciseCard({ exercise }: { exercise: ExerciseListItem }) {
   const { t } = useTranslation('exercises')
@@ -22,6 +23,12 @@ export function ExerciseCard({ exercise }: { exercise: ExerciseListItem }) {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+
+        <FavouriteButton
+          exerciseId={exercise.id}
+          isFavourite={exercise.is_favourite}
+          className="absolute top-3 right-3"
+        />
 
         <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4">
           <div className="flex flex-wrap gap-1.5">

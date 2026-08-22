@@ -1,0 +1,59 @@
+import type { ReactNode } from 'react'
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/vendor/drawer'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/vendor/popover'
+import { useIsMobile } from '@/lib/hooks/use-mobile'
+
+/**
+ * A bottom drawer on phones, a popover on wide screens. Product-blind: it knows nothing
+ * about what is being filtered.
+ *
+ * Two components rather than one styled both ways, because they are not the same
+ * interaction -- a drawer is dragged and dismissed by swipe, a popover closes on outside
+ * click and is anchored to its trigger. Sharing one implementation would mean losing one of
+ * those behaviours.
+ */
+export function ResponsiveFilterPanel({
+  trigger,
+  title,
+  children,
+  open,
+  onOpenChange,
+}: {
+  trigger: ReactNode
+  title: string
+  children: ReactNode
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
+  const isMobile = useIsMobile()
+
+  if (isMobile) {
+    return (
+      <Drawer open={open} onOpenChange={onOpenChange}>
+        <DrawerTrigger asChild>{trigger}</DrawerTrigger>
+        <DrawerContent>
+          <DrawerHeader className="text-left">
+            <DrawerTitle>{title}</DrawerTitle>
+          </DrawerHeader>
+          <div className="max-h-[65dvh] overflow-y-auto px-4 pb-8">{children}</div>
+        </DrawerContent>
+      </Drawer>
+    )
+  }
+
+  return (
+    <Popover open={open} onOpenChange={onOpenChange}>
+      <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+      <PopoverContent align="end" className="w-80 p-4">
+        <p className="mb-3 text-sm font-semibold">{title}</p>
+        {children}
+      </PopoverContent>
+    </Popover>
+  )
+}

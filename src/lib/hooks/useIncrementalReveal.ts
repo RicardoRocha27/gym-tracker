@@ -18,7 +18,5 @@ export function useIncrementalReveal(total: number, step: number) {
     [step, total],
   )
 
-  const revealAll = useCallback(() => setCount(total), [total])
-
-  return { count: Math.min(count, total), hasMore: count < total, revealMore, revealAll }
+  return { count: Math.min(count, total), hasMore: count < total, revealMore }
 }
