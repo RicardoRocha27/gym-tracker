@@ -4679,7 +4679,7 @@
   {
     "slug": "Clean",
     "name": "Clean",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -4715,7 +4715,7 @@
   {
     "slug": "Clean_and_Jerk",
     "name": "Clean and Jerk",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "expert",
     "mechanic": "compound",
@@ -4793,7 +4793,7 @@
   {
     "slug": "Clean_Deadlift",
     "name": "Clean Deadlift",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "beginner",
     "mechanic": "compound",
@@ -4825,7 +4825,7 @@
   {
     "slug": "Clean_from_Blocks",
     "name": "Clean from Blocks",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -4857,7 +4857,7 @@
   {
     "slug": "Clean_Pull",
     "name": "Clean Pull",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -4888,7 +4888,7 @@
   {
     "slug": "Clean_Shrug",
     "name": "Clean Shrug",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "beginner",
     "mechanic": "compound",
@@ -8114,7 +8114,7 @@
   {
     "slug": "Frankenstein_Squat",
     "name": "Frankenstein Squat",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -9061,7 +9061,7 @@
   {
     "slug": "Hang_Clean",
     "name": "Hang Clean",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -9094,7 +9094,7 @@
   {
     "slug": "Hang_Clean_-_Below_the_Knees",
     "name": "Hang Clean - Below the Knees",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -9128,7 +9128,7 @@
   {
     "slug": "Hang_Snatch",
     "name": "Hang Snatch",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "expert",
     "mechanic": "compound",
@@ -9163,7 +9163,7 @@
   {
     "slug": "Hang_Snatch_-_Below_Knees",
     "name": "Hang Snatch - Below Knees",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "expert",
     "mechanic": "compound",
@@ -9281,7 +9281,7 @@
   {
     "slug": "Heaving_Snatch_Balance",
     "name": "Heaving Snatch Balance",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -10591,7 +10591,7 @@
   {
     "slug": "Jerk_Balance",
     "name": "Jerk Balance",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -10621,7 +10621,7 @@
   {
     "slug": "Jerk_Dip_Squat",
     "name": "Jerk Dip Squat",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -11491,7 +11491,7 @@
   {
     "slug": "Kneeling_Jump_Squat",
     "name": "Kneeling Jump Squat",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "expert",
     "mechanic": "compound",
@@ -13524,7 +13524,7 @@
   {
     "slug": "Muscle_Snatch",
     "name": "Muscle Snatch",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -13826,7 +13826,7 @@
   {
     "slug": "Olympic_Squat",
     "name": "Olympic Squat",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -15073,7 +15073,7 @@
   {
     "slug": "Overhead_Squat",
     "name": "Overhead Squat",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "expert",
     "mechanic": "compound",
@@ -15812,7 +15812,7 @@
   {
     "slug": "Power_Clean_from_Blocks",
     "name": "Power Clean from Blocks",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -15841,7 +15841,7 @@
   {
     "slug": "Power_Jerk",
     "name": "Power Jerk",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "expert",
     "mechanic": "compound",
@@ -15902,7 +15902,7 @@
   {
     "slug": "Power_Snatch",
     "name": "Power Snatch",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "expert",
     "mechanic": "compound",
@@ -15937,7 +15937,7 @@
   {
     "slug": "Power_Snatch_from_Blocks",
     "name": "Power Snatch from Blocks",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -16205,7 +16205,7 @@
   {
     "slug": "Push_Press",
     "name": "Push Press",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "expert",
     "mechanic": "compound",
@@ -16229,7 +16229,7 @@
   {
     "slug": "Push_Press_-_Behind_the_Neck",
     "name": "Push Press - Behind the Neck",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -16569,7 +16569,7 @@
   {
     "slug": "Rack_Delivery",
     "name": "Rack Delivery",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -17490,7 +17490,7 @@
   {
     "slug": "Romanian_Deadlift_from_Deficit",
     "name": "Romanian Deadlift from Deficit",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -20639,7 +20639,7 @@
   {
     "slug": "Snatch",
     "name": "Snatch",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -20676,7 +20676,7 @@
   {
     "slug": "Snatch_Balance",
     "name": "Snatch Balance",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -20708,7 +20708,7 @@
   {
     "slug": "Snatch_Deadlift",
     "name": "Snatch Deadlift",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -20740,7 +20740,7 @@
   {
     "slug": "Snatch_from_Blocks",
     "name": "Snatch from Blocks",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "expert",
     "mechanic": "compound",
@@ -20808,7 +20808,7 @@
   {
     "slug": "Snatch_Shrug",
     "name": "Snatch Shrug",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -21043,7 +21043,7 @@
   {
     "slug": "Split_Clean",
     "name": "Split Clean",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -21079,7 +21079,7 @@
   {
     "slug": "Split_Jerk",
     "name": "Split Jerk",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",
@@ -21141,7 +21141,7 @@
   {
     "slug": "Split_Snatch",
     "name": "Split Snatch",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "expert",
     "mechanic": "compound",
@@ -24707,7 +24707,7 @@
   {
     "slug": "Wide_Stance_Stiff_Legs",
     "name": "Wide Stance Stiff Legs",
-    "category": "olympic weightlifting",
+    "category": "olympic_weightlifting",
     "equipment": "barbell",
     "level": "intermediate",
     "mechanic": "compound",

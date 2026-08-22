@@ -10,6 +10,10 @@ something not yet classified. `modules/shared` is banned outright.
 **No sibling imports.** Generated per-slice by `scripts/gen-layer-rules.mjs` into
 `biome.json`; `pnpm layers` regenerates, `pnpm layers:check` fails on drift.
 
+Its components are markup and its logic is in hooks -- the same rule as
+`components/`, see that README. Its user-facing strings live in `<slice>/i18n/` and are
+registered from `app/i18n.ts`.
+
 A slice starts as **one file** and earns its folders. Do not scaffold `api/`, `hooks/`,
 `components/` up front — that teaches people the structure is a form to fill in. No
 `index.ts` barrel either: a slice's only consumer is `app/`, so there is nothing to hide

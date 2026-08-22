@@ -1,0 +1,13 @@
+{
+  "product": "Gym Tracker",
+  "headline": "Progress you can prove.",
+  "pitch": "Every set on record, every lift compared. No more guessing whether you're actually getting stronger.",
+  "continueWithGoogle": "Continue with Google",
+  "openingGoogle": "Opening Google…",
+  "genericError": "Could not reach Google. Try again.",
+  "loading": "Loading",
+  "signOut": "Sign out",
+  "signedInAs": "Signed in as {{email}}",
+  "signInHint": "One tap. No passwords.",
+  "terms": "Your workout data is private and belongs to you."
+}

@@ -1,0 +1,10 @@
+import { authMessages } from '@/core/auth/i18n'
+import { initI18n } from '@/core/i18n/config'
+import { navigationMessages } from '@/core/navigation/i18n'
+
+// app/ is the only layer allowed to know every feature, so the namespace list lives here.
+// A new slice adds one line; core/i18n never learns any feature's name.
+export const i18nReady = initI18n({
+  auth: authMessages,
+  navigation: navigationMessages,
+})

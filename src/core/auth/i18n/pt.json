@@ -1,0 +1,13 @@
+{
+  "product": "Gym Tracker",
+  "headline": "Progresso que se prova.",
+  "pitch": "Cada série registada, cada exercício comparado. Sem adivinhar se está realmente a ficar mais forte.",
+  "continueWithGoogle": "Continuar com Google",
+  "openingGoogle": "A abrir o Google…",
+  "genericError": "Não foi possível contactar o Google. Tente novamente.",
+  "loading": "A carregar",
+  "signOut": "Terminar sessão",
+  "signedInAs": "Sessão iniciada como {{email}}",
+  "signInHint": "Um toque. Sem passwords.",
+  "terms": "Os seus dados de treino são privados e pertencem-lhe."
+}

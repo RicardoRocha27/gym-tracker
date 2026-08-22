@@ -16,11 +16,28 @@ Gate additions on **all three**, not one:
 Group by concern, one folder each, never `core/hooks/` or `core/utils/` — kind-grouping
 here is how the junk drawer starts. Planned concerns, in dependency order:
 
-`config` → `api` → `auth` → `db` → `sync` → `prefs` → `navigation`
+`config` → `api` → `i18n` → `auth` → `db` → `sync` → `prefs` → `navigation`
+
+A concern keeps everything about itself together, and grows the same folders a slice does
+once it has earned them -- `auth/` currently has `components/`, `hooks/` and `i18n/`
+alongside its provider and actions. Three levels (`core/<concern>/<kind>/`) is the same
+depth limit slices get.
 
 Keep that a shallow DAG. Same-layer imports are allowed (`api` needs `auth` for a
 token), which is why `suspicious/noImportCycles` is scoped to this layer — core has no
 structural defence against cycles the way slices do, and it is where a cycle hurts most.
+
+## Translations belong to the concern that uses them
+
+`core/i18n` holds the *setup* and nothing else. Each concern owns its own messages under
+`<concern>/i18n/` and exports them; `app/i18n.ts` is what hands the namespaces over,
+because `core/` may not import a slice and so must never hold the list of them. A new
+slice adds one line there and `core/i18n` never learns any feature's name.
+
+Every string is namespaced -- `defaultNS` is off deliberately, so a lookup that forgets
+its namespace fails loudly instead of resolving somewhere surprising. Keys are typed
+through the module augmentation in `app/i18next.d.ts`, which sits in `app/` for the same
+reason the runtime list does.
 
 `components/` may never import `core/`. That asymmetry is what keeps the pair acyclic,
 and it is why generic utilities live in `lib/` rather than here.

@@ -1,0 +1,27 @@
+import { createBrowserRouter } from 'react-router'
+import { RequireAuth } from '@/core/auth/components/RequireAuth'
+import { SignInPage } from '@/core/auth/components/SignInPage'
+import { AppShell } from '@/core/navigation/components/AppShell'
+import { paths } from '@/core/navigation/routes'
+import { Placeholder } from './Placeholder'
+
+// The route-to-slice mapping lives here and nowhere else. These placeholders become slice
+// components as each slice is built; the paths stay put.
+export const router = createBrowserRouter([
+  { path: paths.signIn, element: <SignInPage /> },
+  {
+    element: <RequireAuth />,
+    children: [
+      {
+        element: <AppShell />,
+        children: [
+          { path: paths.home, element: <Placeholder titleKey="home" /> },
+          { path: paths.routines, element: <Placeholder titleKey="routines" /> },
+          { path: paths.exercises, element: <Placeholder titleKey="exercises" /> },
+          { path: paths.progress, element: <Placeholder titleKey="progress" /> },
+          { path: paths.profile, element: <Placeholder titleKey="profile" /> },
+        ],
+      },
+    ],
+  },
+])

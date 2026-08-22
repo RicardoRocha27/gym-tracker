@@ -15,7 +15,33 @@ counts, no heart rate.
 | `pnpm check` | The full gate: layer rules → lint + format → types → tests |
 | `pnpm fix` | Apply every safe lint and format fix |
 | `pnpm layers` | Regenerate the per-slice import rules in `biome.json` |
-| `pnpm seed:exercises` | Rebuild `data/exercises.seed.json` from free-exercise-db |
+| `pnpm dev:docker` | Dev server against the local Docker Supabase |
+| `pnpm db:reset` | Recreate the local database and replay every migration |
+| `pnpm db:push` | Apply migrations to the linked hosted project |
+| `pnpm gen:types` | Regenerate `src/generated/database.types.ts` from the hosted schema |
+| `pnpm seed:exercises` | Rebuild the catalogue seed and its migration from free-exercise-db |
+
+## Two databases, one set of migrations
+
+`supabase/migrations/` drives both, which is what keeps them honest.
+
+| | hosted project | local Docker stack |
+|---|---|---|
+| Used by | `pnpm dev`, `pnpm build`, deploys | `pnpm dev:docker` |
+| Env file | `.env.local` | `.env.docker.local` |
+| Google sign-in | works | **does not** -- no OAuth provider configured |
+| Good for | anything touching auth, and day-to-day work | proving a migration before it reaches real data |
+
+So the default is the hosted project: Google is the only way in, so local dev without it
+cannot get past the sign-in screen. Docker earns its keep for schema work -- `pnpm
+db:reset` replays every migration from scratch in seconds, which is how the catalogue's
+category-enum mismatch was caught before it ever ran against real data -- and later for
+exercising the offline sync queue without polluting real history.
+
+Copy `.env.example` for the shape of both files. Vite gives `.env.<mode>.local` priority
+over `.env.local`, which is the whole mechanism behind the override; putting the hosted
+values in `.env.local` rather than `.env.development.local` is deliberate, so that
+`pnpm build` and `pnpm preview` resolve them too.
 
 ## Architecture
 
@@ -54,11 +80,31 @@ The load-bearing property: the bands do not grow when you add features. A new fe
 adds a folder to `modules/` and touches nothing below. If `core/` grows with the feature
 count, a boundary was drawn in the wrong place.
 
+## Two conventions worth knowing before writing a component
+
+**Components are markup; logic lives in hooks.** No `useState`, `useEffect` or async
+handlers in a component -- it calls a hook and renders what comes back. Reading state is
+markup; owning it is not.
+
+**Every hook we own has a sibling test.** Behaviour-only -- what the hook does, not how.
+`src/test/every-hook-is-tested.test.ts` enforces the pairing, so an untested hook fails the
+suite by name rather than by anyone noticing in review. Vendored code is exempt; we do not
+own its shape.
+
+**Every user-facing string is translated, namespaced by the concern that owns it.**
+`core/i18n` holds only the setup; `core/auth/i18n/` holds auth's messages, and
+`app/i18n.ts` is the single place that knows the full namespace list -- necessarily, since
+`core/` may not import a slice. `en` and `pt` both ship, and a test fails if a key exists
+in one and not the other. Keys are **typed**: `src/app/i18next.d.ts` augments i18next's
+`CustomTypeOptions` from the English bundles, so `t('headlineTypo')` is a compile error
+rather than a string that silently renders its own key. Components in `components/` take already-translated strings as
+props, because that layer is product-blind and cannot reach i18n at all.
+
 ## Stack
 
 React 19 + TypeScript + Vite · Tailwind v4 + shadcn/ui (Radix, Nova preset) · React
 Router · TanStack Query · Dexie (IndexedDB) · Supabase (Google auth + Postgres + RLS) ·
-Recharts · Biome (lint + format) · Vitest.
+Recharts · i18next + react-i18next · Biome (lint + format) · Vitest.
 
 ## Local-first, in one paragraph
 

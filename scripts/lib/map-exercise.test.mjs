@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { defaultRestSeconds, isUnilateral, mapExercise, trackingFormat } from './map-exercise.mjs'
+import {
+  categoryEnum,
+  defaultRestSeconds,
+  isUnilateral,
+  mapExercise,
+  trackingFormat,
+} from './map-exercise.mjs'
 
 describe('trackingFormat', () => {
   it('logs loaded strength work as weight and reps', () => {
@@ -57,6 +63,16 @@ describe('isUnilateral', () => {
 
   it('leaves bilateral lifts alone', () => {
     expect(isUnilateral({ name: 'Barbell Bench Press' })).toBe(false)
+  })
+})
+
+describe('categoryEnum', () => {
+  it('snake_cases multi-word categories to match the enum', () => {
+    expect(categoryEnum({ category: 'olympic weightlifting' })).toBe('olympic_weightlifting')
+  })
+
+  it('leaves single-word categories alone', () => {
+    expect(categoryEnum({ category: 'strength' })).toBe('strength')
   })
 })
 

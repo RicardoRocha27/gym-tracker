@@ -36,11 +36,17 @@ export function isUnilateral({ name }) {
   return UNILATERAL_HINTS.test(name)
 }
 
+// The dataset spells multi-word categories with a space; the exercise_category enum uses
+// snake_case, so an unmapped "olympic weightlifting" fails the insert outright.
+export function categoryEnum({ category }) {
+  return category.replaceAll(' ', '_')
+}
+
 export function mapExercise(source) {
   return {
     slug: source.id,
     name: source.name,
-    category: source.category,
+    category: categoryEnum(source),
     equipment: source.equipment ?? 'other',
     level: source.level,
     mechanic: source.mechanic ?? null,
