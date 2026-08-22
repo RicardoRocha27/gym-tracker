@@ -12,7 +12,7 @@ export function Placeholder({ titleKey }: { titleKey: NavLabelKey }) {
   return (
     <div className="flex flex-col gap-6 p-6">
       <header className="flex flex-col gap-1">
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-sm break-words">
           {tAuth('signedInAs', { email: session?.user.email })}
         </p>
         <h1 className="text-3xl font-semibold tracking-tight">{t(titleKey)}</h1>

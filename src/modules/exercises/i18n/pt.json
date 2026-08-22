@@ -9,8 +9,7 @@
   "arms": "Braços",
   "core": "Core",
   "legs": "Pernas",
-  "empty": "Nada corresponde a esses filtros",
-  "emptyHint": "Experimente outro grupo muscular, ou limpe a pesquisa.",
+  "emptyHint": "Experimente outro grupo muscular, ou uma pesquisa mais curta.",
   "clearFilters": "Limpar filtros",
   "failed": "Não foi possível carregar os exercícios",
   "retry": "Tentar novamente",
@@ -32,5 +31,6 @@
   "distance_time": "Distância e tempo",
   "assisted_weight": "Peso assistido",
   "loadingMore": "A carregar mais",
-  "jumpToLetter": "Ir para a letra"
+  "jumpToLetter": "Ir para a letra",
+  "emptyTitle": "Nenhum exercício encontrado"
 }

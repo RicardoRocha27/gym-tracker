@@ -4,8 +4,15 @@ import { AmbientGlow } from '@/components/atoms/AmbientGlow'
 import { cn } from '@/lib/utils'
 import { navItems } from '../routes'
 
-// Bottom nav on phones, persistent sidebar from md up -- the brief's rule that desktop
-// adds context rather than stretching the phone layout.
+/**
+ * A floating glass bar on phones, a persistent sidebar from md up -- the brief's rule that
+ * desktop adds context rather than stretching the phone layout.
+ *
+ * On mobile only the active tab shows its label. That is what lets five tabs sit at a
+ * comfortable size instead of five crushed ones, and it puts the accent on exactly one
+ * thing. The label stays in the DOM as sr-only when inactive, so every tab still has an
+ * accessible name; md brings all five labels back with not-sr-only.
+ */
 export function AppShell() {
   const { t } = useTranslation('navigation')
 
@@ -15,33 +22,40 @@ export function AppShell() {
 
       <nav
         aria-label={t('main')}
-        className="bg-sidebar/80 fixed inset-x-0 bottom-0 z-20 border-t backdrop-blur-xl md:sticky md:top-0 md:h-dvh md:w-60 md:shrink-0 md:border-t-0 md:border-r"
+        className={cn(
+          'fixed bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full border border-white/12 bg-black/45 p-1.5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.8)] backdrop-blur-xl',
+          'md:bg-sidebar/60 md:static md:h-dvh md:w-60 md:translate-x-0 md:rounded-none md:border-0 md:border-r md:p-3 md:shadow-none',
+        )}
       >
-        <ul className="flex md:flex-col md:gap-1 md:p-3">
+        <ul className="flex items-center gap-1 md:flex-col md:items-stretch md:gap-1">
           {navItems.map(({ to, labelKey, icon: Icon }) => (
-            <li key={to} className="flex-1">
+            <li key={to}>
               <NavLink
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'flex flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-[0.6875rem] font-medium transition-colors',
-                    'md:flex-row md:gap-3 md:px-3 md:py-2.5 md:text-sm',
+                    'flex items-center gap-2 rounded-full text-sm font-medium transition-colors',
+                    'md:justify-start md:gap-3 md:px-3 md:py-2.5',
                     isActive
-                      ? 'text-primary md:bg-sidebar-accent'
-                      : 'text-muted-foreground hover:text-foreground',
+                      ? 'bg-primary text-primary-foreground px-4 py-2.5 font-semibold'
+                      : 'text-muted-foreground hover:text-foreground px-3 py-2.5',
                   )
                 }
               >
-                <Icon className="size-5 shrink-0" aria-hidden />
-                {t(labelKey)}
+                {({ isActive }) => (
+                  <>
+                    <Icon className="size-5 shrink-0" aria-hidden />
+                    <span className={cn(!isActive && 'sr-only md:not-sr-only')}>{t(labelKey)}</span>
+                  </>
+                )}
               </NavLink>
             </li>
           ))}
         </ul>
       </nav>
 
-      <main className="flex-1 pb-20 md:pb-0">
+      <main className="flex-1 pb-28 md:pb-0">
         <Outlet />
       </main>
     </div>

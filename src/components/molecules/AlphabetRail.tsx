@@ -33,7 +33,10 @@ export function AlphabetRail({
     <nav
       aria-label={label}
       className={cn(
-        'fixed top-1/2 right-0 z-20 flex h-[min(30rem,68dvh)] -translate-y-1/2 flex-col justify-between pr-1.5 md:hidden',
+        // w-5 + pr-1 is exactly 1.5rem, the page's own padding: the rail fits the gutter that
+        // already exists rather than asking for a wider one, so the layout stays symmetric
+        // and nothing moves when it is hidden.
+        'fixed top-1/2 right-0 z-20 flex h-[min(30rem,68dvh)] -translate-y-1/2 flex-col justify-between pr-1 md:hidden',
         className,
       )}
     >
@@ -75,7 +78,7 @@ function RailButton({
       // letter that does exist, which is more useful than a dead target.
       aria-current={active ? 'true' : undefined}
       className={cn(
-        'flex w-6 items-center justify-center rounded text-[0.625rem] leading-none font-semibold tabular-nums transition-colors',
+        'flex w-5 items-center justify-center rounded text-[0.625rem] leading-none font-semibold tabular-nums transition-colors',
         active && 'text-primary scale-125',
         !active && present && 'text-muted-foreground hover:text-foreground',
         !active && !present && 'text-muted-foreground/35',

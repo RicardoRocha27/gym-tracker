@@ -34,7 +34,9 @@ export function ExerciseCard({ exercise }: { exercise: ExerciseListItem }) {
               </span>
             )}
           </div>
-          <h3 className="text-base leading-tight font-semibold text-white">{exercise.name}</h3>
+          <h3 className="text-base leading-tight font-semibold break-words text-white">
+            {exercise.name}
+          </h3>
           <p className="text-xs text-white/70">{exercise.primary_muscles.join(' · ')}</p>
         </div>
       </div>

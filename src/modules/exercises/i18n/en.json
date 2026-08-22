@@ -9,8 +9,7 @@
   "arms": "Arms",
   "core": "Core",
   "legs": "Legs",
-  "empty": "Nothing matches those filters",
-  "emptyHint": "Try a different muscle group, or clear the search.",
+  "emptyHint": "Try a different muscle group, or a shorter search.",
   "clearFilters": "Clear filters",
   "failed": "Could not load exercises",
   "retry": "Try again",
@@ -32,5 +31,6 @@
   "distance_time": "Distance & time",
   "assisted_weight": "Assisted weight",
   "loadingMore": "Loading more",
-  "jumpToLetter": "Jump to letter"
+  "jumpToLetter": "Jump to letter",
+  "emptyTitle": "No exercises found"
 }

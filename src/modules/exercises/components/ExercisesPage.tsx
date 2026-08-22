@@ -15,6 +15,7 @@ import { letterAnchorId, useLetterJump } from '../hooks/useLetterJump'
 import { groupByInitial } from '../utils/groupByInitial'
 import { type MuscleGroup, muscleGroupNames } from '../utils/muscleGroups'
 import { ExerciseCard } from './ExerciseCard'
+import { NoExercisesFound } from './NoExercisesFound'
 
 export function ExercisesPage() {
   const { t } = useTranslation('exercises')
@@ -49,10 +50,11 @@ export function ExercisesPage() {
   }))
 
   // Searching returns a short, already-relevant list, where jumping by letter means nothing.
+  // The rail sits inside the page's own right padding, so showing or hiding it shifts nothing.
   const showRail = filters.search.trim() === '' && exercises.length > 0
 
   return (
-    <div className={`flex flex-col gap-5 p-6 ${showRail ? 'pr-10 md:pr-6' : ''}`}>
+    <div className="flex flex-col gap-5 p-6">
       <h1 className="text-3xl font-semibold tracking-tight">{t('title')}</h1>
 
       <SearchField
@@ -85,15 +87,7 @@ export function ExercisesPage() {
       )}
 
       {!isPending && !isError && exercises.length === 0 && (
-        <div className="flex flex-col items-start gap-3 py-10">
-          <p className="font-medium">{t('empty')}</p>
-          <p className="text-muted-foreground text-sm">{t('emptyHint')}</p>
-          {isFiltered && (
-            <Button variant="secondary" onClick={clear}>
-              {t('clearFilters')}
-            </Button>
-          )}
-        </div>
+        <NoExercisesFound onClear={clear} showClear={isFiltered} />
       )}
 
       {groups.map((group) => (
