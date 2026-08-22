@@ -1,4 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
+import { NuqsAdapter } from 'nuqs/adapters/react-router/v8'
 import { I18nextProvider } from 'react-i18next'
 import { RouterProvider } from 'react-router'
 import { queryClient } from '@/core/api/query-client'
@@ -12,7 +13,10 @@ export function App() {
     <I18nextProvider i18n={i18n}>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
-          <RouterProvider router={router} />
+          {/* Inside the router: nuqs reads and writes through react-router's navigation. */}
+          <NuqsAdapter>
+            <RouterProvider router={router} />
+          </NuqsAdapter>
         </AuthProvider>
       </QueryClientProvider>
     </I18nextProvider>

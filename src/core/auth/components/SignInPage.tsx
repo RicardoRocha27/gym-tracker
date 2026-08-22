@@ -10,7 +10,7 @@ export function SignInPage() {
 
   return (
     <main className="relative flex min-h-dvh flex-col items-center px-6 py-10">
-      <AmbientGlow />
+      <AmbientGlow accent />
 
       <Wordmark name={t('product')} />
 

@@ -14,6 +14,29 @@ Its components are markup and its logic is in hooks -- the same rule as
 `components/`, see that README. Its user-facing strings live in `<slice>/i18n/` and are
 registered from `app/i18n.ts`.
 
+Inside a grown slice:
+
+```
+api/
+  types.ts        row and filter types, and the column list
+  keys.ts         query keys
+  actions/        one file per call -- the raw fetch, no React
+  queries/        one useQuery hook per read
+  mutations/      one useMutation hook per write (arrives with the first write)
+utils/            pure helpers and domain data owned by the slice
+hooks/            feature logic
+components/       feature UI, composed from components/ primitives
+i18n/             en.json, pt.json, index.ts
+constants.ts
+```
+
+Splitting `actions/` from `queries/` is what keeps correctness testable without React: a
+query-building test drives the action directly, and the hook above it stays thin enough
+that a light test covers it.
+
+URL state uses **nuqs** (`useQueryStates`), whose `parseAsStringLiteral` is what makes an
+edited URL safe -- a value outside the list reads as null instead of reaching the query.
+
 A slice starts as **one file** and earns its folders. Do not scaffold `api/`, `hooks/`,
 `components/` up front — that teaches people the structure is a form to fill in. No
 `index.ts` barrel either: a slice's only consumer is `app/`, so there is nothing to hide

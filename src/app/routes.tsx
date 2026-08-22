@@ -3,6 +3,8 @@ import { RequireAuth } from '@/core/auth/components/RequireAuth'
 import { SignInPage } from '@/core/auth/components/SignInPage'
 import { AppShell } from '@/core/navigation/components/AppShell'
 import { paths } from '@/core/navigation/routes'
+import { ExerciseDetailPage } from '@/modules/exercises/components/ExerciseDetailPage'
+import { ExercisesPage } from '@/modules/exercises/components/ExercisesPage'
 import { Placeholder } from './Placeholder'
 
 // The route-to-slice mapping lives here and nowhere else. These placeholders become slice
@@ -17,7 +19,8 @@ export const router = createBrowserRouter([
         children: [
           { path: paths.home, element: <Placeholder titleKey="home" /> },
           { path: paths.routines, element: <Placeholder titleKey="routines" /> },
-          { path: paths.exercises, element: <Placeholder titleKey="exercises" /> },
+          { path: paths.exercises, element: <ExercisesPage /> },
+          { path: `${paths.exercises}/:exerciseId`, element: <ExerciseDetailPage /> },
           { path: paths.progress, element: <Placeholder titleKey="progress" /> },
           { path: paths.profile, element: <Placeholder titleKey="profile" /> },
         ],

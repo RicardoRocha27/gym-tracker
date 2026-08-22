@@ -1,5 +1,6 @@
 import type { authMessages } from '@/core/auth/i18n'
 import type { navigationMessages } from '@/core/navigation/i18n'
+import type { exercisesMessages } from '@/modules/exercises/i18n'
 
 // The type-level twin of app/i18n.ts, and here for the same reason: app/ is the only layer
 // allowed to know every feature, so it owns both the runtime namespace list and this one.
@@ -14,6 +15,7 @@ declare module 'i18next' {
     resources: {
       auth: typeof authMessages.en
       navigation: typeof navigationMessages.en
+      exercises: typeof exercisesMessages.en
     }
   }
 }
