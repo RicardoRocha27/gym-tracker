@@ -21,6 +21,20 @@ counts, no heart rate.
 | `pnpm gen:types` | Regenerate `src/generated/database.types.ts` from the hosted schema |
 | `pnpm seed:exercises` | Rebuild the catalogue seed and its migration from free-exercise-db |
 
+## Deploying
+
+Vercel builds it from `vercel.json`. Two things it needs that the repo cannot carry:
+
+- **Environment variables** -- `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`,
+  set for Production and Preview. They are read at runtime and validated on load, so a
+  missing one fails with a readable message rather than an opaque 401.
+- **Supabase must be told about the domain** -- add the deployment origin to
+  Authentication -> URL Configuration -> Redirect URLs, and set Site URL to it. Without
+  that, Google sign-in lands back on whatever Site URL currently says. Preview
+  deployments get a new hostname each time, so a wildcard entry saves repeating this.
+
+The SPA rewrite in `vercel.json` is what stops a refresh on `/exercises` returning a 404.
+
 ## Two databases, one set of migrations
 
 `supabase/migrations/` drives both, which is what keeps them honest.
