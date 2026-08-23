@@ -7,8 +7,10 @@ import { ExerciseDetailPage } from '@/modules/exercises/components/ExerciseDetai
 import { ExercisesPage } from '@/modules/exercises/components/ExercisesPage'
 import { RoutinesPage } from '@/modules/routines/components/RoutinesPage'
 import { LiveWorkoutPage } from '@/modules/workouts/components/LiveWorkoutPage'
+import { WorkoutHistoryPage } from '@/modules/workouts/components/WorkoutHistoryPage'
 import { WorkoutSummaryPage } from '@/modules/workouts/components/WorkoutSummaryPage'
 import { AppShellRoute } from './AppShellRoute'
+import { HomeRoute } from './HomeRoute'
 import { Placeholder } from './Placeholder'
 import { RoutineBuilderRoute } from './RoutineBuilderRoute'
 import { RoutineDetailRoute } from './RoutineDetailRoute'
@@ -23,7 +25,7 @@ export const router = createBrowserRouter([
       {
         element: <AppShellRoute />,
         children: [
-          { path: paths.home, element: <Placeholder titleKey="home" /> },
+          { path: paths.home, element: <HomeRoute /> },
           { path: paths.routines, element: <RoutinesPage /> },
           // Before the :routineId route, or "new" would be read as an id.
           { path: paths.newRoutine, element: <RoutineBuilderRoute /> },
@@ -35,6 +37,7 @@ export const router = createBrowserRouter([
           { path: `${paths.exercises}/:exerciseId/edit`, element: <CustomExercisePage /> },
           { path: `${paths.exercises}/:exerciseId`, element: <ExerciseDetailPage /> },
           { path: paths.workout, element: <LiveWorkoutPage /> },
+          { path: paths.workouts, element: <WorkoutHistoryPage /> },
           { path: `${paths.workouts}/:workoutId`, element: <WorkoutSummaryPage /> },
           { path: paths.progress, element: <Placeholder titleKey="progress" /> },
           { path: paths.profile, element: <Placeholder titleKey="profile" /> },

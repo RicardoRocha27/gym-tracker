@@ -55,5 +55,13 @@
   "summaryNothingLogged": "Não foi registada nenhuma série neste treino.",
   "summaryBreakdown": "O que fizeste",
   "summarySetCount_one": "{{count}} série",
-  "summarySetCount_other": "{{count}} séries"
+  "summarySetCount_other": "{{count}} séries",
+  "historyTitle": "Histórico",
+  "historyEmpty": "Ainda não há treinos",
+  "historyEmptyHint": "Termina um treino e ele aparece aqui.",
+  "historyLoading": "A carregar o teu histórico",
+  "historyMore": "A carregar mais",
+  "historyBack": "Início",
+  "recentTitle": "Treinos recentes",
+  "seeAll": "Ver tudo"
 }

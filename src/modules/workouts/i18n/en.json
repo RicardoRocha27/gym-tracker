@@ -55,5 +55,13 @@
   "summaryNothingLogged": "No sets were logged in this workout.",
   "summaryBreakdown": "What you did",
   "summarySetCount_one": "{{count}} set",
-  "summarySetCount_other": "{{count}} sets"
+  "summarySetCount_other": "{{count}} sets",
+  "historyTitle": "History",
+  "historyEmpty": "No workouts yet",
+  "historyEmptyHint": "Finish a workout and it will show up here.",
+  "historyLoading": "Loading your history",
+  "historyMore": "Loading more",
+  "historyBack": "Home",
+  "recentTitle": "Recent workouts",
+  "seeAll": "See all"
 }
