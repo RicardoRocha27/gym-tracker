@@ -8,6 +8,7 @@ import type { ExerciseFilters } from '../api/types'
 export function countActiveFilters(filters: ExerciseFilters) {
   return [
     filters.favouritesOnly,
+    filters.customOnly,
     filters.muscleGroup !== null,
     filters.equipment !== null,
     filters.category !== null,

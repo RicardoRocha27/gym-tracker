@@ -21,6 +21,7 @@ const parsers = {
   equipment: parseAsString,
   category: parseAsStringLiteral(CATEGORIES),
   fav: parseAsBoolean.withDefault(false),
+  mine: parseAsBoolean.withDefault(false),
 }
 
 /**
@@ -40,6 +41,7 @@ export function useExerciseFilters() {
       equipment: query.equipment,
       category: query.category,
       favouritesOnly: query.fav,
+      customOnly: query.mine,
     }),
     [query],
   )
@@ -52,6 +54,7 @@ export function useExerciseFilters() {
         ...('equipment' in patch ? { equipment: patch.equipment } : {}),
         ...('category' in patch ? { category: patch.category } : {}),
         ...('favouritesOnly' in patch ? { fav: patch.favouritesOnly || null } : {}),
+        ...('customOnly' in patch ? { mine: patch.customOnly || null } : {}),
       })
     },
     [setQuery],
@@ -65,7 +68,8 @@ export function useExerciseFilters() {
     filters.muscleGroup !== null ||
     filters.equipment !== null ||
     filters.category !== null ||
-    filters.favouritesOnly
+    filters.favouritesOnly ||
+    filters.customOnly
 
   return { filters, setFilters, clear, isFiltered }
 }

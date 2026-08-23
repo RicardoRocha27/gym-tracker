@@ -9,7 +9,7 @@ function builder() {
   const chain: Record<string, unknown> = {}
   const record = (method: string, args: unknown[]) => calls.push([method, ...args])
 
-  for (const method of ['select', 'ilike', 'overlaps', 'eq']) {
+  for (const method of ['select', 'ilike', 'overlaps', 'eq', 'not']) {
     chain[method] = (...args: unknown[]) => {
       record(method, args)
       return chain
@@ -95,6 +95,16 @@ describe('fetchExercises', () => {
     const rows = await fetchExercises(emptyFilters)
     expect(rows.map((r) => r.is_favourite)).toEqual([true, false])
     expect(rows[0]).not.toHaveProperty('exercise_favourites')
+  })
+
+  it('narrows to the users own exercises by owner, which RLS already scopes to them', async () => {
+    await fetchExercises({ ...emptyFilters, customOnly: true })
+    expect(calls.find(([name]) => name === 'not')?.slice(1)).toEqual(['owner_id', 'is', null])
+  })
+
+  it('sends no owner filter by default, so the catalogue is included', async () => {
+    await fetchExercises(emptyFilters)
+    expect(calls.find(([name]) => name === 'not')).toBeUndefined()
   })
 
   it('orders by name, which is what makes the letter headings contiguous', async () => {

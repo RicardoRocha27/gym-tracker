@@ -14,6 +14,7 @@ describe('countActiveFilters', () => {
   it('counts each narrowing filter once', () => {
     expect(countActiveFilters({ ...emptyFilters, muscleGroup: 'arms' })).toBe(1)
     expect(countActiveFilters({ ...emptyFilters, favouritesOnly: true })).toBe(1)
+    expect(countActiveFilters({ ...emptyFilters, customOnly: true })).toBe(1)
     expect(
       countActiveFilters({
         ...emptyFilters,
@@ -23,5 +24,6 @@ describe('countActiveFilters', () => {
         category: 'strength',
       }),
     ).toBe(4)
+    expect(countActiveFilters({ ...emptyFilters, favouritesOnly: true, customOnly: true })).toBe(2)
   })
 })

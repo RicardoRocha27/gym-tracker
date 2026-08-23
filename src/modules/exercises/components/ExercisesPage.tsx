@@ -1,8 +1,11 @@
+import { Plus } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { Spinner } from '@/components/atoms/Spinner'
 import { SearchField } from '@/components/molecules/SearchField'
 import { useHideSplash } from '@/core/boot/useHideSplash'
+import { paths } from '@/core/navigation/routes'
 import { useIncrementalReveal } from '@/lib/hooks/useIncrementalReveal'
 import { useOnVisible } from '@/lib/hooks/useOnVisible'
 import { useExercises } from '../api/queries/useExercises'
@@ -35,7 +38,16 @@ export function ExercisesPage() {
 
   return (
     <div className="flex flex-col gap-5 p-6">
-      <h1 className="text-3xl font-semibold tracking-tight">{t('title')}</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-3xl font-semibold tracking-tight">{t('title')}</h1>
+        <Link
+          to={paths.newExercise}
+          aria-label={t('newExercise')}
+          className="bg-card/50 text-muted-foreground hover:text-foreground grid size-11 shrink-0 place-items-center rounded-full border border-white/15"
+        >
+          <Plus className="size-5" aria-hidden />
+        </Link>
+      </div>
 
       <div className="flex items-center gap-2">
         <SearchField

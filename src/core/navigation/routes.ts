@@ -12,6 +12,7 @@ export const paths = {
   progress: '/progress',
   profile: '/profile',
   signIn: '/sign-in',
+  newExercise: '/exercises/new',
 } as const
 
 export type NavItem = { to: string; labelKey: NavLabelKey; icon: LucideIcon }

@@ -5,6 +5,7 @@ import { Spinner } from '@/components/atoms/Spinner'
 import { useHideSplash } from '@/core/boot/useHideSplash'
 import { useExercise } from '../api/queries/useExercise'
 import { exerciseImageUrl } from '../utils/images'
+import { CustomExerciseActions } from './CustomExerciseActions'
 
 export function ExerciseDetailPage() {
   const { t } = useTranslation('exercises')
@@ -53,6 +54,8 @@ export function ExerciseDetailPage() {
           )}
         </header>
 
+        {exercise.owner_id && <CustomExerciseActions exerciseId={exercise.id} />}
+
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <Fact label={t('equipment')} value={exercise.equipment} />
           <Fact label={t('trackingFormat')} value={t(exercise.tracking_format)} />
@@ -71,6 +74,13 @@ export function ExerciseDetailPage() {
             <p className="text-muted-foreground mt-1 text-sm">{t('unilateral')}</p>
           )}
         </section>
+
+        {exercise.notes && (
+          <section className="flex flex-col gap-2">
+            <h2 className="text-lg font-semibold">{t('notesLabel')}</h2>
+            <p className="text-[0.9375rem] leading-relaxed whitespace-pre-line">{exercise.notes}</p>
+          </section>
+        )}
 
         <section className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold">{t('instructions')}</h2>

@@ -28,6 +28,7 @@ export async function fetchExercises(filters: ExerciseFilters) {
     query = query.overlaps('primary_muscles', [...muscleGroups[filters.muscleGroup]])
   }
   if (filters.equipment) query = query.eq('equipment', filters.equipment)
+  if (filters.customOnly) query = query.not('owner_id', 'is', null)
   if (filters.category) query = query.eq('category', filters.category)
 
   // Awaited rather than returned: the Supabase builder is a PromiseLike, and the query

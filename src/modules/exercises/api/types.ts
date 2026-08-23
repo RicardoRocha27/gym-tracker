@@ -23,6 +23,12 @@ export type ExerciseFilters = {
   equipment: string | null
   category: ExerciseCategory | null
   favouritesOnly: boolean
+  /**
+   * Only the user's own exercises. RLS already limits visible rows to the curated catalogue
+   * plus the caller's own, so a non-null owner is exactly "mine" -- no user id needed in the
+   * query.
+   */
+  customOnly: boolean
 }
 
 export const emptyFilters: ExerciseFilters = {
@@ -31,6 +37,7 @@ export const emptyFilters: ExerciseFilters = {
   equipment: null,
   category: null,
   favouritesOnly: false,
+  customOnly: false,
 }
 
 const BASE_COLUMNS =

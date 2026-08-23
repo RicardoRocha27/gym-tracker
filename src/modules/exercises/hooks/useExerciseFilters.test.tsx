@@ -21,6 +21,7 @@ describe('useExerciseFilters', () => {
       equipment: null,
       category: 'strength',
       favouritesOnly: false,
+      customOnly: false,
     })
     expect(result.current.isFiltered).toBe(true)
   })
@@ -70,6 +71,18 @@ describe('useExerciseFilters', () => {
     expect(result.current.isFiltered).toBe(false)
   })
 
+  it('reads the my-exercises flag out of the URL', () => {
+    expect(render('/exercises?mine=true').result.current.filters.customOnly).toBe(true)
+    expect(render('/exercises').result.current.filters.customOnly).toBe(false)
+  })
+
+  it('combines the two boolean filters rather than replacing one with the other', async () => {
+    const { result } = render('/exercises?fav=true')
+    await change(() => result.current.setFilters({ customOnly: true }))
+    expect(result.current.filters.favouritesOnly).toBe(true)
+    expect(result.current.filters.customOnly).toBe(true)
+  })
+
   it('clears everything at once', async () => {
     const { result } = render('/exercises?q=squat&muscle=legs&category=strength')
     await change(() => result.current.clear())
@@ -79,6 +92,7 @@ describe('useExerciseFilters', () => {
       equipment: null,
       category: null,
       favouritesOnly: false,
+      customOnly: false,
     })
     expect(result.current.isFiltered).toBe(false)
   })

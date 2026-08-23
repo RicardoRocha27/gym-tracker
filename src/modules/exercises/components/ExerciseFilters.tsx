@@ -1,4 +1,4 @@
-import { SlidersHorizontal, Star } from 'lucide-react'
+import { SlidersHorizontal, Star, UserPen } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type Option, OptionGrid } from '@/components/molecules/OptionGrid'
@@ -9,6 +9,7 @@ import type { ExerciseCategory, ExerciseFilters as Filters } from '../api/types'
 import { categoryLabelKeys, categoryValues } from '../utils/categories'
 import { countActiveFilters } from '../utils/countActiveFilters'
 import { type Equipment, equipmentLabelKeys, equipmentValues } from '../utils/equipment'
+import { muscleGroupLabelKeys } from '../utils/muscleGroupLabels'
 import { type MuscleGroup, muscleGroupNames } from '../utils/muscleGroups'
 import { categoryIcons, equipmentIcons } from './filterIcons'
 import { MuscleGroupIcon } from './MuscleGroupIcon'
@@ -28,7 +29,7 @@ export function ExerciseFilters({
 
   const muscleOptions: Option<MuscleGroup>[] = muscleGroupNames.map((group) => ({
     value: group,
-    label: t(group),
+    label: t(muscleGroupLabelKeys[group]),
     icon: <MuscleGroupIcon group={group} />,
   }))
 
@@ -68,23 +69,24 @@ export function ExerciseFilters({
       }
     >
       <div className="flex flex-col gap-6">
-        <button
-          type="button"
-          aria-pressed={filters.favouritesOnly}
-          onClick={() => setFilters({ favouritesOnly: !filters.favouritesOnly })}
-          className={cn(
-            'flex items-center justify-between rounded-xl border px-4 py-3.5 text-sm transition-colors',
-            filters.favouritesOnly
-              ? 'border-primary/50 bg-primary/12 text-foreground'
-              : 'text-muted-foreground hover:text-foreground border-transparent bg-white/5',
-          )}
-        >
-          <span className="font-medium">{t('favouritesOnly')}</span>
-          <Star
-            className={cn('size-[1.15rem]', filters.favouritesOnly && 'text-primary fill-current')}
-            aria-hidden
-          />
-        </button>
+        <Toggle
+          label={t('favouritesOnly')}
+          pressed={filters.favouritesOnly}
+          onToggle={() => setFilters({ favouritesOnly: !filters.favouritesOnly })}
+          icon={
+            <Star
+              className={cn('size-[1.15rem]', filters.favouritesOnly && 'fill-current')}
+              aria-hidden
+            />
+          }
+        />
+
+        <Toggle
+          label={t('customOnly')}
+          pressed={filters.customOnly}
+          onToggle={() => setFilters({ customOnly: !filters.customOnly })}
+          icon={<UserPen className="size-[1.15rem]" aria-hidden />}
+        />
 
         <Section label={t('muscleGroupLabel')}>
           <OptionGrid
@@ -120,6 +122,36 @@ export function ExerciseFilters({
         )}
       </div>
     </ResponsiveFilterPanel>
+  )
+}
+
+/** The two boolean filters read as one pair, so they share a shape. */
+function Toggle({
+  label,
+  pressed,
+  onToggle,
+  icon,
+}: {
+  label: string
+  pressed: boolean
+  onToggle: () => void
+  icon: React.ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={onToggle}
+      className={cn(
+        'flex items-center justify-between rounded-xl border px-4 py-3.5 text-sm transition-colors',
+        pressed
+          ? 'border-primary/50 bg-primary/12 text-foreground'
+          : 'text-muted-foreground hover:text-foreground border-transparent bg-white/5',
+      )}
+    >
+      <span className="font-medium">{label}</span>
+      <span className={cn(pressed && 'text-primary')}>{icon}</span>
+    </button>
   )
 }
 

@@ -3,6 +3,7 @@ import { RequireAuth } from '@/core/auth/components/RequireAuth'
 import { SignInPage } from '@/core/auth/components/SignInPage'
 import { AppShell } from '@/core/navigation/components/AppShell'
 import { paths } from '@/core/navigation/routes'
+import { CustomExercisePage } from '@/modules/exercises/components/CustomExercisePage'
 import { ExerciseDetailPage } from '@/modules/exercises/components/ExerciseDetailPage'
 import { ExercisesPage } from '@/modules/exercises/components/ExercisesPage'
 import { Placeholder } from './Placeholder'
@@ -20,6 +21,9 @@ export const router = createBrowserRouter([
           { path: paths.home, element: <Placeholder titleKey="home" /> },
           { path: paths.routines, element: <Placeholder titleKey="routines" /> },
           { path: paths.exercises, element: <ExercisesPage /> },
+          // Before the :exerciseId route, or "new" would be read as an id.
+          { path: paths.newExercise, element: <CustomExercisePage /> },
+          { path: `${paths.exercises}/:exerciseId/edit`, element: <CustomExercisePage /> },
           { path: `${paths.exercises}/:exerciseId`, element: <ExerciseDetailPage /> },
           { path: paths.progress, element: <Placeholder titleKey="progress" /> },
           { path: paths.profile, element: <Placeholder titleKey="profile" /> },
