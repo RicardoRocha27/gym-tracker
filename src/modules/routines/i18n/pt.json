@@ -56,5 +56,22 @@
   "setRequired": "Adicione pelo menos uma série",
   "exerciseRequired": "Adicione pelo menos um exercício",
   "noExercisesYet": "Ainda sem exercícios — adicione o primeiro.",
-  "back": "Voltar"
+  "back": "Voltar",
+  "detailBack": "Todas as rotinas",
+  "edit": "Editar",
+  "duplicate": "Duplicar",
+  "duplicating": "A duplicar…",
+  "archive": "Arquivar",
+  "unarchive": "Desarquivar",
+  "delete": "Eliminar",
+  "copyOf": "{{name}} (cópia)",
+  "deleteConfirmTitle": "Eliminar esta rotina?",
+  "deleteConfirmBody": "A rotina e as séries planeadas são removidas. Os treinos já registados a partir dela mantêm o seu próprio registo.",
+  "cancel": "Cancelar",
+  "deleting": "A eliminar…",
+  "actionFailed": "Não funcionou. Tente novamente.",
+  "notFound": "Rotina não encontrada",
+  "notFoundHint": "Pode ter sido eliminada.",
+  "restEvery": "Descanso {{seconds}}s",
+  "noTarget": "—"
 }

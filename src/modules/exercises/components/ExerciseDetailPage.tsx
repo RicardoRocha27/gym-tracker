@@ -1,8 +1,10 @@
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { Spinner } from '@/components/atoms/Spinner'
 import { useHideSplash } from '@/core/boot/useHideSplash'
+import { useGoBack } from '@/core/navigation/hooks/useGoBack'
+import { paths } from '@/core/navigation/routes'
 import { useExercise } from '../api/queries/useExercise'
 import { exerciseImageUrl } from '../utils/images'
 import { CustomExerciseActions } from './CustomExerciseActions'
@@ -11,6 +13,7 @@ export function ExerciseDetailPage() {
   const { t } = useTranslation('exercises')
   const { exerciseId } = useParams()
   const { data: exercise, isPending, isError } = useExercise(exerciseId)
+  const goBack = useGoBack(paths.exercises)
 
   // Deep-linking straight to a detail page: the splash covers this fetch too.
   useHideSplash(!isPending)
@@ -33,13 +36,16 @@ export function ExerciseDetailPage() {
     <article className="flex flex-col">
       <div className="bg-muted relative aspect-[4/3] sm:aspect-[21/9]">
         {image && <img src={image} alt="" className="size-full object-cover" />}
-        <Link
-          to="/exercises"
-          aria-label={t('back_action')}
+        {/* History, not a fixed destination: reached from a routine, this used to send the
+            reader to the exercise list rather than back where they were. */}
+        <button
+          type="button"
+          onClick={goBack}
+          aria-label={t('back')}
           className="absolute top-4 left-4 rounded-full bg-black/55 p-2.5 text-white backdrop-blur-sm"
         >
           <ArrowLeft className="size-5" aria-hidden />
-        </Link>
+        </button>
       </div>
 
       {/* A sheet with its own background, rather than text laid over the image edge: the

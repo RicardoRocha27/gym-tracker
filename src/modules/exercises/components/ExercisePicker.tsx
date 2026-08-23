@@ -9,6 +9,7 @@ import { useIncrementalReveal } from '@/lib/hooks/useIncrementalReveal'
 import { useOnVisible } from '@/lib/hooks/useOnVisible'
 import { useExercises } from '../api/queries/useExercises'
 import { type ExerciseListItem, emptyFilters } from '../api/types'
+import { exerciseImageUrl } from '../utils/images'
 
 /**
  * Picks one exercise out of the library. Owned by this slice because it is this slice's data;
@@ -68,11 +69,26 @@ export function ExercisePicker({
                 onOpenChange(false)
                 setSearch('')
               }}
-              className="hover:bg-card flex w-full flex-col items-start gap-0.5 rounded-xl px-3 py-2.5 text-left transition-colors"
+              className="hover:bg-card flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors"
             >
-              <span className="font-medium">{exercise.name}</span>
-              <span className="text-muted-foreground text-xs">
-                {exercise.equipment} · {exercise.primary_muscles.join(', ')}
+              {/* A name alone is hard to match against a machine you are standing in front
+                  of, and the catalogue ships two photos per exercise. */}
+              <span className="bg-muted size-11 shrink-0 overflow-hidden rounded-lg">
+                {exerciseImageUrl(exercise.images[0]) && (
+                  <img
+                    src={exerciseImageUrl(exercise.images[0])}
+                    alt=""
+                    loading="lazy"
+                    className="size-full object-cover"
+                  />
+                )}
+              </span>
+
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="truncate font-medium">{exercise.name}</span>
+                <span className="text-muted-foreground truncate text-xs">
+                  {exercise.equipment} · {exercise.primary_muscles.join(', ')}
+                </span>
               </span>
             </button>
           </li>

@@ -6,6 +6,7 @@ import { paths } from '@/core/navigation/routes'
 import { CustomExercisePage } from '@/modules/exercises/components/CustomExercisePage'
 import { ExerciseDetailPage } from '@/modules/exercises/components/ExerciseDetailPage'
 import { ExercisesPage } from '@/modules/exercises/components/ExercisesPage'
+import { RoutineDetailPage } from '@/modules/routines/components/RoutineDetailPage'
 import { RoutinesPage } from '@/modules/routines/components/RoutinesPage'
 import { Placeholder } from './Placeholder'
 import { RoutineBuilderRoute } from './RoutineBuilderRoute'
@@ -25,6 +26,7 @@ export const router = createBrowserRouter([
           // Before the :routineId route, or "new" would be read as an id.
           { path: paths.newRoutine, element: <RoutineBuilderRoute /> },
           { path: `${paths.routines}/:routineId/edit`, element: <RoutineBuilderRoute /> },
+          { path: `${paths.routines}/:routineId`, element: <RoutineDetailPage /> },
           { path: paths.exercises, element: <ExercisesPage /> },
           // Before the :exerciseId route, or "new" would be read as an id.
           { path: paths.newExercise, element: <CustomExercisePage /> },

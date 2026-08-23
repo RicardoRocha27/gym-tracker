@@ -56,5 +56,22 @@
   "setRequired": "Add at least one set",
   "exerciseRequired": "Add at least one exercise",
   "noExercisesYet": "No exercises yet — add the first one.",
-  "back": "Back"
+  "back": "Back",
+  "detailBack": "All routines",
+  "edit": "Edit",
+  "duplicate": "Duplicate",
+  "duplicating": "Duplicating…",
+  "archive": "Archive",
+  "unarchive": "Unarchive",
+  "delete": "Delete",
+  "copyOf": "{{name}} (copy)",
+  "deleteConfirmTitle": "Delete this routine?",
+  "deleteConfirmBody": "The routine and its planned sets are removed. Workouts you already logged from it keep their own record.",
+  "cancel": "Cancel",
+  "deleting": "Deleting…",
+  "actionFailed": "That did not work. Try again.",
+  "notFound": "Routine not found",
+  "notFoundHint": "It may have been deleted.",
+  "restEvery": "Rest {{seconds}}s",
+  "noTarget": "—"
 }

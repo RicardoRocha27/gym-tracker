@@ -7,6 +7,7 @@ import { paths } from '@/core/navigation/routes'
 import { useSaveRoutine } from '../api/mutations/useSaveRoutine'
 import { useRoutine } from '../api/queries/useRoutine'
 import { emptyRoutineDraft, type PickedExercise, type RoutineDraft } from '../schemas'
+import { routineToDraft } from '../utils/toDraft'
 import { RoutineBuilderForm } from './RoutineBuilderForm'
 
 /**
@@ -35,29 +36,7 @@ export function RoutineBuilderPage({
     )
   }
 
-  const initial: RoutineDraft = existing
-    ? {
-        name: existing.name,
-        description: existing.description ?? '',
-        target_day: existing.target_day,
-        // Saved rows already have identity, so their own id is the React key.
-        exercises: existing.routine_exercises.map((entry) => ({
-          uid: entry.id,
-          exercise_id: entry.exercise_id,
-          name: entry.exercise?.name ?? '',
-          tracking_format: entry.exercise?.tracking_format ?? 'weight_reps',
-          rest_seconds: entry.rest_seconds,
-          notes: entry.notes ?? '',
-          sets: entry.routine_sets.map((set) => ({
-            uid: set.id,
-            target_reps: set.target_reps,
-            target_weight: set.target_weight === null ? null : Number(set.target_weight),
-            target_seconds: set.target_seconds,
-            is_warmup: set.is_warmup,
-          })),
-        })),
-      }
-    : emptyRoutineDraft
+  const initial: RoutineDraft = existing ? routineToDraft(existing) : emptyRoutineDraft
 
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-6 p-6">

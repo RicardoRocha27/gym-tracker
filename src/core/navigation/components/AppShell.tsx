@@ -17,14 +17,17 @@ export function AppShell() {
   const { t } = useTranslation('navigation')
 
   return (
-    <div className="relative min-h-dvh md:flex">
+    <div className="relative min-h-dvh md:flex md:items-start">
       <AmbientGlow />
 
       <nav
         aria-label={t('main')}
         className={cn(
           'fixed bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full border border-white/12 bg-black/45 p-1.5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.8)] backdrop-blur-xl',
-          'md:bg-sidebar/60 md:static md:h-dvh md:w-60 md:translate-x-0 md:rounded-none md:border-0 md:border-r md:p-3 md:shadow-none',
+          // bottom-auto and left-auto matter: the mobile pill is centred with left-1/2, which a
+          // static element ignored but a sticky one obeys -- without resetting them the sidebar
+          // sits halfway across the page.
+          'md:bg-sidebar/60 md:sticky md:top-0 md:bottom-auto md:left-auto md:h-dvh md:w-60 md:shrink-0 md:translate-x-0 md:overflow-y-auto md:rounded-none md:border-0 md:border-r md:p-3 md:shadow-none',
         )}
       >
         <ul className="flex items-center gap-1 md:flex-col md:items-stretch md:gap-1">

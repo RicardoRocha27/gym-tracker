@@ -35,6 +35,7 @@ beforeEach(() => {
       name: `Exercise ${i}`,
       equipment: 'barbell',
       primary_muscles: ['chest'],
+      images: [`Exercise_${i}/0.jpg`],
       tracking_format: 'weight_reps',
       default_rest_seconds: 90,
     })),
@@ -57,6 +58,11 @@ describe('ExercisePicker', () => {
   it('shows a first page rather than the whole library', () => {
     open()
     expect(rows()).toHaveLength(20)
+  })
+
+  it('shows a thumbnail per row, since a name alone is hard to match against a machine', () => {
+    open()
+    expect(screen.getAllByRole('presentation', { hidden: true }).length).toBeGreaterThan(0)
   })
 
   it('reveals more when the sentinel comes into view', () => {
