@@ -22,10 +22,13 @@ import {
 } from '@/components/vendor/empty'
 import { useHideSplash } from '@/core/boot/useHideSplash'
 import { paths } from '@/core/navigation/routes'
+import { useAddWorkoutSet } from '../api/mutations/useAddWorkoutSet'
+import { useDeleteWorkoutSet } from '../api/mutations/useDeleteWorkoutSet'
 import { useSetWorkoutStatus } from '../api/mutations/useSetWorkoutStatus'
+import { useUpdateWorkoutSet } from '../api/mutations/useUpdateWorkoutSet'
 import { useActiveWorkout } from '../api/queries/useActiveWorkout'
 import { countSets } from '../utils/countSets'
-import { formatWorkoutSet } from '../utils/formatWorkoutSet'
+import { WorkoutExerciseCard } from './WorkoutExerciseCard'
 
 export function LiveWorkoutPage() {
   const { t } = useTranslation('workouts')
@@ -33,6 +36,9 @@ export function LiveWorkoutPage() {
   const [discarding, setDiscarding] = useState(false)
   const { data: workout, isPending } = useActiveWorkout()
   const status = useSetWorkoutStatus()
+  const patchSet = useUpdateWorkoutSet()
+  const addSet = useAddWorkoutSet()
+  const removeSet = useDeleteWorkoutSet()
 
   useHideSplash(!isPending)
 
@@ -78,39 +84,30 @@ export function LiveWorkoutPage() {
       ) : (
         <ol className="flex flex-col gap-3">
           {workout.workout_exercises.map((exercise, index) => (
-            <li
+            <WorkoutExerciseCard
               key={exercise.id}
-              className="bg-card/50 flex flex-col gap-3 rounded-2xl border border-white/10 p-4"
-            >
-              <div className="flex items-baseline gap-3">
-                <span className="text-muted-foreground w-5 shrink-0 text-sm font-semibold tabular-nums">
-                  {index + 1}
-                </span>
-                <h2 className="min-w-0 flex-1 font-semibold break-words">
-                  {exercise.exercise_name}
-                </h2>
-              </div>
-
-              <ul className="flex flex-wrap gap-1.5 pl-8">
-                {exercise.workout_sets.map((set, setIndex) => (
-                  <li
-                    key={set.id}
-                    className={
-                      set.completed_at
-                        ? 'bg-primary/15 text-primary flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm tabular-nums'
-                        : 'bg-muted/60 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm tabular-nums'
-                    }
-                  >
-                    <span className="text-xs font-semibold opacity-70">
-                      {set.is_warmup ? t('warmupShort') : setIndex + 1}
-                    </span>
-                    <span>{formatWorkoutSet(set, exercise.tracking_format) ?? t('noTarget')}</span>
-                  </li>
-                ))}
-              </ul>
-            </li>
+              exercise={exercise}
+              index={index}
+              addPending={addSet.isPending}
+              onPatchSet={(setId, patch) => patchSet.mutate({ setId, patch })}
+              onRemoveSet={(setId) => removeSet.mutate(setId)}
+              onAddSet={() =>
+                addSet.mutate({
+                  workoutExerciseId: exercise.id,
+                  position: exercise.workout_sets.length + 1,
+                  // Seeded from the last set, which is usually what the next one is.
+                  seed: exercise.workout_sets.at(-1) ?? undefined,
+                })
+              }
+            />
           ))}
         </ol>
+      )}
+
+      {(patchSet.isError || removeSet.isError || addSet.isError) && (
+        <p role="alert" className="text-destructive text-sm">
+          {t('setFailed')}
+        </p>
       )}
 
       {status.isError && (

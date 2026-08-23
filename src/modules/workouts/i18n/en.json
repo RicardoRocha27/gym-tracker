@@ -22,5 +22,15 @@
   "setsDone": "{{done}} of {{total}} sets",
   "emptyWorkout": "Nothing planned in this workout yet.",
   "warmupShort": "W",
-  "noTarget": "—"
+  "noTarget": "—",
+  "markDone": "Mark done",
+  "markNotDone": "Mark not done",
+  "addSet": "Add set",
+  "removeSet": "Remove set",
+  "reps": "Reps",
+  "weight": "Weight",
+  "seconds": "Seconds",
+  "warmup": "Warm-up",
+  "restHint": "Rest {{seconds}}s",
+  "setFailed": "That set did not save. Try again."
 }

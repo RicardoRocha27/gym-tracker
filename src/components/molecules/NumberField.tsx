@@ -3,9 +3,12 @@ import { Input } from '@/components/vendor/input'
 import { cn } from '@/lib/utils'
 
 /**
- * A planned target that may be blank. An empty input is null rather than 0 -- "no target" and
- * "a target of zero" are different things, and coercing the first into the second would put
- * numbers in a routine that the user never chose.
+ * A number that may be blank. An empty input is null rather than 0 -- "not set" and "set to
+ * zero" are different things, and coercing the first into the second would record numbers the
+ * reader never chose.
+ *
+ * Promoted here from the routines slice once workouts needed the same input. It knows nothing
+ * about either: a label, a number or null, and a change handler.
  */
 export function NumberField({
   label,
@@ -13,6 +16,7 @@ export function NumberField({
   onChange,
   max,
   step,
+  onBlur,
   className,
 }: {
   label: string
@@ -20,6 +24,7 @@ export function NumberField({
   onChange: (value: number | null) => void
   max?: number
   step?: number
+  onBlur?: () => void
   className?: string
 }) {
   const id = useId()
@@ -43,6 +48,7 @@ export function NumberField({
         onChange={(event) =>
           onChange(event.target.value === '' ? null : Number(event.target.value))
         }
+        onBlur={onBlur}
         className="h-10 tabular-nums"
       />
     </div>

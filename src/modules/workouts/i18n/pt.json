@@ -22,5 +22,15 @@
   "setsDone": "{{done}} de {{total}} séries",
   "emptyWorkout": "Ainda nada planeado neste treino.",
   "warmupShort": "A",
-  "noTarget": "—"
+  "noTarget": "—",
+  "markDone": "Marcar como feita",
+  "markNotDone": "Marcar como não feita",
+  "addSet": "Adicionar série",
+  "removeSet": "Remover série",
+  "reps": "Reps",
+  "weight": "Peso",
+  "seconds": "Segundos",
+  "warmup": "Aquecimento",
+  "restHint": "Descanso {{seconds}}s",
+  "setFailed": "A série não foi guardada. Tente novamente."
 }

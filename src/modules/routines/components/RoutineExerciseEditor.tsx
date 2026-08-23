@@ -1,12 +1,12 @@
 import { ChevronDown, ChevronUp, Plus, Trash2, X } from 'lucide-react'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
+import { NumberField } from '@/components/molecules/NumberField'
 import { Button } from '@/components/vendor/button'
 import { Textarea } from '@/components/vendor/textarea'
 import { cn } from '@/lib/utils'
 import { newSet, type RoutineExerciseDraft, type RoutineSetDraft } from '../schemas'
 import { setInputsFor } from '../utils/setInputs'
-import { NumberField } from './NumberField'
 
 /**
  * Markup only. Every change is handed up as a whole exercise, so the form owns the draft and
