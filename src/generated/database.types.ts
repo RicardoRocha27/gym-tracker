@@ -282,6 +282,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      save_routine: { Args: { payload: Json }; Returns: string }
       show_limit: { Args: never; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
     }

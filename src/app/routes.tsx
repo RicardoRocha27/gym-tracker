@@ -6,6 +6,7 @@ import { paths } from '@/core/navigation/routes'
 import { CustomExercisePage } from '@/modules/exercises/components/CustomExercisePage'
 import { ExerciseDetailPage } from '@/modules/exercises/components/ExerciseDetailPage'
 import { ExercisesPage } from '@/modules/exercises/components/ExercisesPage'
+import { RoutinesPage } from '@/modules/routines/components/RoutinesPage'
 import { Placeholder } from './Placeholder'
 
 // The route-to-slice mapping lives here and nowhere else. These placeholders become slice
@@ -19,7 +20,7 @@ export const router = createBrowserRouter([
         element: <AppShell />,
         children: [
           { path: paths.home, element: <Placeholder titleKey="home" /> },
-          { path: paths.routines, element: <Placeholder titleKey="routines" /> },
+          { path: paths.routines, element: <RoutinesPage /> },
           { path: paths.exercises, element: <ExercisesPage /> },
           // Before the :exerciseId route, or "new" would be read as an id.
           { path: paths.newExercise, element: <CustomExercisePage /> },

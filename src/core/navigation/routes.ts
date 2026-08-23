@@ -13,6 +13,7 @@ export const paths = {
   profile: '/profile',
   signIn: '/sign-in',
   newExercise: '/exercises/new',
+  newRoutine: '/routines/new',
 } as const
 
 export type NavItem = { to: string; labelKey: NavLabelKey; icon: LucideIcon }
