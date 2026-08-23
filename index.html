@@ -2,11 +2,120 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0a08" />
     <title>Gym Tracker</title>
+
+    <!--
+      Inlined on purpose. This is the only paint that can happen before the stylesheet and
+      the bundle arrive, so anything external here would be the blank frame it exists to
+      remove. #0b0a08 is the --background token converted to sRGB, so the handover to the
+      real stylesheet is invisible.
+    -->
+    <style>
+      /*
+        body only, never html. A background on the root element stops body's background
+        propagating to the canvas, which makes body paint its own box -- and that box covers
+        AmbientGlow, which sits at -z-10. Setting both is what turned the page plain black.
+      */
+      body {
+        margin: 0;
+        background: #0b0a08;
+        color: #f2f2ee;
+      }
+
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        /*
+          Opaque, not transparent. It used to be removed before React painted, so there was
+          nothing behind it -- now it covers a rendered screen, and without a background the
+          content shows through it while it is still on top.
+        */
+        background: #0b0a08;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.15rem;
+        font-family: 'Geist Variable', system-ui, -apple-system, sans-serif;
+        transition: opacity 0.22s ease;
+      }
+
+      #boot[data-leaving='true'] {
+        opacity: 0;
+      }
+
+      .boot-mark {
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 0.75rem;
+        background: #c9f65a;
+      }
+
+      .boot-mark span {
+        width: 0.95rem;
+        height: 0.95rem;
+        border: 2.5px solid #1a1f08;
+        border-radius: 0.25rem;
+      }
+
+      .boot-name {
+        margin: 0;
+        font-size: 1.0625rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .boot-bar {
+        overflow: hidden;
+        width: 8.5rem;
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      /*
+        Determinate, driven by core/boot as each real milestone lands: markup painted,
+        bundle evaluated, session known, first screen's data in. It starts at 8% rather
+        than 0 so the bar is visibly present from the first frame.
+      */
+      #boot-progress {
+        display: block;
+        width: 8%;
+        height: 100%;
+        border-radius: inherit;
+        background: #c9f65a;
+        transition: width 0.4s ease;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #boot-progress {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <!-- A sibling of #root, not a child: React would wipe it on first render, which is
+         before the session is known. main.tsx removes it once the app has painted. -->
+    <div id="boot">
+      <span class="boot-mark"><span></span></span>
+      <p class="boot-name">Gym Tracker</p>
+      <div
+        class="boot-bar"
+        role="progressbar"
+        aria-label="Loading Gym Tracker"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <span id="boot-progress"></span>
+      </div>
+    </div>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -8,7 +8,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@/components/vendor/empty'
-import { NoExercisesArt } from './NoExercisesArt'
+import { NoExercisesArt } from './ExerciseArt'
 
 /**
  * Deliberately does not echo the search term. With several filters active it would name

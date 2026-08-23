@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Spinner } from '@/components/atoms/Spinner'
 import { SearchField } from '@/components/molecules/SearchField'
-import { Button } from '@/components/vendor/button'
+import { useHideSplash } from '@/core/boot/useHideSplash'
 import { useIncrementalReveal } from '@/lib/hooks/useIncrementalReveal'
 import { useOnVisible } from '@/lib/hooks/useOnVisible'
 import { useExercises } from '../api/queries/useExercises'
@@ -11,6 +11,7 @@ import { useExerciseFilters } from '../hooks/useExerciseFilters'
 import { groupByInitial } from '../utils/groupByInitial'
 import { ExerciseCard } from './ExerciseCard'
 import { ExerciseFilters } from './ExerciseFilters'
+import { ExercisesLoadFailed } from './ExercisesLoadFailed'
 import { NoExercisesFound } from './NoExercisesFound'
 
 export function ExercisesPage() {
@@ -18,11 +19,19 @@ export function ExercisesPage() {
   const { filters, setFilters, clear, isFiltered } = useExerciseFilters()
   const { exercises, isPending, isError, refetch } = useExercises(filters)
 
+  // The splash stays up through this screen's first fetch, so a refresh shows one loading
+  // state. isPending is only true before any data arrives -- keepPreviousData covers filter
+  // changes and the cache covers coming back to the tab.
+  useHideSplash(!isPending)
+
   const { count, hasMore, revealMore } = useIncrementalReveal(exercises.length, REVEAL_STEP)
 
   const sentinelRef = useOnVisible(revealMore, { enabled: hasMore })
 
   const groups = useMemo(() => groupByInitial(exercises.slice(0, count)), [exercises, count])
+
+  // Still covered by the splash.
+  if (isPending) return null
 
   return (
     <div className="flex flex-col gap-5 p-6">
@@ -39,20 +48,7 @@ export function ExercisesPage() {
         <ExerciseFilters filters={filters} setFilters={setFilters} onClear={clear} />
       </div>
 
-      {isPending && (
-        <div className="flex justify-center py-16">
-          <Spinner label={t('loading')} />
-        </div>
-      )}
-
-      {isError && (
-        <div className="flex flex-col items-start gap-3 py-10">
-          <p className="text-muted-foreground">{t('failed')}</p>
-          <Button variant="secondary" onClick={() => refetch()}>
-            {t('retry')}
-          </Button>
-        </div>
-      )}
+      {isError && <ExercisesLoadFailed onRetry={refetch} />}
 
       {!isPending && !isError && exercises.length === 0 && (
         <NoExercisesFound onClear={clear} showClear={isFiltered} />

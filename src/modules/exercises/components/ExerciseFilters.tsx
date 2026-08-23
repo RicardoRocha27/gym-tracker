@@ -1,19 +1,17 @@
 import { SlidersHorizontal, Star } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { type Chip, FilterChips } from '@/components/molecules/FilterChips'
+import { type Option, OptionGrid } from '@/components/molecules/OptionGrid'
 import { ResponsiveFilterPanel } from '@/components/molecules/ResponsiveFilterPanel'
 import { Button } from '@/components/vendor/button'
 import { cn } from '@/lib/utils'
 import type { ExerciseCategory, ExerciseFilters as Filters } from '../api/types'
 import { categoryLabelKeys, categoryValues } from '../utils/categories'
 import { countActiveFilters } from '../utils/countActiveFilters'
-import { equipmentLabelKeys, equipmentValues } from '../utils/equipment'
+import { type Equipment, equipmentLabelKeys, equipmentValues } from '../utils/equipment'
 import { type MuscleGroup, muscleGroupNames } from '../utils/muscleGroups'
-
-// Wrapping instead of scrolling: inside a panel there is room to show every option at once,
-// and a hidden option is one nobody uses.
-const WRAPPED = 'mx-0 flex-wrap overflow-visible px-0'
+import { categoryIcons, equipmentIcons } from './filterIcons'
+import { MuscleGroupIcon } from './MuscleGroupIcon'
 
 export function ExerciseFilters({
   filters,
@@ -28,18 +26,21 @@ export function ExerciseFilters({
   const [open, setOpen] = useState(false)
   const activeCount = countActiveFilters(filters)
 
-  const muscleChips: Chip<MuscleGroup>[] = muscleGroupNames.map((group) => ({
+  const muscleOptions: Option<MuscleGroup>[] = muscleGroupNames.map((group) => ({
     value: group,
     label: t(group),
+    icon: <MuscleGroupIcon group={group} />,
   }))
-  const equipmentChips: Chip<string>[] = equipmentValues.map((value) => ({
-    value,
-    label: t(equipmentLabelKeys[value]),
-  }))
-  const categoryChips: Chip<ExerciseCategory>[] = categoryValues.map((value) => ({
-    value,
-    label: t(categoryLabelKeys[value]),
-  }))
+
+  const equipmentOptions: Option<Equipment>[] = equipmentValues.map((value) => {
+    const Icon = equipmentIcons[value]
+    return { value, label: t(equipmentLabelKeys[value]), icon: <Icon className="size-[1.15rem]" /> }
+  })
+
+  const categoryOptions: Option<ExerciseCategory>[] = categoryValues.map((value) => {
+    const Icon = categoryIcons[value]
+    return { value, label: t(categoryLabelKeys[value]), icon: <Icon className="size-[1.15rem]" /> }
+  })
 
   return (
     <ResponsiveFilterPanel
@@ -66,57 +67,54 @@ export function ExerciseFilters({
         </button>
       }
     >
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-6">
         <button
           type="button"
           aria-pressed={filters.favouritesOnly}
           onClick={() => setFilters({ favouritesOnly: !filters.favouritesOnly })}
           className={cn(
-            'flex items-center justify-between rounded-xl border px-4 py-3 text-sm transition-colors',
+            'flex items-center justify-between rounded-xl border px-4 py-3.5 text-sm transition-colors',
             filters.favouritesOnly
-              ? 'border-primary/40 bg-primary/10 text-foreground'
+              ? 'border-primary/50 bg-primary/12 text-foreground'
               : 'text-muted-foreground hover:text-foreground border-transparent bg-white/5',
           )}
         >
           <span className="font-medium">{t('favouritesOnly')}</span>
           <Star
-            className={cn('size-4', filters.favouritesOnly && 'text-primary fill-current')}
+            className={cn('size-[1.15rem]', filters.favouritesOnly && 'text-primary fill-current')}
             aria-hidden
           />
         </button>
 
-        <Group label={t('muscleGroupLabel')}>
-          <FilterChips
-            options={muscleChips}
+        <Section label={t('muscleGroupLabel')}>
+          <OptionGrid
+            options={muscleOptions}
             value={filters.muscleGroup}
             onChange={(muscleGroup) => setFilters({ muscleGroup })}
             label={t('muscleGroupLabel')}
-            className={WRAPPED}
           />
-        </Group>
+        </Section>
 
-        <Group label={t('equipmentLabel')}>
-          <FilterChips
-            options={equipmentChips}
-            value={filters.equipment}
+        <Section label={t('equipmentLabel')}>
+          <OptionGrid
+            options={equipmentOptions}
+            value={filters.equipment as Equipment | null}
             onChange={(equipment) => setFilters({ equipment })}
             label={t('equipmentLabel')}
-            className={WRAPPED}
           />
-        </Group>
+        </Section>
 
-        <Group label={t('categoryLabel')}>
-          <FilterChips
-            options={categoryChips}
+        <Section label={t('categoryLabel')}>
+          <OptionGrid
+            options={categoryOptions}
             value={filters.category}
             onChange={(category) => setFilters({ category })}
             label={t('categoryLabel')}
-            className={WRAPPED}
           />
-        </Group>
+        </Section>
 
         {activeCount > 0 && (
-          <Button variant="secondary" className="rounded-full" onClick={onClear}>
+          <Button variant="secondary" className="h-12 rounded-full" onClick={onClear}>
             {t('clearAll')}
           </Button>
         )}
@@ -125,9 +123,9 @@ export function ExerciseFilters({
   )
 }
 
-function Group({ label, children }: { label: string; children: React.ReactNode }) {
+function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2.5">
       <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">{label}</p>
       {children}
     </div>

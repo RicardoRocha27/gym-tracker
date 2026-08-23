@@ -2,11 +2,14 @@ import { useTranslation } from 'react-i18next'
 import { AmbientGlow } from '@/components/atoms/AmbientGlow'
 import { Wordmark } from '@/components/atoms/Wordmark'
 import { Button } from '@/components/vendor/button'
+import { useHideSplash } from '@/core/boot/useHideSplash'
 import { useGoogleSignIn } from '../hooks/useGoogleSignIn'
 
 export function SignInPage() {
   const { t } = useTranslation('auth')
   const { signIn, pending, error } = useGoogleSignIn()
+
+  useHideSplash(true)
 
   return (
     <main className="relative flex min-h-dvh flex-col items-center px-6 py-10">

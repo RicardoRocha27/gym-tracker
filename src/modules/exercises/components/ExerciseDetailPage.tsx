@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { Spinner } from '@/components/atoms/Spinner'
+import { useHideSplash } from '@/core/boot/useHideSplash'
 import { useExercise } from '../api/queries/useExercise'
 import { exerciseImageUrl } from '../utils/images'
 
@@ -9,6 +10,9 @@ export function ExerciseDetailPage() {
   const { t } = useTranslation('exercises')
   const { exerciseId } = useParams()
   const { data: exercise, isPending, isError } = useExercise(exerciseId)
+
+  // Deep-linking straight to a detail page: the splash covers this fetch too.
+  useHideSplash(!isPending)
 
   if (isPending) {
     return (

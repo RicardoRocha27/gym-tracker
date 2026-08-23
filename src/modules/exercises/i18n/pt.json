@@ -57,5 +57,6 @@
   "category_powerlifting": "Powerlifting",
   "category_olympic_weightlifting": "Olímpico",
   "category_strongman": "Strongman",
-  "category_cardio": "Cardio"
+  "category_cardio": "Cardio",
+  "failedHint": "Verifique a ligação e tente novamente -- nada foi perdido."
 }

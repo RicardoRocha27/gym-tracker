@@ -10,6 +10,10 @@ import { cn } from '@/lib/utils'
  *
  * Decorative and inert -- it never receives pointer events, and carries no label because
  * there is nothing to announce.
+ *
+ * Sits at -z-10, which means it paints beneath page content but above the canvas. That only
+ * holds while the root element has no background of its own: give html a background and
+ * body stops propagating to the canvas, starts painting its own box, and covers this.
  */
 export function AmbientGlow({
   accent = false,

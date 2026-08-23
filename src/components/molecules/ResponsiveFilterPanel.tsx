@@ -41,7 +41,9 @@ export function ResponsiveFilterPanel({
           <DrawerHeader className="text-left">
             <DrawerTitle>{title}</DrawerTitle>
           </DrawerHeader>
-          <div className="max-h-[65dvh] overflow-y-auto px-4 pb-8">{children}</div>
+          <div className="max-h-[65dvh] overflow-y-auto overscroll-contain px-4 pb-8">
+            {children}
+          </div>
         </DrawerContent>
       </Drawer>
     )
@@ -50,9 +52,19 @@ export function ResponsiveFilterPanel({
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-      <PopoverContent align="end" className="w-80 p-4">
-        <p className="mb-3 text-sm font-semibold">{title}</p>
-        {children}
+      <PopoverContent align="end" className="w-[22rem] overflow-hidden p-0">
+        <p className="border-b px-4 py-3 text-sm font-semibold">{title}</p>
+        <div
+          className="overflow-y-auto overscroll-contain p-4"
+          // Radix measures the space between the trigger and the viewport edge and exposes
+          // it here, so the panel uses what is actually available rather than a guessed
+          // fraction of the screen. The fallback keeps it bounded if the var is ever absent.
+          style={{
+            maxHeight: 'min(32rem, var(--radix-popover-content-available-height, 70dvh))',
+          }}
+        >
+          {children}
+        </div>
       </PopoverContent>
     </Popover>
   )

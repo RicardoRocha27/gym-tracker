@@ -1,21 +1,24 @@
-import { useTranslation } from 'react-i18next'
 import { Navigate, Outlet } from 'react-router'
-import { Spinner } from '@/components/atoms/Spinner'
+import { bootProgress } from '@/core/boot/splash'
+import { useHideSplash } from '@/core/boot/useHideSplash'
+import { useSplashProgress } from '@/core/boot/useSplashProgress'
 import { paths } from '@/core/navigation/routes'
 import { useAuth } from '../hooks/useAuth'
 
 export function RequireAuth() {
-  const { t } = useTranslation('auth')
   const { status } = useAuth()
 
-  // The one place the brief allows a spinner: content genuinely cannot be shown yet.
-  if (status === 'loading') {
-    return (
-      <div className="flex min-h-dvh items-center justify-center">
-        <Spinner label={t('loading')} />
-      </div>
-    )
-  }
+  // Signed out means the sign-in screen, which needs no data and is ready immediately. Being
+  // signed in hands the decision to the screen that renders, which knows about its own fetch.
+  useHideSplash(status === 'signedOut')
+
+  // Knowing whether there is a session is the second milestone; the screen that renders next
+  // reports the last one when its data lands.
+  useSplashProgress(status === 'loading' ? null : bootProgress.sessionKnown)
+
+  // Nothing to render while the session is unknown: the splash from index.html is still
+  // covering the screen, and drawing a second loading state under it is what caused the jump.
+  if (status === 'loading') return null
 
   return status === 'signedIn' ? <Outlet /> : <Navigate to={paths.signIn} replace />
 }
