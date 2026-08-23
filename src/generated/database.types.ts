@@ -439,6 +439,10 @@ export type Database = {
       save_routine: { Args: { payload: Json }; Returns: string }
       show_limit: { Args: never; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
+      start_workout: {
+        Args: { p_routine_id?: string; p_workout_id: string }
+        Returns: string
+      }
     }
     Enums: {
       exercise_category:
