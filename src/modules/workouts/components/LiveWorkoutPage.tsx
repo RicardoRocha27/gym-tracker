@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { Spinner } from '@/components/atoms/Spinner'
@@ -22,7 +22,10 @@ import {
 } from '@/components/vendor/empty'
 import { useHideSplash } from '@/core/boot/useHideSplash'
 import { paths } from '@/core/navigation/routes'
+import type { PickedExercise } from '../api/actions/addWorkoutExercise'
+import { useAddWorkoutExercise } from '../api/mutations/useAddWorkoutExercise'
 import { useAddWorkoutSet } from '../api/mutations/useAddWorkoutSet'
+import { useDeleteWorkoutExercise } from '../api/mutations/useDeleteWorkoutExercise'
 import { useDeleteWorkoutSet } from '../api/mutations/useDeleteWorkoutSet'
 import { useSetWorkoutStatus } from '../api/mutations/useSetWorkoutStatus'
 import { useUpdateWorkoutSet } from '../api/mutations/useUpdateWorkoutSet'
@@ -35,15 +38,29 @@ import { formatDuration } from '../utils/formatDuration'
 import { RestTimerBar } from './RestTimerBar'
 import { WorkoutExerciseCard } from './WorkoutExerciseCard'
 
-export function LiveWorkoutPage() {
+/**
+ * `renderPicker` is a slot, not an import. Choosing an exercise is the library's job and
+ * slices do not reach into each other, so app/ fills this hole with the library's own picker.
+ */
+export function LiveWorkoutPage({
+  renderPicker,
+}: {
+  renderPicker?: (props: {
+    onPick: (exercise: PickedExercise) => void
+    pending: boolean
+  }) => ReactNode
+}) {
   const { t } = useTranslation('workouts')
   const navigate = useNavigate()
   const [discarding, setDiscarding] = useState(false)
+  const [removingExerciseId, setRemovingExerciseId] = useState<string | null>(null)
   const { data: workout, isPending } = useActiveWorkout()
   const status = useSetWorkoutStatus()
   const patchSet = useUpdateWorkoutSet()
   const addSet = useAddWorkoutSet()
   const removeSet = useDeleteWorkoutSet()
+  const addExercise = useAddWorkoutExercise()
+  const removeExercise = useDeleteWorkoutExercise()
   const { data: lastPerformance, isSuccess: historyKnown } = useLastPerformance(workout?.id)
   const rest = useRestTimer(workout)
   const elapsed = useElapsed(workout?.started_at)
@@ -105,6 +122,14 @@ export function LiveWorkoutPage() {
               }
               onPatchSet={(setId, patch) => patchSet.mutate({ setId, patch })}
               onRemoveSet={(setId) => removeSet.mutate(setId)}
+              onRemoveExercise={() => {
+                // Nothing logged yet means nothing to lose, so it just goes.
+                if (exercise.workout_sets.some((set) => set.completed_at !== null)) {
+                  setRemovingExerciseId(exercise.id)
+                } else {
+                  removeExercise.mutate(exercise.id)
+                }
+              }}
               onAddSet={() =>
                 addSet.mutate({
                   workoutExerciseId: exercise.id,
@@ -116,6 +141,22 @@ export function LiveWorkoutPage() {
             />
           ))}
         </ol>
+      )}
+
+      {renderPicker?.({
+        pending: addExercise.isPending,
+        onPick: (exercise) =>
+          addExercise.mutate({
+            workoutId: workout.id,
+            exercise,
+            position: workout.workout_exercises.length + 1,
+          }),
+      })}
+
+      {(addExercise.isError || removeExercise.isError) && (
+        <p role="alert" className="text-destructive text-sm">
+          {t('exerciseFailed')}
+        </p>
       )}
 
       {(patchSet.isError || removeSet.isError || addSet.isError) && (
@@ -166,6 +207,29 @@ export function LiveWorkoutPage() {
           onDismiss={rest.dismiss}
         />
       )}
+
+      <AlertDialog
+        open={removingExerciseId !== null}
+        onOpenChange={(open) => !open && setRemovingExerciseId(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('removeExerciseConfirmTitle')}</AlertDialogTitle>
+            <AlertDialogDescription>{t('removeExerciseConfirmBody')}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                if (removingExerciseId) removeExercise.mutate(removingExerciseId)
+                setRemovingExerciseId(null)
+              }}
+            >
+              {t('removeExerciseConfirm')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog open={discarding} onOpenChange={setDiscarding}>
         <AlertDialogContent>

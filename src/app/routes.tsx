@@ -6,11 +6,11 @@ import { CustomExercisePage } from '@/modules/exercises/components/CustomExercis
 import { ExerciseDetailPage } from '@/modules/exercises/components/ExerciseDetailPage'
 import { ExercisesPage } from '@/modules/exercises/components/ExercisesPage'
 import { RoutinesPage } from '@/modules/routines/components/RoutinesPage'
-import { LiveWorkoutPage } from '@/modules/workouts/components/LiveWorkoutPage'
 import { WorkoutHistoryPage } from '@/modules/workouts/components/WorkoutHistoryPage'
 import { WorkoutSummaryPage } from '@/modules/workouts/components/WorkoutSummaryPage'
 import { AppShellRoute } from './AppShellRoute'
 import { HomeRoute } from './HomeRoute'
+import { LiveWorkoutRoute } from './LiveWorkoutRoute'
 import { Placeholder } from './Placeholder'
 import { RoutineBuilderRoute } from './RoutineBuilderRoute'
 import { RoutineDetailRoute } from './RoutineDetailRoute'
@@ -36,7 +36,7 @@ export const router = createBrowserRouter([
           { path: paths.newExercise, element: <CustomExercisePage /> },
           { path: `${paths.exercises}/:exerciseId/edit`, element: <CustomExercisePage /> },
           { path: `${paths.exercises}/:exerciseId`, element: <ExerciseDetailPage /> },
-          { path: paths.workout, element: <LiveWorkoutPage /> },
+          { path: paths.workout, element: <LiveWorkoutRoute /> },
           { path: paths.workouts, element: <WorkoutHistoryPage /> },
           { path: `${paths.workouts}/:workoutId`, element: <WorkoutSummaryPage /> },
           { path: paths.progress, element: <Placeholder titleKey="progress" /> },

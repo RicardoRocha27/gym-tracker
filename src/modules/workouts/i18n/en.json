@@ -63,5 +63,12 @@
   "historyMore": "Loading more",
   "historyBack": "Home",
   "recentTitle": "Recent workouts",
-  "seeAll": "See all"
+  "seeAll": "See all",
+  "addExercise": "Add exercise",
+  "removeExercise": "Remove exercise",
+  "removeExerciseConfirmTitle": "Remove this exercise?",
+  "removeExerciseConfirmBody": "The sets you logged for it will be deleted with it.",
+  "removeExerciseConfirm": "Remove",
+  "exerciseFailed": "The workout did not change. Try again.",
+  "adding": "Adding"
 }

@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/vendor/button'
 import type { LastPerformance } from '../api/actions/fetchLastPerformance'
@@ -13,6 +13,7 @@ export function WorkoutExerciseCard({
   onPatchSet,
   onAddSet,
   onRemoveSet,
+  onRemoveExercise,
   addPending,
   lastPerformance,
   historyKnown,
@@ -22,6 +23,7 @@ export function WorkoutExerciseCard({
   onPatchSet: (setId: string, patch: SetPatch) => void
   onAddSet: () => void
   onRemoveSet: (setId: string) => void
+  onRemoveExercise: () => void
   addPending: boolean
   lastPerformance?: LastPerformance
   /**
@@ -43,6 +45,14 @@ export function WorkoutExerciseCard({
           {index + 1}
         </span>
         <h2 className="min-w-0 flex-1 font-semibold break-words">{exercise.exercise_name}</h2>
+        <button
+          type="button"
+          aria-label={t('removeExercise')}
+          onClick={onRemoveExercise}
+          className="text-muted-foreground hover:text-destructive -my-1 grid size-8 shrink-0 place-items-center rounded-full transition-colors"
+        >
+          <Trash2 className="size-4" aria-hidden />
+        </button>
       </div>
 
       {/* Beside today's inputs, never above the fold and never a separate screen: the brief's

@@ -63,5 +63,12 @@
   "historyMore": "A carregar mais",
   "historyBack": "Início",
   "recentTitle": "Treinos recentes",
-  "seeAll": "Ver tudo"
+  "seeAll": "Ver tudo",
+  "addExercise": "Adicionar exercício",
+  "removeExercise": "Remover exercício",
+  "removeExerciseConfirmTitle": "Remover este exercício?",
+  "removeExerciseConfirmBody": "As séries que registaste nele serão eliminadas com ele.",
+  "removeExerciseConfirm": "Remover",
+  "exerciseFailed": "O treino não foi alterado. Tenta novamente.",
+  "adding": "A adicionar"
 }

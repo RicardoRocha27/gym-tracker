@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { WorkoutDetail, WorkoutSet } from '../api/types'
-import { appendSet, patchSet, removeSet } from './patchActiveWorkout'
+import { appendSet, patchSet, removeExercise, removeSet } from './patchActiveWorkout'
 
 const workout = () =>
   ({
@@ -62,5 +62,18 @@ describe('appendSet', () => {
     const next = appendSet(workout(), 'e2', { id: 's4', reps: 10 } as unknown as WorkoutSet)
     expect(next.workout_exercises[1].workout_sets.map((s) => s.id)).toEqual(['s3', 's4'])
     expect(next.workout_exercises[0].workout_sets).toHaveLength(2)
+  })
+})
+
+describe('removeExercise', () => {
+  it('drops the exercise and every set under it', () => {
+    const next = removeExercise(workout(), 'e1')
+    expect(next.workout_exercises.map((e) => e.id)).toEqual(['e2'])
+    expect(next.workout_exercises.flatMap((e) => e.workout_sets).map((s) => s.id)).toEqual(['s3'])
+  })
+
+  it('leaves the workout as it was when the id matches nothing', () => {
+    const next = removeExercise(workout(), 'gone')
+    expect(next.workout_exercises.map((e) => e.id)).toEqual(['e1', 'e2'])
   })
 })

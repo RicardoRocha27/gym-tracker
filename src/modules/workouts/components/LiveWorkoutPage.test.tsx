@@ -10,6 +10,8 @@ import { workoutsMessages } from '../i18n'
 const fetchActiveWorkout = vi.fn()
 const updateWorkoutSet = vi.fn()
 const setWorkoutStatus = vi.fn()
+const deleteWorkoutExercise = vi.fn()
+const addWorkoutExercise = vi.fn()
 
 vi.mock('../api/actions/fetchActiveWorkout', () => ({
   fetchActiveWorkout: () => fetchActiveWorkout(),
@@ -22,6 +24,12 @@ vi.mock('../api/actions/fetchLastPerformance', () => ({
 }))
 vi.mock('../api/actions/setWorkoutStatus', () => ({
   setWorkoutStatus: (...args: unknown[]) => setWorkoutStatus(...args),
+}))
+vi.mock('../api/actions/deleteWorkoutExercise', () => ({
+  deleteWorkoutExercise: (...args: unknown[]) => deleteWorkoutExercise(...args),
+}))
+vi.mock('../api/actions/addWorkoutExercise', () => ({
+  addWorkoutExercise: (...args: unknown[]) => addWorkoutExercise(...args),
 }))
 vi.mock('@/core/boot/useHideSplash', () => ({ useHideSplash: () => {} }))
 
@@ -66,6 +74,8 @@ beforeEach(() => {
   localStorage.clear()
   updateWorkoutSet.mockResolvedValue(undefined)
   setWorkoutStatus.mockResolvedValue(undefined)
+  deleteWorkoutExercise.mockResolvedValue(undefined)
+  addWorkoutExercise.mockResolvedValue('e9')
 })
 
 const renderPage = () =>
@@ -146,5 +156,83 @@ describe('finishing a workout', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Finish workout' }))
 
     await vi.waitFor(() => expect(window.location.pathname).toBe('/workouts/w1'))
+  })
+})
+
+describe('changing the exercises mid-workout', () => {
+  it('removes an untouched exercise straight away, since there is nothing to lose', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Remove exercise' }))
+
+    await vi.waitFor(() => expect(deleteWorkoutExercise).toHaveBeenCalled())
+    expect(screen.queryByRole('alertdialog')).toBeNull()
+  })
+
+  it('asks first when sets have been logged against it', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout('2026-08-23T10:00:00Z'))
+    renderPage()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Remove exercise' }))
+
+    expect(await screen.findByRole('alertdialog')).toBeTruthy()
+    expect(deleteWorkoutExercise).not.toHaveBeenCalled()
+  })
+
+  it('removes it once that is confirmed', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout('2026-08-23T10:00:00Z'))
+    renderPage()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Remove exercise' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Remove' }))
+
+    await vi.waitFor(() => expect(deleteWorkoutExercise).toHaveBeenCalledWith('e1'))
+  })
+
+  it('keeps the exercise when the confirmation is dismissed', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout('2026-08-23T10:00:00Z'))
+    renderPage()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Remove exercise' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Cancel' }))
+
+    expect(deleteWorkoutExercise).not.toHaveBeenCalled()
+    expect(screen.getByText('Bench')).toBeTruthy()
+  })
+
+  it('adds a picked exercise at the end of what is already there', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    render(
+      <I18nextProvider i18n={i18n}>
+        <LiveWorkoutPage
+          renderPicker={({ onPick }) => (
+            <button
+              type="button"
+              onClick={() =>
+                onPick({
+                  id: 'x9',
+                  name: 'Cable Fly',
+                  tracking_format: 'weight_reps',
+                  default_rest_seconds: 60,
+                })
+              }
+            >
+              pick
+            </button>
+          )}
+        />
+      </I18nextProvider>,
+      { wrapper: withProviders() },
+    )
+
+    await userEvent.click(await screen.findByRole('button', { name: 'pick' }))
+
+    await vi.waitFor(() =>
+      expect(addWorkoutExercise.mock.calls[0][0]).toMatchObject({
+        workoutId: 'w1',
+        position: 2,
+      }),
+    )
   })
 })

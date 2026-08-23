@@ -55,3 +55,11 @@ export function appendSet(
     ),
   }
 }
+
+/** Drops an exercise, and with it every set under it. */
+export function removeExercise(workout: WorkoutDetail, exerciseId: string): WorkoutDetail {
+  return {
+    ...workout,
+    workout_exercises: workout.workout_exercises.filter((exercise) => exercise.id !== exerciseId),
+  }
+}
