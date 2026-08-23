@@ -28,7 +28,9 @@ import { useSetWorkoutStatus } from '../api/mutations/useSetWorkoutStatus'
 import { useUpdateWorkoutSet } from '../api/mutations/useUpdateWorkoutSet'
 import { useActiveWorkout } from '../api/queries/useActiveWorkout'
 import { useLastPerformance } from '../api/queries/useLastPerformance'
+import { useRestTimer } from '../hooks/useRestTimer'
 import { countSets } from '../utils/countSets'
+import { RestTimerBar } from './RestTimerBar'
 import { WorkoutExerciseCard } from './WorkoutExerciseCard'
 
 export function LiveWorkoutPage() {
@@ -41,6 +43,7 @@ export function LiveWorkoutPage() {
   const addSet = useAddWorkoutSet()
   const removeSet = useDeleteWorkoutSet()
   const { data: lastPerformance, isSuccess: historyKnown } = useLastPerformance(workout?.id)
+  const rest = useRestTimer(workout)
 
   useHideSplash(!isPending)
 
@@ -145,6 +148,17 @@ export function LiveWorkoutPage() {
           {t('discard')}
         </Button>
       </div>
+
+      {rest.rest && (
+        <RestTimerBar
+          remaining={rest.rest.remaining}
+          total={rest.rest.total}
+          label={rest.rest.label}
+          done={rest.rest.done}
+          onExtend={() => rest.extend(30)}
+          onDismiss={rest.dismiss}
+        />
+      )}
 
       <AlertDialog open={discarding} onOpenChange={setDiscarding}>
         <AlertDialogContent>

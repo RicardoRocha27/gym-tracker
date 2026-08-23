@@ -39,6 +39,7 @@ export function WorkoutSetRow({
   const toggleDone = () => {
     // Commit the inputs before the completion, so the tick never records a stale number.
     for (const field of ['weight', 'reps', 'seconds'] as const) commitField(field)
+    // The rest is read back off this timestamp, so nothing else has to be told about it.
     onPatch({ completed_at: done ? null : new Date().toISOString() })
   }
 

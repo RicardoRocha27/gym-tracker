@@ -34,5 +34,9 @@
   "restHint": "Rest {{seconds}}s",
   "setFailed": "That set did not save. Try again.",
   "lastTime": "Last time",
-  "lastTimeNone": "First time doing this"
+  "lastTimeNone": "First time doing this",
+  "resting": "Resting",
+  "restDone": "Rest done",
+  "skipRest": "Skip",
+  "addThirty": "+30s"
 }

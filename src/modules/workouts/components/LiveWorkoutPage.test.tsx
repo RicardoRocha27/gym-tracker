@@ -1,0 +1,121 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { I18nextProvider } from 'react-i18next'
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { i18n, initI18n } from '@/core/i18n/config'
+import { withProviders } from '@/test/providers'
+import type { WorkoutDetail } from '../api/types'
+import { workoutsMessages } from '../i18n'
+
+const fetchActiveWorkout = vi.fn()
+const updateWorkoutSet = vi.fn()
+
+vi.mock('../api/actions/fetchActiveWorkout', () => ({
+  fetchActiveWorkout: () => fetchActiveWorkout(),
+}))
+vi.mock('../api/actions/updateWorkoutSet', () => ({
+  updateWorkoutSet: (...args: unknown[]) => updateWorkoutSet(...args),
+}))
+vi.mock('../api/actions/fetchLastPerformance', () => ({
+  fetchLastPerformance: () => Promise.resolve({}),
+}))
+vi.mock('@/core/boot/useHideSplash', () => ({ useHideSplash: () => {} }))
+
+const { LiveWorkoutPage } = await import('./LiveWorkoutPage')
+
+const workout = (completedAt: string | null): WorkoutDetail =>
+  ({
+    id: 'w1',
+    routine_name: 'Push',
+    started_at: '2026-08-23T09:50:00Z',
+    status: 'active',
+    workout_exercises: [
+      {
+        id: 'e1',
+        exercise_id: 'x1',
+        exercise_name: 'Bench',
+        tracking_format: 'weight_reps',
+        position: 1,
+        rest_seconds: 90,
+        notes: null,
+        workout_sets: [
+          {
+            id: 's1',
+            position: 1,
+            weight: 60,
+            reps: 8,
+            seconds: null,
+            rpe: null,
+            is_warmup: false,
+            notes: null,
+            completed_at: completedAt,
+          },
+        ],
+      },
+    ],
+  }) as unknown as WorkoutDetail
+
+beforeAll(() => initI18n({ workouts: workoutsMessages }))
+
+beforeEach(() => {
+  vi.clearAllMocks()
+  localStorage.clear()
+  updateWorkoutSet.mockResolvedValue(undefined)
+})
+
+const renderPage = () =>
+  render(
+    <I18nextProvider i18n={i18n}>
+      <LiveWorkoutPage />
+    </I18nextProvider>,
+    { wrapper: withProviders() },
+  )
+
+describe('LiveWorkoutPage rest timer', () => {
+  it('shows the rest timer as soon as a set is ticked', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    const tick = await screen.findByRole('button', { name: 'Mark done' })
+    expect(screen.queryByRole('timer')).toBeNull()
+
+    await userEvent.click(tick)
+
+    expect(await screen.findByRole('timer')).toBeTruthy()
+    expect(screen.getByRole('timer').textContent).toContain('1:30')
+  })
+
+  it('keeps the timer when a set is ticked while an earlier edit is still in flight', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    const reps = await screen.findByLabelText('Reps')
+    await userEvent.clear(reps)
+    await userEvent.type(reps, '10')
+
+    // Blurring commits the reps edit; the tick lands while that write is unresolved.
+    let resolveEdit: () => void = () => {}
+    updateWorkoutSet.mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          resolveEdit = () => resolve()
+        }),
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: 'Mark done' }))
+    expect(await screen.findByRole('timer')).toBeTruthy()
+
+    resolveEdit()
+    expect(await screen.findByRole('timer')).toBeTruthy()
+  })
+
+  it('drops the timer when the write is rejected, because the set was not logged', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    updateWorkoutSet.mockRejectedValue(new Error('offline'))
+    renderPage()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Mark done' }))
+
+    await vi.waitFor(() => expect(screen.queryByRole('timer')).toBeNull())
+  })
+})

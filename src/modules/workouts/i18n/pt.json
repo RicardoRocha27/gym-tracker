@@ -34,5 +34,9 @@
   "restHint": "Descanso {{seconds}}s",
   "setFailed": "A série não foi guardada. Tente novamente.",
   "lastTime": "Última vez",
-  "lastTimeNone": "Primeira vez a fazer este"
+  "lastTimeNone": "Primeira vez a fazer este",
+  "resting": "Descanso",
+  "restDone": "Descanso terminado",
+  "skipRest": "Saltar",
+  "addThirty": "+30s"
 }
