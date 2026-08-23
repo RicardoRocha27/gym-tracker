@@ -105,5 +105,8 @@
   "group_core": "Core",
   "group_legs": "Legs",
   "back": "Back",
-  "customOnly": "My exercises only"
+  "customOnly": "My exercises only",
+  "pickerTitle": "Add an exercise",
+  "pickerHint": "Search your library",
+  "pickerEmpty": "No exercises match"
 }

@@ -1,33 +1,44 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useRef } from 'react'
 
 /**
- * Calls `onVisible` whenever the returned element scrolls into view. Generic on purpose:
- * it knows nothing about what is being loaded, only that something came into view.
+ * Calls `onVisible` whenever the returned element scrolls into view. Generic on purpose: it
+ * knows nothing about what is being loaded, only that something came into view.
  *
- * The callback is held in a ref so passing an inline arrow does not tear down and rebuild
- * the observer on every render.
+ * Returns a callback ref rather than a ref object, so observation begins exactly when the
+ * node attaches. An effect reading a ref object only sees nodes that exist by its first run,
+ * which silently misses anything mounted in a later commit -- content inside a Radix portal,
+ * a section revealed by state, a remount. The symptom is a sentinel that renders and is never
+ * observed.
+ *
+ * The callback is held in a ref so passing an inline arrow does not tear down the observer on
+ * every render.
  */
-export function useOnVisible<T extends HTMLElement = HTMLDivElement>(
+export function useOnVisible<T extends Element = HTMLDivElement>(
   onVisible: () => void,
   { enabled = true, rootMargin = '200px' }: { enabled?: boolean; rootMargin?: string } = {},
 ) {
-  const ref = useRef<T>(null)
   const callback = useRef(onVisible)
   callback.current = onVisible
 
-  useEffect(() => {
-    const element = ref.current
-    if (!element || !enabled || typeof IntersectionObserver === 'undefined') return
+  const observer = useRef<IntersectionObserver | null>(null)
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) callback.current()
-      },
-      { rootMargin },
-    )
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [enabled, rootMargin])
+  return useCallback(
+    (node: T | null) => {
+      // React calls this with null when the node detaches, and with the node when it attaches,
+      // so both directions are handled here rather than in a cleanup.
+      observer.current?.disconnect()
+      observer.current = null
 
-  return ref
+      if (!node || !enabled || typeof IntersectionObserver === 'undefined') return
+
+      observer.current = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) callback.current()
+        },
+        { rootMargin },
+      )
+      observer.current.observe(node)
+    },
+    [enabled, rootMargin],
+  )
 }

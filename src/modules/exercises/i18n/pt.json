@@ -105,5 +105,8 @@
   "group_core": "Core",
   "group_legs": "Pernas",
   "back": "Voltar",
-  "customOnly": "Apenas os meus exercícios"
+  "customOnly": "Apenas os meus exercícios",
+  "pickerTitle": "Adicionar exercício",
+  "pickerHint": "Procure na sua biblioteca",
+  "pickerEmpty": "Nenhum exercício corresponde"
 }

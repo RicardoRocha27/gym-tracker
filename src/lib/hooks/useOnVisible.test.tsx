@@ -1,4 +1,5 @@
-import { render } from '@testing-library/react'
+import { act, render } from '@testing-library/react'
+import { useState } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useOnVisible } from './useOnVisible'
 
@@ -22,10 +23,23 @@ beforeEach(() => {
   )
 })
 
-// Attached through render, the way it is really used: refs are set before effects run.
 function Probe({ onVisible, enabled = true }: { onVisible: () => void; enabled?: boolean }) {
   const ref = useOnVisible<HTMLDivElement>(onVisible, { enabled })
   return <div ref={ref} data-testid="sentinel" />
+}
+
+/** Mounts the sentinel a commit later, the way a portal or a revealed section does. */
+function LateProbe({ onVisible }: { onVisible: () => void }) {
+  const ref = useOnVisible<HTMLDivElement>(onVisible)
+  const [mounted, setMounted] = useState(false)
+  return (
+    <>
+      <button type="button" onClick={() => setMounted(true)}>
+        mount
+      </button>
+      {mounted && <div ref={ref} />}
+    </>
+  )
 }
 
 describe('useOnVisible', () => {
@@ -48,7 +62,19 @@ describe('useOnVisible', () => {
     expect(observe).not.toHaveBeenCalled()
   })
 
-  it('disconnects on unmount', () => {
+  it('observes an element that only appears in a later commit', () => {
+    const onVisible = vi.fn()
+    const { getByRole } = render(<LateProbe onVisible={onVisible} />)
+    expect(observe).not.toHaveBeenCalled()
+
+    act(() => getByRole('button').click())
+
+    expect(observe).toHaveBeenCalledOnce()
+    trigger([{ isIntersecting: true }])
+    expect(onVisible).toHaveBeenCalledOnce()
+  })
+
+  it('disconnects when the element detaches', () => {
     const { unmount } = render(<Probe onVisible={vi.fn()} />)
     unmount()
     expect(disconnect).toHaveBeenCalled()

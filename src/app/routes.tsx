@@ -8,6 +8,7 @@ import { ExerciseDetailPage } from '@/modules/exercises/components/ExerciseDetai
 import { ExercisesPage } from '@/modules/exercises/components/ExercisesPage'
 import { RoutinesPage } from '@/modules/routines/components/RoutinesPage'
 import { Placeholder } from './Placeholder'
+import { RoutineBuilderRoute } from './RoutineBuilderRoute'
 
 // The route-to-slice mapping lives here and nowhere else. These placeholders become slice
 // components as each slice is built; the paths stay put.
@@ -21,6 +22,9 @@ export const router = createBrowserRouter([
         children: [
           { path: paths.home, element: <Placeholder titleKey="home" /> },
           { path: paths.routines, element: <RoutinesPage /> },
+          // Before the :routineId route, or "new" would be read as an id.
+          { path: paths.newRoutine, element: <RoutineBuilderRoute /> },
+          { path: `${paths.routines}/:routineId/edit`, element: <RoutineBuilderRoute /> },
           { path: paths.exercises, element: <ExercisesPage /> },
           // Before the :exerciseId route, or "new" would be read as an id.
           { path: paths.newExercise, element: <CustomExercisePage /> },

@@ -65,3 +65,20 @@
   --color-warning: var(--warning);
   --color-info: var(--info);
 }
+
+/*
+  iOS Safari zooms the whole viewport when a focused control's text is under 16px, and there
+  is no way to opt out short of disabling pinch-zoom, which is worse. shadcn's Input and
+  Textarea already ship text-base md:text-sm for this reason; native-select does not, and a
+  raw input inherits whatever wraps it. Enforcing the floor here means a new control cannot
+  reintroduce it by forgetting a class.
+
+  max() rather than a flat 1rem so a deliberately larger control keeps its size.
+*/
+@media (width < 48rem) {
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 1em);
+  }
+}

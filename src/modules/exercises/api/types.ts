@@ -15,6 +15,7 @@ export type ExerciseListItem = Pick<
   | 'tracking_format'
   | 'level'
   | 'owner_id'
+  | 'default_rest_seconds'
 > & { is_favourite: boolean }
 
 export type ExerciseFilters = {
@@ -41,7 +42,7 @@ export const emptyFilters: ExerciseFilters = {
 }
 
 const BASE_COLUMNS =
-  'id, name, category, equipment, primary_muscles, images, tracking_format, level, owner_id'
+  'id, name, category, equipment, primary_muscles, images, tracking_format, level, owner_id, default_rest_seconds'
 
 /**
  * Favourites are embedded rather than fetched separately and merged in the browser: one
