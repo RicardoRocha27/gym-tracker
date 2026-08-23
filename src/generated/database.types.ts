@@ -436,6 +436,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_last_performance: {
+        Args: { p_workout_id: string }
+        Returns: {
+          exercise_id: string
+          performed_at: string
+          sets: Json
+        }[]
+      }
       save_routine: { Args: { payload: Json }; Returns: string }
       show_limit: { Args: never; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }

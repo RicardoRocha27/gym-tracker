@@ -1,8 +1,10 @@
 import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/vendor/button'
+import type { LastPerformance } from '../api/actions/fetchLastPerformance'
 import type { SetPatch } from '../api/actions/updateWorkoutSet'
 import type { WorkoutExercise, WorkoutSet } from '../api/types'
+import { formatPerformance } from '../utils/formatPerformance'
 import { WorkoutSetRow } from './WorkoutSetRow'
 
 export function WorkoutExerciseCard({
@@ -12,6 +14,8 @@ export function WorkoutExerciseCard({
   onAddSet,
   onRemoveSet,
   addPending,
+  lastPerformance,
+  historyKnown,
 }: {
   exercise: WorkoutExercise & { workout_sets: WorkoutSet[] }
   index: number
@@ -19,8 +23,18 @@ export function WorkoutExerciseCard({
   onAddSet: () => void
   onRemoveSet: (setId: string) => void
   addPending: boolean
+  lastPerformance?: LastPerformance
+  /**
+   * Whether history was actually read. Absent history and a failed read are different facts,
+   * and treating them alike made the screen claim "first time" whenever the request failed --
+   * which is how a missing function looked like a beginner's first session.
+   */
+  historyKnown: boolean
 }) {
   const { t } = useTranslation('workouts')
+  const summary = lastPerformance
+    ? formatPerformance(lastPerformance.sets, exercise.tracking_format)
+    : null
 
   return (
     <li className="bg-card/50 flex flex-col gap-2 rounded-2xl border border-white/10 p-3">
@@ -30,6 +44,18 @@ export function WorkoutExerciseCard({
         </span>
         <h2 className="min-w-0 flex-1 font-semibold break-words">{exercise.exercise_name}</h2>
       </div>
+
+      {/* Beside today's inputs, never above the fold and never a separate screen: the brief's
+          point is that it is useful at the moment the set is being entered. Labelled, so it
+          cannot be mistaken for what has been logged today.
+          Nothing is rendered until history has been read -- saying "first time" on a failed
+          request would be stating something untrue with confidence. */}
+      {historyKnown && (
+        <p className="text-muted-foreground px-1 pl-9 text-xs">
+          <span className="font-semibold">{t('lastTime')}: </span>
+          {summary ?? t('lastTimeNone')}
+        </p>
+      )}
 
       <ol className="flex flex-col gap-1">
         {exercise.workout_sets.map((set, setIndex) => (

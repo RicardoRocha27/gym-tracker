@@ -32,5 +32,7 @@
   "seconds": "Segundos",
   "warmup": "Aquecimento",
   "restHint": "Descanso {{seconds}}s",
-  "setFailed": "A série não foi guardada. Tente novamente."
+  "setFailed": "A série não foi guardada. Tente novamente.",
+  "lastTime": "Última vez",
+  "lastTimeNone": "Primeira vez a fazer este"
 }

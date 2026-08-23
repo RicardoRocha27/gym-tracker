@@ -27,6 +27,7 @@ import { useDeleteWorkoutSet } from '../api/mutations/useDeleteWorkoutSet'
 import { useSetWorkoutStatus } from '../api/mutations/useSetWorkoutStatus'
 import { useUpdateWorkoutSet } from '../api/mutations/useUpdateWorkoutSet'
 import { useActiveWorkout } from '../api/queries/useActiveWorkout'
+import { useLastPerformance } from '../api/queries/useLastPerformance'
 import { countSets } from '../utils/countSets'
 import { WorkoutExerciseCard } from './WorkoutExerciseCard'
 
@@ -39,6 +40,7 @@ export function LiveWorkoutPage() {
   const patchSet = useUpdateWorkoutSet()
   const addSet = useAddWorkoutSet()
   const removeSet = useDeleteWorkoutSet()
+  const { data: lastPerformance, isSuccess: historyKnown } = useLastPerformance(workout?.id)
 
   useHideSplash(!isPending)
 
@@ -89,6 +91,10 @@ export function LiveWorkoutPage() {
               exercise={exercise}
               index={index}
               addPending={addSet.isPending}
+              historyKnown={historyKnown}
+              lastPerformance={
+                exercise.exercise_id ? lastPerformance?.[exercise.exercise_id] : undefined
+              }
               onPatchSet={(setId, patch) => patchSet.mutate({ setId, patch })}
               onRemoveSet={(setId) => removeSet.mutate(setId)}
               onAddSet={() =>
