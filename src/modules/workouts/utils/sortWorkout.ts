@@ -5,7 +5,7 @@ import type { WorkoutDetail } from '../api/types'
  * position with created_at as the tiebreaker, matching how routines read. Without this the
  * live screen could show set 3 above set 1.
  */
-export function sortWorkout(workout: WorkoutDetail): WorkoutDetail {
+export function sortWorkout<T extends WorkoutDetail>(workout: T): T {
   const byPosition = <T extends { position: number; created_at: string }>(a: T, b: T) =>
     a.position - b.position || a.created_at.localeCompare(b.created_at)
 

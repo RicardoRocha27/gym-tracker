@@ -74,5 +74,15 @@
   "notFoundHint": "Pode ter sido eliminada.",
   "restEvery": "Descanso {{seconds}}s",
   "noTarget": "—",
-  "noArchived": "Nada arquivado ainda"
+  "noArchived": "Nada arquivado ainda",
+  "syncTitle": "Este treino não coincidiu com a rotina",
+  "syncBody": "Alinha a rotina com os exercícios e séries que fizeste. Os teus objetivos ficam como estão.",
+  "syncUpdate": "Atualizar rotina",
+  "syncSaveAsNew": "Guardar como nova rotina",
+  "syncSaving": "A guardar",
+  "syncUpdated": "Rotina atualizada.",
+  "syncCreated": "Nova rotina guardada.",
+  "syncFailed": "A rotina não foi guardada. Tenta novamente.",
+  "syncNewTitle": "Guardar como nova rotina",
+  "syncNewConfirm": "Guardar"
 }

@@ -1,3 +1,4 @@
+import { useIsMutating } from '@tanstack/react-query'
 import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
@@ -23,10 +24,12 @@ import {
 import { useHideSplash } from '@/core/boot/useHideSplash'
 import { paths } from '@/core/navigation/routes'
 import type { PickedExercise } from '../api/actions/addWorkoutExercise'
+import { workoutKeys } from '../api/keys'
 import { useAddWorkoutExercise } from '../api/mutations/useAddWorkoutExercise'
 import { useAddWorkoutSet } from '../api/mutations/useAddWorkoutSet'
 import { useDeleteWorkoutExercise } from '../api/mutations/useDeleteWorkoutExercise'
 import { useDeleteWorkoutSet } from '../api/mutations/useDeleteWorkoutSet'
+import { useMoveWorkoutExercise } from '../api/mutations/useMoveWorkoutExercise'
 import { useSetWorkoutStatus } from '../api/mutations/useSetWorkoutStatus'
 import { useUpdateWorkoutSet } from '../api/mutations/useUpdateWorkoutSet'
 import { useActiveWorkout } from '../api/queries/useActiveWorkout'
@@ -61,9 +64,15 @@ export function LiveWorkoutPage({
   const removeSet = useDeleteWorkoutSet()
   const addExercise = useAddWorkoutExercise()
   const removeExercise = useDeleteWorkoutExercise()
+  const moveExercise = useMoveWorkoutExercise()
   const { data: lastPerformance, isSuccess: historyKnown } = useLastPerformance(workout?.id)
   const rest = useRestTimer(workout)
   const elapsed = useElapsed(workout?.started_at)
+
+  // Finishing reads the workout back by id, and that read is kept forever. If it overtakes a
+  // set still being written -- the last number typed before tapping Finish -- the summary
+  // would show the workout without it and never look again.
+  const savingSets = useIsMutating({ mutationKey: workoutKeys.setWrites }) > 0
 
   useHideSplash(!isPending)
 
@@ -122,6 +131,9 @@ export function LiveWorkoutPage({
               }
               onPatchSet={(setId, patch) => patchSet.mutate({ setId, patch })}
               onRemoveSet={(setId) => removeSet.mutate(setId)}
+              canMoveUp={index > 0}
+              canMoveDown={index < workout.workout_exercises.length - 1}
+              onMoveExercise={(direction) => moveExercise.move(workout, exercise.id, direction)}
               onRemoveExercise={() => {
                 // Nothing logged yet means nothing to lose, so it just goes.
                 if (exercise.workout_sets.some((set) => set.completed_at !== null)) {
@@ -153,7 +165,7 @@ export function LiveWorkoutPage({
           }),
       })}
 
-      {(addExercise.isError || removeExercise.isError) && (
+      {(addExercise.isError || removeExercise.isError || moveExercise.isError) && (
         <p role="alert" className="text-destructive text-sm">
           {t('exerciseFailed')}
         </p>
@@ -175,17 +187,25 @@ export function LiveWorkoutPage({
         <Button
           size="lg"
           className="h-13 rounded-full"
-          disabled={status.isPending}
+          disabled={status.isPending || savingSets}
           onClick={() =>
             status.mutate(
               { id: workout.id, status: 'completed' },
               {
-                onSuccess: () => navigate(`${paths.workouts}/${workout.id}`, { replace: true }),
+                onSuccess: () =>
+                  navigate(`${paths.workouts}/${workout.id}`, {
+                    replace: true,
+                    // Marks this as the session that just ended. The summary is also how a
+                    // past workout is read, and offering to rewrite a routine from one of
+                    // those would change the plan from a session long finished. Discarding
+                    // deliberately does not set it: that session did not happen.
+                    state: { justFinished: true },
+                  }),
               },
             )
           }
         >
-          {status.isPending ? t('finishing') : t('finish')}
+          {status.isPending || savingSets ? t('finishing') : t('finish')}
         </Button>
 
         <Button

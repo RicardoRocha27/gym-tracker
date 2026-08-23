@@ -7,13 +7,13 @@ import { ExerciseDetailPage } from '@/modules/exercises/components/ExerciseDetai
 import { ExercisesPage } from '@/modules/exercises/components/ExercisesPage'
 import { RoutinesPage } from '@/modules/routines/components/RoutinesPage'
 import { WorkoutHistoryPage } from '@/modules/workouts/components/WorkoutHistoryPage'
-import { WorkoutSummaryPage } from '@/modules/workouts/components/WorkoutSummaryPage'
 import { AppShellRoute } from './AppShellRoute'
 import { HomeRoute } from './HomeRoute'
 import { LiveWorkoutRoute } from './LiveWorkoutRoute'
 import { Placeholder } from './Placeholder'
 import { RoutineBuilderRoute } from './RoutineBuilderRoute'
 import { RoutineDetailRoute } from './RoutineDetailRoute'
+import { WorkoutSummaryRoute } from './WorkoutSummaryRoute'
 
 // The route-to-slice mapping lives here and nowhere else. These placeholders become slice
 // components as each slice is built; the paths stay put.
@@ -38,7 +38,7 @@ export const router = createBrowserRouter([
           { path: `${paths.exercises}/:exerciseId`, element: <ExerciseDetailPage /> },
           { path: paths.workout, element: <LiveWorkoutRoute /> },
           { path: paths.workouts, element: <WorkoutHistoryPage /> },
-          { path: `${paths.workouts}/:workoutId`, element: <WorkoutSummaryPage /> },
+          { path: `${paths.workouts}/:workoutId`, element: <WorkoutSummaryRoute /> },
           { path: paths.progress, element: <Placeholder titleKey="progress" /> },
           { path: paths.profile, element: <Placeholder titleKey="profile" /> },
         ],

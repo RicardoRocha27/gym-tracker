@@ -74,5 +74,15 @@
   "notFoundHint": "It may have been deleted.",
   "restEvery": "Rest {{seconds}}s",
   "noTarget": "—",
-  "noArchived": "Nothing archived yet"
+  "noArchived": "Nothing archived yet",
+  "syncTitle": "This workout did not match the routine",
+  "syncBody": "Bring the routine in line with the exercises and sets you did. Your targets stay as they are.",
+  "syncUpdate": "Update routine",
+  "syncSaveAsNew": "Save as new routine",
+  "syncSaving": "Saving",
+  "syncUpdated": "Routine updated.",
+  "syncCreated": "New routine saved.",
+  "syncFailed": "The routine did not save. Try again.",
+  "syncNewTitle": "Save as a new routine",
+  "syncNewConfirm": "Save"
 }

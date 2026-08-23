@@ -12,6 +12,7 @@ const updateWorkoutSet = vi.fn()
 const setWorkoutStatus = vi.fn()
 const deleteWorkoutExercise = vi.fn()
 const addWorkoutExercise = vi.fn()
+const reorderWorkoutExercises = vi.fn()
 
 vi.mock('../api/actions/fetchActiveWorkout', () => ({
   fetchActiveWorkout: () => fetchActiveWorkout(),
@@ -31,9 +32,40 @@ vi.mock('../api/actions/deleteWorkoutExercise', () => ({
 vi.mock('../api/actions/addWorkoutExercise', () => ({
   addWorkoutExercise: (...args: unknown[]) => addWorkoutExercise(...args),
 }))
+vi.mock('../api/actions/reorderWorkoutExercises', () => ({
+  reorderWorkoutExercises: (...args: unknown[]) => reorderWorkoutExercises(...args),
+}))
 vi.mock('@/core/boot/useHideSplash', () => ({ useHideSplash: () => {} }))
 
 const { LiveWorkoutPage } = await import('./LiveWorkoutPage')
+
+const pair = (): WorkoutDetail =>
+  ({
+    id: 'w1',
+    routine_name: 'Push',
+    started_at: '2026-08-23T09:50:00Z',
+    status: 'active',
+    workout_exercises: [
+      {
+        id: 'e1',
+        exercise_id: 'x1',
+        exercise_name: 'Bench',
+        tracking_format: 'weight_reps',
+        position: 1,
+        rest_seconds: 90,
+        workout_sets: [{ id: 's1', position: 1, reps: 8, is_warmup: false, completed_at: null }],
+      },
+      {
+        id: 'e2',
+        exercise_id: 'x2',
+        exercise_name: 'Row',
+        tracking_format: 'weight_reps',
+        position: 2,
+        rest_seconds: 90,
+        workout_sets: [{ id: 's2', position: 1, reps: 8, is_warmup: false, completed_at: null }],
+      },
+    ],
+  }) as unknown as WorkoutDetail
 
 const workout = (completedAt: string | null): WorkoutDetail =>
   ({
@@ -76,6 +108,7 @@ beforeEach(() => {
   setWorkoutStatus.mockResolvedValue(undefined)
   deleteWorkoutExercise.mockResolvedValue(undefined)
   addWorkoutExercise.mockResolvedValue('e9')
+  reorderWorkoutExercises.mockResolvedValue(undefined)
 })
 
 const renderPage = () =>
@@ -234,5 +267,105 @@ describe('changing the exercises mid-workout', () => {
         position: 2,
       }),
     )
+  })
+})
+
+describe('reordering the exercises', () => {
+  const names = () => screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+
+  it('moves an exercise up as soon as it is tapped', async () => {
+    fetchActiveWorkout.mockResolvedValue(pair())
+    renderPage()
+    expect(await screen.findByText('Bench')).toBeTruthy()
+    expect(names()).toEqual(['Bench', 'Row'])
+
+    await userEvent.click(screen.getAllByRole('button', { name: 'Move up' })[1])
+
+    expect(names()).toEqual(['Row', 'Bench'])
+  })
+
+  it('writes only the two positions that changed', async () => {
+    fetchActiveWorkout.mockResolvedValue(pair())
+    renderPage()
+    await screen.findByText('Bench')
+
+    await userEvent.click(screen.getAllByRole('button', { name: 'Move down' })[0])
+
+    await vi.waitFor(() =>
+      expect(reorderWorkoutExercises.mock.calls[0][0]).toEqual([
+        { id: 'e1', position: 2 },
+        { id: 'e2', position: 1 },
+      ]),
+    )
+  })
+
+  it('cannot move the first one up or the last one down', async () => {
+    fetchActiveWorkout.mockResolvedValue(pair())
+    renderPage()
+    await screen.findByText('Bench')
+
+    expect(screen.getAllByRole('button', { name: 'Move up' })[0].hasAttribute('disabled')).toBe(
+      true,
+    )
+    expect(screen.getAllByRole('button', { name: 'Move down' })[1].hasAttribute('disabled')).toBe(
+      true,
+    )
+  })
+
+  it('puts the order back when the write is refused', async () => {
+    reorderWorkoutExercises.mockRejectedValue(new Error('offline'))
+    fetchActiveWorkout.mockResolvedValue(pair())
+    renderPage()
+    await screen.findByText('Bench')
+
+    await userEvent.click(screen.getAllByRole('button', { name: 'Move up' })[1])
+
+    await vi.waitFor(() => expect(names()).toEqual(['Bench', 'Row']))
+  })
+})
+
+describe('finishing after an edit', () => {
+  it('does not finish while a set is still being written', async () => {
+    let resolveEdit: () => void = () => {}
+    updateWorkoutSet.mockImplementation(
+      () =>
+        new Promise<void>((resolve) => {
+          resolveEdit = () => resolve()
+        }),
+    )
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    // The last number typed before reaching for Finish.
+    const reps = await screen.findByLabelText('Reps')
+    await userEvent.clear(reps)
+    await userEvent.type(reps, '12')
+    await userEvent.tab()
+
+    const finish = screen.getByRole('button', { name: 'Finishing…' })
+    expect(finish.hasAttribute('disabled')).toBe(true)
+
+    resolveEdit()
+
+    await vi.waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Finish workout' }).hasAttribute('disabled')).toBe(
+        false,
+      ),
+    )
+  })
+
+  it('writes the typed reps before the workout is read back', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    const reps = await screen.findByLabelText('Reps')
+    await userEvent.clear(reps)
+    await userEvent.type(reps, '12')
+    await userEvent.tab()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Finish workout' }))
+
+    expect(updateWorkoutSet).toHaveBeenCalledWith('s1', { reps: 12 })
+    await vi.waitFor(() => expect(setWorkoutStatus).toHaveBeenCalled())
   })
 })

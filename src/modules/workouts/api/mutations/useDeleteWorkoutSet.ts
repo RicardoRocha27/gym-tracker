@@ -13,6 +13,8 @@ export function useDeleteWorkoutSet() {
   const queryClient = useQueryClient()
 
   return useMutation({
+    mutationKey: workoutKeys.setWrites,
+
     mutationFn: (setId: string) => deleteWorkoutSet(setId),
 
     onMutate: async (setId) => {

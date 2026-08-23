@@ -20,6 +20,8 @@ export function useUpdateWorkoutSet() {
   const queryClient = useQueryClient()
 
   return useMutation({
+    mutationKey: workoutKeys.setWrites,
+
     mutationFn: ({ setId, patch }: { setId: string; patch: SetPatch }) =>
       updateWorkoutSet(setId, patch),
 

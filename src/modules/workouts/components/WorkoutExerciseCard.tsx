@@ -1,4 +1,4 @@
-import { Plus, Trash2 } from 'lucide-react'
+import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/vendor/button'
 import type { LastPerformance } from '../api/actions/fetchLastPerformance'
@@ -14,6 +14,9 @@ export function WorkoutExerciseCard({
   onAddSet,
   onRemoveSet,
   onRemoveExercise,
+  onMoveExercise,
+  canMoveUp,
+  canMoveDown,
   addPending,
   lastPerformance,
   historyKnown,
@@ -24,6 +27,9 @@ export function WorkoutExerciseCard({
   onAddSet: () => void
   onRemoveSet: (setId: string) => void
   onRemoveExercise: () => void
+  onMoveExercise: (direction: 'up' | 'down') => void
+  canMoveUp: boolean
+  canMoveDown: boolean
   addPending: boolean
   lastPerformance?: LastPerformance
   /**
@@ -45,6 +51,24 @@ export function WorkoutExerciseCard({
           {index + 1}
         </span>
         <h2 className="min-w-0 flex-1 font-semibold break-words">{exercise.exercise_name}</h2>
+        <button
+          type="button"
+          aria-label={t('moveUp')}
+          disabled={!canMoveUp}
+          onClick={() => onMoveExercise('up')}
+          className="text-muted-foreground hover:text-foreground -my-1 grid size-8 shrink-0 place-items-center rounded-full transition-colors disabled:opacity-25"
+        >
+          <ChevronUp className="size-4" aria-hidden />
+        </button>
+        <button
+          type="button"
+          aria-label={t('moveDown')}
+          disabled={!canMoveDown}
+          onClick={() => onMoveExercise('down')}
+          className="text-muted-foreground hover:text-foreground -my-1 grid size-8 shrink-0 place-items-center rounded-full transition-colors disabled:opacity-25"
+        >
+          <ChevronDown className="size-4" aria-hidden />
+        </button>
         <button
           type="button"
           aria-label={t('removeExercise')}

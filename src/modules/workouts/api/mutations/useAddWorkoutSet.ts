@@ -11,6 +11,8 @@ export function useAddWorkoutSet() {
   const queryClient = useQueryClient()
 
   return useMutation({
+    mutationKey: workoutKeys.setWrites,
+
     mutationFn: addWorkoutSet,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: workoutKeys.active }),
   })

@@ -70,5 +70,9 @@
   "removeExerciseConfirmBody": "As séries que registaste nele serão eliminadas com ele.",
   "removeExerciseConfirm": "Remover",
   "exerciseFailed": "O treino não foi alterado. Tenta novamente.",
-  "adding": "A adicionar"
+  "adding": "A adicionar",
+  "moveUp": "Mover para cima",
+  "moveDown": "Mover para baixo",
+  "routineDeleted": "Rotina eliminada",
+  "routineChanged": "Rotina alterada"
 }

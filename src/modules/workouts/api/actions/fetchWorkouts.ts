@@ -1,6 +1,6 @@
 import { supabase } from '@/core/api/supabase'
 import { sortWorkout } from '../../utils/sortWorkout'
-import { DETAIL_COLUMNS, type WorkoutDetail } from '../types'
+import { RECORD_COLUMNS, type WorkoutRecord } from '../types'
 
 export const HISTORY_PAGE_SIZE = 20
 
@@ -16,11 +16,14 @@ export const HISTORY_PAGE_SIZE = 20
  * everywhere rather than two.
  *
  * Abandoned workouts are left out. Discarding one is saying it did not happen.
+ *
+ * The routine is embedded so a row can say whether the plan it followed still exists, or has
+ * been edited since -- a query per row would be a request per workout on the way down a list.
  */
 export async function fetchWorkouts({ before }: { before?: string } = {}) {
   let query = supabase
     .from('workouts')
-    .select(DETAIL_COLUMNS)
+    .select(RECORD_COLUMNS)
     .eq('status', 'completed')
     .order('started_at', { ascending: false })
     .limit(HISTORY_PAGE_SIZE)
@@ -30,5 +33,5 @@ export async function fetchWorkouts({ before }: { before?: string } = {}) {
   const { data, error } = await query
   if (error) throw error
 
-  return ((data ?? []) as unknown as WorkoutDetail[]).map(sortWorkout)
+  return ((data ?? []) as unknown as WorkoutRecord[]).map(sortWorkout)
 }

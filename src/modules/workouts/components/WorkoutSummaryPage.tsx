@@ -1,19 +1,52 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Button } from '@/components/vendor/button'
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/vendor/empty'
 import { useHideSplash } from '@/core/boot/useHideSplash'
 import { paths } from '@/core/navigation/routes'
+import { useSetWorkoutRoutine } from '../api/mutations/useSetWorkoutRoutine'
 import { useWorkout } from '../api/queries/useWorkout'
 import { formatDuration } from '../utils/formatDuration'
+import { routineState } from '../utils/routineState'
 import { summariseWorkout } from '../utils/summariseWorkout'
 
-/** What a workout amounted to. Read after finishing one, and when looking back at a past one. */
-export function WorkoutSummaryPage() {
+/** What this session contained, for whoever wants to compare it against a plan. */
+export type PerformedExercise = {
+  exercise_id: string | null
+  name: string
+  tracking_format: string
+  rest_seconds: number | null
+  set_count: number
+}
+
+/**
+ * What a workout amounted to. Read after finishing one, and when looking back at a past one.
+ *
+ * `renderRoutineSync` is a slot: whether a routine should be brought in line with the session
+ * is the routines slice's business, and slices do not import each other. This one only says
+ * what happened.
+ */
+export function WorkoutSummaryPage({
+  renderRoutineSync,
+}: {
+  renderRoutineSync?: (props: {
+    routineId: string | undefined
+    performed: PerformedExercise[]
+    /**
+     * A routine was created from this session. The workout follows it, because the session a
+     * routine was born from belongs to that routine rather than to the plan it left behind.
+     */
+    onRoutineCreated: (routine: { id: string; name: string }) => void
+  }) => ReactNode
+}) {
   const { t } = useTranslation('workouts')
   const { workoutId } = useParams()
+  // Lost on a reload, which is the safe default: no offer rather than a stale one.
+  const justFinished = (useLocation().state as { justFinished?: boolean } | null)?.justFinished
   const { data: workout, isPending, isError } = useWorkout(workoutId)
+  const setRoutine = useSetWorkoutRoutine()
 
   useHideSplash(!isPending)
 
@@ -37,6 +70,7 @@ export function WorkoutSummaryPage() {
   }
 
   const summary = summariseWorkout(workout)
+  const state = routineState(workout)
   const worked = workout.workout_exercises
     .map((exercise) => ({
       id: exercise.id,
@@ -45,6 +79,17 @@ export function WorkoutSummaryPage() {
     }))
     .filter((exercise) => exercise.sets > 0)
 
+  // Every set the session held, not only the ticked ones. What a routine plans is structure,
+  // and a set left unticked on a bad day should not shrink the plan -- nor should a session
+  // nobody ticked at all read as a workout containing nothing.
+  const performed: PerformedExercise[] = workout.workout_exercises.map((exercise) => ({
+    exercise_id: exercise.exercise_id,
+    name: exercise.exercise_name,
+    tracking_format: exercise.tracking_format,
+    rest_seconds: exercise.rest_seconds,
+    set_count: exercise.workout_sets.length,
+  }))
+
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-6 p-6">
       <header className="flex flex-col gap-1">
@@ -52,6 +97,13 @@ export function WorkoutSummaryPage() {
         <h1 className="text-3xl font-semibold tracking-tight break-words">
           {workout.routine_name ?? t('title')}
         </h1>
+        {/* Its own line below the title, the way an archived routine reads: a state the plan is
+            in, not a label on this session's name. Nothing recorded here changes with it. */}
+        {state && (
+          <span className="bg-muted text-muted-foreground mt-1 w-fit rounded-full px-2.5 py-1 text-xs font-medium">
+            {state === 'deleted' ? t('routineDeleted') : t('routineChanged')}
+          </span>
+        )}
       </header>
 
       <dl className="grid grid-cols-2 gap-3">
@@ -93,6 +145,13 @@ export function WorkoutSummaryPage() {
           </ul>
         </section>
       )}
+
+      {justFinished &&
+        renderRoutineSync?.({
+          routineId: workout.routine_id ?? undefined,
+          performed,
+          onRoutineCreated: (routine) => setRoutine.mutate({ workoutId: workout.id, routine }),
+        })}
 
       <Button asChild size="lg" className="h-13 rounded-full">
         <Link to={paths.home} replace>

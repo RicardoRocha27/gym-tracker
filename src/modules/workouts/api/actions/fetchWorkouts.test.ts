@@ -42,6 +42,13 @@ describe('fetchWorkouts', () => {
     ])
   })
 
+  it('asks for the current routine too, so a row can say the plan moved on', async () => {
+    await fetchWorkouts()
+    expect(String(calls.find(([name]) => name === 'select')?.[1])).toContain(
+      'routine:routines(id, name, created_at, updated_at)',
+    )
+  })
+
   it('asks for one page, so opening history is not a full download', async () => {
     await fetchWorkouts()
     expect(calls.find(([name]) => name === 'limit')?.slice(1)).toEqual([HISTORY_PAGE_SIZE])

@@ -17,9 +17,19 @@ let trigger: (entries: { isIntersecting: boolean }[]) => void = () => {}
 
 const { WorkoutHistoryPage } = await import('./WorkoutHistoryPage')
 
-const workout = (id: string, name: string): WorkoutDetail =>
+const workout = (
+  id: string,
+  name: string,
+  routine: { id: string; name: string; created_at: string; updated_at: string } | null = {
+    id: 'r1',
+    name,
+    created_at: '2026-07-01T10:00:00Z',
+    updated_at: '2026-08-01T10:00:00Z',
+  },
+): WorkoutDetail =>
   ({
     id,
+    routine,
     routine_name: name,
     started_at: '2026-08-23T10:00:00Z',
     completed_at: '2026-08-23T11:00:00Z',
@@ -131,5 +141,47 @@ describe('WorkoutHistoryPage', () => {
 
     trigger([{ isIntersecting: true }])
     expect(fetchNextPage).not.toHaveBeenCalled()
+  })
+})
+
+describe('what became of the routine', () => {
+  const show = (workouts: WorkoutDetail[]) => {
+    useWorkoutHistory.mockReturnValue({
+      workouts,
+      isPending: false,
+      hasNextPage: false,
+      isFetchingNextPage: false,
+      fetchNextPage: vi.fn(),
+    })
+    renderPage()
+  }
+
+  it('says nothing when the routine is as it was', () => {
+    show([workout('w1', 'Push')])
+    expect(screen.queryByText('Routine changed')).toBeNull()
+    expect(screen.queryByText('Routine deleted')).toBeNull()
+  })
+
+  it('marks a workout whose routine was deleted', () => {
+    show([workout('w1', 'Push', null)])
+    expect(screen.getByText('Routine deleted')).toBeTruthy()
+  })
+
+  it('marks a workout whose routine was edited afterwards', () => {
+    show([
+      workout('w1', 'Push', {
+        id: 'r1',
+        name: 'Push',
+        created_at: '2026-07-01T10:00:00Z',
+        updated_at: '2026-08-24T10:00:00Z',
+      }),
+    ])
+    expect(screen.getByText('Routine changed')).toBeTruthy()
+  })
+
+  it('still shows what the workout itself recorded, which the routine cannot change', () => {
+    show([workout('w1', 'Push', null)])
+    expect(screen.getByText('Push')).toBeTruthy()
+    expect(screen.getAllByText(/600 kg/).length).toBeGreaterThan(0)
   })
 })

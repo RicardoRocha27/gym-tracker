@@ -70,5 +70,9 @@
   "removeExerciseConfirmBody": "The sets you logged for it will be deleted with it.",
   "removeExerciseConfirm": "Remove",
   "exerciseFailed": "The workout did not change. Try again.",
-  "adding": "Adding"
+  "adding": "Adding",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "routineDeleted": "Routine deleted",
+  "routineChanged": "Routine changed"
 }
