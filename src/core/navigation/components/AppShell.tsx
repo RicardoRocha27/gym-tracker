@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, Outlet } from 'react-router'
 import { AmbientGlow } from '@/components/atoms/AmbientGlow'
@@ -13,7 +14,11 @@ import { navItems } from '../routes'
  * thing. The label stays in the DOM as sr-only when inactive, so every tab still has an
  * accessible name; md brings all five labels back with not-sr-only.
  */
-export function AppShell() {
+/**
+ * `banner` is a slot rather than a component this layer imports. Anything worth pinning above
+ * every screen belongs to a feature, and core/ may not depend on one -- app/ fills it.
+ */
+export function AppShell({ banner }: { banner?: ReactNode }) {
   const { t } = useTranslation('navigation')
 
   return (
@@ -59,6 +64,7 @@ export function AppShell() {
       </nav>
 
       <main className="flex-1 pb-28 md:pb-0">
+        {banner}
         <Outlet />
       </main>
     </div>

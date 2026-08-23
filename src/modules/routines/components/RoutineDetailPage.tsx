@@ -11,7 +11,15 @@ import { dayLabelKeys, isIsoWeekday } from '../utils/dayLabels'
 import { formatSet } from '../utils/formatSet'
 import { RoutineActions } from './RoutineActions'
 
-export function RoutineDetailPage() {
+/**
+ * The start action is passed in. Starting a workout belongs to the workouts slice, and slices
+ * do not import each other -- app/ renders it into this hole.
+ */
+export function RoutineDetailPage({
+  renderStartAction,
+}: {
+  renderStartAction?: (props: { routineId: string }) => React.ReactNode
+}) {
   const { t } = useTranslation('routines')
   const { routineId } = useParams()
   const { data: routine, isPending, isError } = useRoutine(routineId)
@@ -66,6 +74,8 @@ export function RoutineDetailPage() {
             archived={Boolean(routine.archived_at)}
           />
         </div>
+
+        {renderStartAction?.({ routineId: routine.id })}
 
         {/* Its own line rather than beside the title: a state the routine is in, not a label
             on its name, and inline it competed with the day badge for the same meaning. */}
