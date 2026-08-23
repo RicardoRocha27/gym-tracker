@@ -277,6 +277,160 @@ export type Database = {
         }
         Relationships: []
       }
+      workout_exercises: {
+        Row: {
+          created_at: string
+          exercise_id: string | null
+          exercise_name: string
+          id: string
+          notes: string | null
+          position: number
+          tracking_format: Database["public"]["Enums"]["tracking_format"]
+          updated_at: string
+          workout_id: string
+        }
+        Insert: {
+          created_at?: string
+          exercise_id?: string | null
+          exercise_name: string
+          id?: string
+          notes?: string | null
+          position: number
+          tracking_format: Database["public"]["Enums"]["tracking_format"]
+          updated_at?: string
+          workout_id: string
+        }
+        Update: {
+          created_at?: string
+          exercise_id?: string | null
+          exercise_name?: string
+          id?: string
+          notes?: string | null
+          position?: number
+          tracking_format?: Database["public"]["Enums"]["tracking_format"]
+          updated_at?: string
+          workout_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workout_exercises_exercise_id_fkey"
+            columns: ["exercise_id"]
+            isOneToOne: false
+            referencedRelation: "exercises"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workout_exercises_workout_id_fkey"
+            columns: ["workout_id"]
+            isOneToOne: false
+            referencedRelation: "workouts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      workout_sets: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          distance_metres: number | null
+          id: string
+          is_warmup: boolean
+          notes: string | null
+          position: number
+          reps: number | null
+          rpe: number | null
+          seconds: number | null
+          updated_at: string
+          weight: number | null
+          workout_exercise_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          distance_metres?: number | null
+          id?: string
+          is_warmup?: boolean
+          notes?: string | null
+          position: number
+          reps?: number | null
+          rpe?: number | null
+          seconds?: number | null
+          updated_at?: string
+          weight?: number | null
+          workout_exercise_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          distance_metres?: number | null
+          id?: string
+          is_warmup?: boolean
+          notes?: string | null
+          position?: number
+          reps?: number | null
+          rpe?: number | null
+          seconds?: number | null
+          updated_at?: string
+          weight?: number | null
+          workout_exercise_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workout_sets_workout_exercise_id_fkey"
+            columns: ["workout_exercise_id"]
+            isOneToOne: false
+            referencedRelation: "workout_exercises"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      workouts: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          id: string
+          notes: string | null
+          routine_id: string | null
+          routine_name: string | null
+          started_at: string
+          status: Database["public"]["Enums"]["workout_status"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          routine_id?: string | null
+          routine_name?: string | null
+          started_at?: string
+          status?: Database["public"]["Enums"]["workout_status"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          routine_id?: string | null
+          routine_name?: string | null
+          started_at?: string
+          status?: Database["public"]["Enums"]["workout_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workouts_routine_id_fkey"
+            columns: ["routine_id"]
+            isOneToOne: false
+            referencedRelation: "routines"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -310,6 +464,7 @@ export type Database = {
         | "general_fitness"
         | "endurance"
       weight_unit: "kg" | "lb"
+      workout_status: "active" | "completed" | "abandoned"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -463,6 +618,7 @@ export const Constants = {
         "endurance",
       ],
       weight_unit: ["kg", "lb"],
+      workout_status: ["active", "completed", "abandoned"],
     },
   },
 } as const
