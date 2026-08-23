@@ -1,0 +1,23 @@
+{
+  "title": "Progress",
+  "loading": "Loading your progress",
+  "emptyTitle": "Nothing to chart yet",
+  "emptyHint": "Finish a workout and the exercises you trained will show up here.",
+  "exerciseLabel": "Exercise",
+  "metricLabel": "Measure",
+  "metric_e1rm": "Estimated 1RM",
+  "metric_weight": "Heaviest set",
+  "metric_volume": "Volume",
+  "metric_reps": "Most reps",
+  "metric_seconds": "Longest hold",
+  "unit_kg": "kg",
+  "unit_reps": "reps",
+  "sessionCount_one": "{{count}} session",
+  "sessionCount_other": "{{count}} sessions",
+  "noPoints": "No sessions measured this way yet.",
+  "onePoint": "One session so far. A second one gives it a direction.",
+  "changeUp": "Up {{percent}}% since the first session",
+  "changeDown": "Down {{percent}}% since the first session",
+  "changeFlat": "Unchanged since the first session",
+  "estimateNote": "Estimated from weight and reps, for sets of 12 or fewer."
+}

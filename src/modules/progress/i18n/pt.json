@@ -1,0 +1,23 @@
+{
+  "title": "Progresso",
+  "loading": "A carregar o teu progresso",
+  "emptyTitle": "Ainda não há nada para mostrar",
+  "emptyHint": "Termina um treino e os exercícios que fizeste aparecem aqui.",
+  "exerciseLabel": "Exercício",
+  "metricLabel": "Medida",
+  "metric_e1rm": "Máx. estimado",
+  "metric_weight": "Série mais pesada",
+  "metric_volume": "Volume",
+  "metric_reps": "Mais repetições",
+  "metric_seconds": "Maior tempo",
+  "unit_kg": "kg",
+  "unit_reps": "reps",
+  "sessionCount_one": "{{count}} sessão",
+  "sessionCount_other": "{{count}} sessões",
+  "noPoints": "Ainda não há sessões medidas desta forma.",
+  "onePoint": "Só uma sessão até agora. Com a segunda ganha direção.",
+  "changeUp": "Subiu {{percent}}% desde a primeira sessão",
+  "changeDown": "Desceu {{percent}}% desde a primeira sessão",
+  "changeFlat": "Sem alteração desde a primeira sessão",
+  "estimateNote": "Estimado a partir do peso e das repetições, para séries até 12."
+}

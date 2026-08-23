@@ -154,6 +154,26 @@
       }
     },
     {
+      "includes": ["src/modules/progress/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/modules/**", "!@/modules/progress/**"],
+                    "message": "Slice \"progress\" may not import another slice. Compose them in app/, invert with a prop or slot, promote the shared thing to core/, or duplicate it -- in that order. If the data is what crosses, the fix is usually one denormalised field on the endpoint. A cross-slice edge is a reviewed exception targeting modules/<slice>/public.ts, declared here with a reason."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "includes": ["src/modules/routines/**"],
       "linter": {
         "rules": {

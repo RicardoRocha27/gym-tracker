@@ -5,6 +5,7 @@ import { paths } from '@/core/navigation/routes'
 import { CustomExercisePage } from '@/modules/exercises/components/CustomExercisePage'
 import { ExerciseDetailPage } from '@/modules/exercises/components/ExerciseDetailPage'
 import { ExercisesPage } from '@/modules/exercises/components/ExercisesPage'
+import { ProgressPage } from '@/modules/progress/components/ProgressPage'
 import { RoutinesPage } from '@/modules/routines/components/RoutinesPage'
 import { WorkoutHistoryPage } from '@/modules/workouts/components/WorkoutHistoryPage'
 import { AppShellRoute } from './AppShellRoute'
@@ -39,7 +40,7 @@ export const router = createBrowserRouter([
           { path: paths.workout, element: <LiveWorkoutRoute /> },
           { path: paths.workouts, element: <WorkoutHistoryPage /> },
           { path: `${paths.workouts}/:workoutId`, element: <WorkoutSummaryRoute /> },
-          { path: paths.progress, element: <Placeholder titleKey="progress" /> },
+          { path: paths.progress, element: <ProgressPage /> },
           { path: paths.profile, element: <Placeholder titleKey="profile" /> },
         ],
       },
