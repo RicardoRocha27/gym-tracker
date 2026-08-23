@@ -15,6 +15,9 @@ export async function fetchRoutines(includeArchived = false) {
   if (!includeArchived) query = query.is('archived_at', null)
 
   const { data, error } = await query
+    // Active routines first: with archived included, interleaving them by position would bury
+    // a current plan among abandoned ones.
+    .order('archived_at', { ascending: true, nullsFirst: true })
     .order('position', { ascending: true })
     .order('created_at', { ascending: true })
   if (error) throw error

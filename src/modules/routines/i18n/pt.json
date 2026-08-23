@@ -73,5 +73,6 @@
   "notFound": "Rotina não encontrada",
   "notFoundHint": "Pode ter sido eliminada.",
   "restEvery": "Descanso {{seconds}}s",
-  "noTarget": "—"
+  "noTarget": "—",
+  "noArchived": "Nada arquivado ainda"
 }

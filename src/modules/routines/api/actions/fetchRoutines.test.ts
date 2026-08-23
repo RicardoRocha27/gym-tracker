@@ -56,11 +56,18 @@ describe('fetchRoutines', () => {
     expect(arg('is')).toBeUndefined()
   })
 
-  it('orders by position and then created_at, so a shared position stays stable', async () => {
+  it('puts active routines before archived ones', async () => {
+    await fetchRoutines(true)
+    const [column, options] = calls.find(([name]) => name === 'order')?.slice(1) ?? []
+    expect(column).toBe('archived_at')
+    expect(options).toMatchObject({ nullsFirst: true })
+  })
+
+  it('then orders by position and created_at, so a shared position stays stable', async () => {
     await fetchRoutines()
     const orders = calls.filter(([name]) => name === 'order').map(([, column]) => column)
-    expect(orders).toEqual(['position', 'created_at'])
-    expect(orderCalls).toBe(2)
+    expect(orders).toEqual(['archived_at', 'position', 'created_at'])
+    expect(orderCalls).toBe(3)
   })
 
   it('collapses the aggregate into a plain count', async () => {

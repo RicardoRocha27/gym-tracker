@@ -73,5 +73,6 @@
   "notFound": "Routine not found",
   "notFoundHint": "It may have been deleted.",
   "restEvery": "Rest {{seconds}}s",
-  "noTarget": "—"
+  "noTarget": "—",
+  "noArchived": "Nothing archived yet"
 }
