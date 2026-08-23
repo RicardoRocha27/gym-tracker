@@ -38,7 +38,7 @@ export function ExercisesPage() {
 
   return (
     <div className="flex flex-col gap-5 p-6">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex min-h-11 items-center justify-between gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">{t('title')}</h1>
         <Link
           to={paths.newExercise}

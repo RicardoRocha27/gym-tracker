@@ -18,8 +18,12 @@ export function HomeRoute() {
   useHideSplash(!isPending)
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-6 p-6">
-      <h1 className="text-3xl font-semibold tracking-tight">{t('home')}</h1>
+    <div className="flex flex-col gap-5 p-6">
+      {/* min-h-11 matches the tabs whose title shares a row with size-11 actions, so the
+          heading sits at the same height whether or not a page has any. */}
+      <div className="flex min-h-11 items-center">
+        <h1 className="text-3xl font-semibold tracking-tight">{t('home')}</h1>
+      </div>
       <RecentWorkouts />
     </div>
   )
