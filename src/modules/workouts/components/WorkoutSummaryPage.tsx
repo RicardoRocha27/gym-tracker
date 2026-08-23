@@ -8,9 +8,11 @@ import { useHideSplash } from '@/core/boot/useHideSplash'
 import { paths } from '@/core/navigation/routes'
 import { useSetWorkoutRoutine } from '../api/mutations/useSetWorkoutRoutine'
 import { useWorkout } from '../api/queries/useWorkout'
+import { useWorkoutPrs } from '../api/queries/useWorkoutPrs'
 import { formatDuration } from '../utils/formatDuration'
 import { routineState } from '../utils/routineState'
 import { summariseWorkout } from '../utils/summariseWorkout'
+import { WorkoutPrs } from './WorkoutPrs'
 
 /** What this session contained, for whoever wants to compare it against a plan. */
 export type PerformedExercise = {
@@ -47,6 +49,7 @@ export function WorkoutSummaryPage({
   const justFinished = (useLocation().state as { justFinished?: boolean } | null)?.justFinished
   const { data: workout, isPending, isError } = useWorkout(workoutId)
   const setRoutine = useSetWorkoutRoutine()
+  const { data: prs } = useWorkoutPrs(workoutId)
 
   useHideSplash(!isPending)
 
@@ -122,6 +125,8 @@ export function WorkoutSummaryPage({
         <Stat label={t('summarySets')} value={String(summary.setsDone)} />
         <Stat label={t('summaryReps')} value={String(summary.reps)} />
       </dl>
+
+      <WorkoutPrs prs={prs ?? []} />
 
       {worked.length === 0 ? (
         <p className="text-muted-foreground text-sm">{t('summaryNothingLogged')}</p>

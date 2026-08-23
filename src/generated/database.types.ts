@@ -439,12 +439,45 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_exercise_history: {
+        Args: { p_exercise_id: string }
+        Returns: {
+          best_e1rm: number
+          best_reps: number
+          best_seconds: number
+          best_weight: number
+          performed_at: string
+          sets: number
+          volume: number
+          workout_id: string
+        }[]
+      }
       get_last_performance: {
         Args: { p_workout_id: string }
         Returns: {
           exercise_id: string
           performed_at: string
           sets: Json
+        }[]
+      }
+      get_workout_prs: {
+        Args: { p_workout_id: string }
+        Returns: {
+          exercise_id: string
+          exercise_name: string
+          kind: string
+          previous_best: number
+          value: number
+        }[]
+      }
+      list_trained_exercises: {
+        Args: never
+        Returns: {
+          exercise_id: string
+          exercise_name: string
+          last_performed_at: string
+          sessions: number
+          tracking_format: Database["public"]["Enums"]["tracking_format"]
         }[]
       }
       save_routine: { Args: { payload: Json }; Returns: string }

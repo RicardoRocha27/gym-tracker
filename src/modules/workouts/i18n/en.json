@@ -74,5 +74,10 @@
   "moveUp": "Move up",
   "moveDown": "Move down",
   "routineDeleted": "Routine deleted",
-  "routineChanged": "Routine changed"
+  "routineChanged": "Routine changed",
+  "prTitle": "Personal bests",
+  "prWeight": "{{value}} kg, up from {{previous}} kg",
+  "prE1rm": "Best set yet · est. {{value}} kg one-rep max, up from {{previous}} kg",
+  "prReps": "{{value}} reps, up from {{previous}}",
+  "prSeconds": "{{value}}, up from {{previous}}"
 }

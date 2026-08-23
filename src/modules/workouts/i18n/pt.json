@@ -74,5 +74,10 @@
   "moveUp": "Mover para cima",
   "moveDown": "Mover para baixo",
   "routineDeleted": "Rotina eliminada",
-  "routineChanged": "Rotina alterada"
+  "routineChanged": "Rotina alterada",
+  "prTitle": "Recordes pessoais",
+  "prWeight": "{{value}} kg, acima de {{previous}} kg",
+  "prE1rm": "Melhor série até agora · máx. estimado de {{value}} kg, acima de {{previous}} kg",
+  "prReps": "{{value}} repetições, acima de {{previous}}",
+  "prSeconds": "{{value}}, acima de {{previous}}"
 }
