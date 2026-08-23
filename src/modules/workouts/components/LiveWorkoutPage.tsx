@@ -28,8 +28,10 @@ import { useSetWorkoutStatus } from '../api/mutations/useSetWorkoutStatus'
 import { useUpdateWorkoutSet } from '../api/mutations/useUpdateWorkoutSet'
 import { useActiveWorkout } from '../api/queries/useActiveWorkout'
 import { useLastPerformance } from '../api/queries/useLastPerformance'
+import { useElapsed } from '../hooks/useElapsed'
 import { useRestTimer } from '../hooks/useRestTimer'
 import { countSets } from '../utils/countSets'
+import { formatDuration } from '../utils/formatDuration'
 import { RestTimerBar } from './RestTimerBar'
 import { WorkoutExerciseCard } from './WorkoutExerciseCard'
 
@@ -44,6 +46,7 @@ export function LiveWorkoutPage() {
   const removeSet = useDeleteWorkoutSet()
   const { data: lastPerformance, isSuccess: historyKnown } = useLastPerformance(workout?.id)
   const rest = useRestTimer(workout)
+  const elapsed = useElapsed(workout?.started_at)
 
   useHideSplash(!isPending)
 
@@ -79,8 +82,10 @@ export function LiveWorkoutPage() {
         <h1 className="text-3xl font-semibold tracking-tight break-words">
           {workout.routine_name ?? t('title')}
         </h1>
-        <p className="text-muted-foreground text-sm tabular-nums">
-          {t('setsDone', { done: counts.done, total: counts.total })}
+        <p className="text-muted-foreground flex items-center gap-2 text-sm tabular-nums">
+          <span>{formatDuration(elapsed)}</span>
+          <span aria-hidden>·</span>
+          <span>{t('setsDone', { done: counts.done, total: counts.total })}</span>
         </p>
       </header>
 
@@ -133,7 +138,9 @@ export function LiveWorkoutPage() {
           onClick={() =>
             status.mutate(
               { id: workout.id, status: 'completed' },
-              { onSuccess: () => navigate(paths.routines, { replace: true }) },
+              {
+                onSuccess: () => navigate(`${paths.workouts}/${workout.id}`, { replace: true }),
+              },
             )
           }
         >
@@ -173,7 +180,9 @@ export function LiveWorkoutPage() {
               onClick={() =>
                 status.mutate(
                   { id: workout.id, status: 'abandoned' },
-                  { onSuccess: () => navigate(paths.routines, { replace: true }) },
+                  {
+                    onSuccess: () => navigate(`${paths.workouts}/${workout.id}`, { replace: true }),
+                  },
                 )
               }
             >

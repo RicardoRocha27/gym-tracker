@@ -25,4 +25,12 @@ describe('formatDuration', () => {
   it('clamps below zero, since a countdown should not go negative', () => {
     expect(formatDuration(-5)).toBe('0:00')
   })
+  it('shows hours once there are any, rather than counting minutes past sixty', () => {
+    expect(formatDuration(3600)).toBe('1:00:00')
+    expect(formatDuration(5403)).toBe('1:30:03')
+  })
+
+  it('leaves a rest alone, which is never long enough to need hours', () => {
+    expect(formatDuration(1800)).toBe('30:00')
+  })
 })

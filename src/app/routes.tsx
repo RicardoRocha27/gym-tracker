@@ -7,6 +7,7 @@ import { ExerciseDetailPage } from '@/modules/exercises/components/ExerciseDetai
 import { ExercisesPage } from '@/modules/exercises/components/ExercisesPage'
 import { RoutinesPage } from '@/modules/routines/components/RoutinesPage'
 import { LiveWorkoutPage } from '@/modules/workouts/components/LiveWorkoutPage'
+import { WorkoutSummaryPage } from '@/modules/workouts/components/WorkoutSummaryPage'
 import { AppShellRoute } from './AppShellRoute'
 import { Placeholder } from './Placeholder'
 import { RoutineBuilderRoute } from './RoutineBuilderRoute'
@@ -34,6 +35,7 @@ export const router = createBrowserRouter([
           { path: `${paths.exercises}/:exerciseId/edit`, element: <CustomExercisePage /> },
           { path: `${paths.exercises}/:exerciseId`, element: <ExerciseDetailPage /> },
           { path: paths.workout, element: <LiveWorkoutPage /> },
+          { path: `${paths.workouts}/:workoutId`, element: <WorkoutSummaryPage /> },
           { path: paths.progress, element: <Placeholder titleKey="progress" /> },
           { path: paths.profile, element: <Placeholder titleKey="profile" /> },
         ],

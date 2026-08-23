@@ -38,5 +38,22 @@
   "resting": "Descanso",
   "restDone": "Descanso terminado",
   "skipRest": "Saltar",
-  "addThirty": "+30s"
+  "addThirty": "+30s",
+  "elapsed": "Decorrido",
+  "summaryTitle": "Treino concluído",
+  "summaryLoading": "A carregar o teu treino",
+  "summaryNotFound": "Treino não encontrado",
+  "summaryNotFoundHint": "Pode ter sido descartado, ou pertence a outra conta.",
+  "summaryDuration": "Duração",
+  "summaryVolume": "Volume",
+  "summarySets": "Séries",
+  "summaryExercises": "Exercícios",
+  "summaryReps": "Repetições",
+  "summaryVolumeUnit": "{{volume}} kg",
+  "summaryStillRunning": "Em curso",
+  "summaryDone": "Concluído",
+  "summaryNothingLogged": "Não foi registada nenhuma série neste treino.",
+  "summaryBreakdown": "O que fizeste",
+  "summarySetCount_one": "{{count}} série",
+  "summarySetCount_other": "{{count}} séries"
 }

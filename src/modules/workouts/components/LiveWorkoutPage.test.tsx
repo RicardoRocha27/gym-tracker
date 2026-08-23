@@ -9,6 +9,7 @@ import { workoutsMessages } from '../i18n'
 
 const fetchActiveWorkout = vi.fn()
 const updateWorkoutSet = vi.fn()
+const setWorkoutStatus = vi.fn()
 
 vi.mock('../api/actions/fetchActiveWorkout', () => ({
   fetchActiveWorkout: () => fetchActiveWorkout(),
@@ -18,6 +19,9 @@ vi.mock('../api/actions/updateWorkoutSet', () => ({
 }))
 vi.mock('../api/actions/fetchLastPerformance', () => ({
   fetchLastPerformance: () => Promise.resolve({}),
+}))
+vi.mock('../api/actions/setWorkoutStatus', () => ({
+  setWorkoutStatus: (...args: unknown[]) => setWorkoutStatus(...args),
 }))
 vi.mock('@/core/boot/useHideSplash', () => ({ useHideSplash: () => {} }))
 
@@ -61,6 +65,7 @@ beforeEach(() => {
   vi.clearAllMocks()
   localStorage.clear()
   updateWorkoutSet.mockResolvedValue(undefined)
+  setWorkoutStatus.mockResolvedValue(undefined)
 })
 
 const renderPage = () =>
@@ -117,5 +122,29 @@ describe('LiveWorkoutPage rest timer', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Mark done' }))
 
     await vi.waitFor(() => expect(screen.queryByRole('timer')).toBeNull())
+  })
+})
+
+describe('LiveWorkoutPage header', () => {
+  it('shows how long the workout has been running', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    vi.setSystemTime(new Date('2026-08-23T10:12:34Z'))
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    // started_at is 09:50:00, so twenty-two and a half minutes have passed.
+    expect(await screen.findByText('22:34')).toBeTruthy()
+    vi.useRealTimers()
+  })
+})
+
+describe('finishing a workout', () => {
+  it('lands on the summary, so the workout does not just disappear', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout('2026-08-23T10:00:00Z'))
+    renderPage()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Finish workout' }))
+
+    await vi.waitFor(() => expect(window.location.pathname).toBe('/workouts/w1'))
   })
 })

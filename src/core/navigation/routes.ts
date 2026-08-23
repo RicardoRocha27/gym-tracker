@@ -15,6 +15,7 @@ export const paths = {
   newExercise: '/exercises/new',
   newRoutine: '/routines/new',
   workout: '/workout',
+  workouts: '/workouts',
 } as const
 
 export type NavItem = { to: string; labelKey: NavLabelKey; icon: LucideIcon }

@@ -38,5 +38,22 @@
   "resting": "Resting",
   "restDone": "Rest done",
   "skipRest": "Skip",
-  "addThirty": "+30s"
+  "addThirty": "+30s",
+  "elapsed": "Elapsed",
+  "summaryTitle": "Workout complete",
+  "summaryLoading": "Loading your workout",
+  "summaryNotFound": "Workout not found",
+  "summaryNotFoundHint": "It may have been discarded, or it belongs to another account.",
+  "summaryDuration": "Duration",
+  "summaryVolume": "Volume",
+  "summarySets": "Sets",
+  "summaryExercises": "Exercises",
+  "summaryReps": "Reps",
+  "summaryVolumeUnit": "{{volume}} kg",
+  "summaryStillRunning": "In progress",
+  "summaryDone": "Done",
+  "summaryNothingLogged": "No sets were logged in this workout.",
+  "summaryBreakdown": "What you did",
+  "summarySetCount_one": "{{count}} set",
+  "summarySetCount_other": "{{count}} sets"
 }
