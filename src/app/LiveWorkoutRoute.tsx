@@ -13,6 +13,20 @@ export function LiveWorkoutRoute() {
   return (
     <LiveWorkoutPage
       renderPicker={({ onPick, pending }) => <PickerSlot onPick={onPick} pending={pending} />}
+      renderSubstitutePicker={({ open, onOpenChange, onPick }) => (
+        <ExercisePicker
+          open={open}
+          onOpenChange={onOpenChange}
+          onPick={(exercise) =>
+            onPick({
+              id: exercise.id,
+              name: exercise.name,
+              tracking_format: exercise.tracking_format,
+              default_rest_seconds: exercise.default_rest_seconds,
+            })
+          }
+        />
+      )}
     />
   )
 }

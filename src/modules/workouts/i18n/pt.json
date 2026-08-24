@@ -79,5 +79,11 @@
   "prWeight": "{{value}} kg, acima de {{previous}} kg",
   "prE1rm": "Melhor série até agora · máx. estimado de {{value}} kg, acima de {{previous}} kg",
   "prReps": "{{value}} repetições, acima de {{previous}}",
-  "prSeconds": "{{value}}, acima de {{previous}}"
+  "prSeconds": "{{value}}, acima de {{previous}}",
+  "substitute": "Trocar",
+  "substituting": "A trocar",
+  "substituteTitle": "Trocar este exercício",
+  "substituteBlockedTitle": "Este exercício já tem séries registadas",
+  "substituteBlockedBody": "Essas séries são o registo do que fizeste nele, por isso não pode ser trocado por outro. Adiciona o novo exercício e remove este se já terminaste.",
+  "understood": "Entendi"
 }

@@ -79,5 +79,11 @@
   "prWeight": "{{value}} kg, up from {{previous}} kg",
   "prE1rm": "Best set yet · est. {{value}} kg one-rep max, up from {{previous}} kg",
   "prReps": "{{value}} reps, up from {{previous}}",
-  "prSeconds": "{{value}}, up from {{previous}}"
+  "prSeconds": "{{value}}, up from {{previous}}",
+  "substitute": "Swap",
+  "substituting": "Swapping",
+  "substituteTitle": "Swap this exercise",
+  "substituteBlockedTitle": "This exercise already has logged sets",
+  "substituteBlockedBody": "Those sets are the record of what you did on it, so it cannot be swapped for something else. Add the new exercise instead, and remove this one if you are done with it.",
+  "understood": "Got it"
 }

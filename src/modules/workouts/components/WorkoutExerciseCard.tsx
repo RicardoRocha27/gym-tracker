@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeftRight, ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/vendor/button'
 import type { LastPerformance } from '../api/actions/fetchLastPerformance'
@@ -15,6 +15,7 @@ export function WorkoutExerciseCard({
   onRemoveSet,
   onRemoveExercise,
   onMoveExercise,
+  onSubstitute,
   canMoveUp,
   canMoveDown,
   addPending,
@@ -28,6 +29,7 @@ export function WorkoutExerciseCard({
   onRemoveSet: (setId: string) => void
   onRemoveExercise: () => void
   onMoveExercise: (direction: 'up' | 'down') => void
+  onSubstitute: () => void
   canMoveUp: boolean
   canMoveDown: boolean
   addPending: boolean
@@ -107,16 +109,30 @@ export function WorkoutExerciseCard({
         ))}
       </ol>
 
-      <Button
-        type="button"
-        variant="secondary"
-        className="h-10 rounded-full"
-        disabled={addPending}
-        onClick={onAddSet}
-      >
-        <Plus className="size-4" aria-hidden />
-        {t('addSet')}
-      </Button>
+      {/* Labelled, and here rather than as a fourth icon in the header: the header is already
+          three controls wide before the exercise name gets any room, and a swap arrow is not
+          a convention a reader would recognise unlabelled. */}
+      <div className="flex gap-2">
+        <Button
+          type="button"
+          variant="secondary"
+          className="h-10 flex-1 rounded-full"
+          disabled={addPending}
+          onClick={onAddSet}
+        >
+          <Plus className="size-4" aria-hidden />
+          {t('addSet')}
+        </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          className="h-10 rounded-full"
+          onClick={onSubstitute}
+        >
+          <ArrowLeftRight className="size-4" aria-hidden />
+          {t('substitute')}
+        </Button>
+      </div>
     </li>
   )
 }

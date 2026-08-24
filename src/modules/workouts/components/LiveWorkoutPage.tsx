@@ -31,6 +31,7 @@ import { useDeleteWorkoutExercise } from '../api/mutations/useDeleteWorkoutExerc
 import { useDeleteWorkoutSet } from '../api/mutations/useDeleteWorkoutSet'
 import { useMoveWorkoutExercise } from '../api/mutations/useMoveWorkoutExercise'
 import { useSetWorkoutStatus } from '../api/mutations/useSetWorkoutStatus'
+import { useSubstituteWorkoutExercise } from '../api/mutations/useSubstituteWorkoutExercise'
 import { useUpdateWorkoutSet } from '../api/mutations/useUpdateWorkoutSet'
 import { useActiveWorkout } from '../api/queries/useActiveWorkout'
 import { useLastPerformance } from '../api/queries/useLastPerformance'
@@ -47,16 +48,28 @@ import { WorkoutExerciseCard } from './WorkoutExerciseCard'
  */
 export function LiveWorkoutPage({
   renderPicker,
+  renderSubstitutePicker,
 }: {
   renderPicker?: (props: {
     onPick: (exercise: PickedExercise) => void
     pending: boolean
+  }) => ReactNode
+  /**
+   * A second picker, opened against one exercise rather than by a button of its own -- the
+   * page decides which slot is being swapped, the library decides what can fill it.
+   */
+  renderSubstitutePicker?: (props: {
+    open: boolean
+    onOpenChange: (open: boolean) => void
+    onPick: (exercise: PickedExercise) => void
   }) => ReactNode
 }) {
   const { t } = useTranslation('workouts')
   const navigate = useNavigate()
   const [discarding, setDiscarding] = useState(false)
   const [removingExerciseId, setRemovingExerciseId] = useState<string | null>(null)
+  const [substitutingId, setSubstitutingId] = useState<string | null>(null)
+  const [blockedName, setBlockedName] = useState<string | null>(null)
   const { data: workout, isPending } = useActiveWorkout()
   const status = useSetWorkoutStatus()
   const patchSet = useUpdateWorkoutSet()
@@ -65,6 +78,7 @@ export function LiveWorkoutPage({
   const addExercise = useAddWorkoutExercise()
   const removeExercise = useDeleteWorkoutExercise()
   const moveExercise = useMoveWorkoutExercise()
+  const substitute = useSubstituteWorkoutExercise()
   const { data: lastPerformance, isSuccess: historyKnown } = useLastPerformance(workout?.id)
   const rest = useRestTimer(workout)
   const elapsed = useElapsed(workout?.started_at)
@@ -134,6 +148,16 @@ export function LiveWorkoutPage({
               canMoveUp={index > 0}
               canMoveDown={index < workout.workout_exercises.length - 1}
               onMoveExercise={(direction) => moveExercise.move(workout, exercise.id, direction)}
+              onSubstitute={() => {
+                // A completed set records work that was done on this exercise, so the slot can
+                // only be swapped while it is still a plan. Explained rather than disabled: a
+                // control that does nothing teaches nobody why.
+                if (exercise.workout_sets.some((set) => set.completed_at !== null)) {
+                  setBlockedName(exercise.exercise_name)
+                } else {
+                  setSubstitutingId(exercise.id)
+                }
+              }}
               onRemoveExercise={() => {
                 // Nothing logged yet means nothing to lose, so it just goes.
                 if (exercise.workout_sets.some((set) => set.completed_at !== null)) {
@@ -165,7 +189,21 @@ export function LiveWorkoutPage({
           }),
       })}
 
-      {(addExercise.isError || removeExercise.isError || moveExercise.isError) && (
+      {renderSubstitutePicker?.({
+        open: substitutingId !== null,
+        onOpenChange: (open) => !open && setSubstitutingId(null),
+        onPick: (exercise) => {
+          if (substitutingId) {
+            substitute.mutate({ workoutExerciseId: substitutingId, exercise })
+          }
+          setSubstitutingId(null)
+        },
+      })}
+
+      {(addExercise.isError ||
+        removeExercise.isError ||
+        moveExercise.isError ||
+        substitute.isError) && (
         <p role="alert" className="text-destructive text-sm">
           {t('exerciseFailed')}
         </p>
@@ -229,6 +267,23 @@ export function LiveWorkoutPage({
       )}
 
       <AlertDialog
+        open={blockedName !== null}
+        onOpenChange={(open) => !open && setBlockedName(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('substituteBlockedTitle')}</AlertDialogTitle>
+            <AlertDialogDescription>{t('substituteBlockedBody')}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setBlockedName(null)}>
+              {t('understood')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog
         open={removingExerciseId !== null}
         onOpenChange={(open) => !open && setRemovingExerciseId(null)}
       >
@@ -265,7 +320,10 @@ export function LiveWorkoutPage({
                 status.mutate(
                   { id: workout.id, status: 'abandoned' },
                   {
-                    onSuccess: () => navigate(`${paths.workouts}/${workout.id}`, { replace: true }),
+                    // Back where the workout was started from. A discarded session has nothing
+                    // to summarise, and the summary would congratulate the reader on finishing
+                    // the thing they just threw away.
+                    onSuccess: () => navigate(paths.routines, { replace: true }),
                   },
                 )
               }

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { I18nextProvider } from 'react-i18next'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -13,6 +13,7 @@ const setWorkoutStatus = vi.fn()
 const deleteWorkoutExercise = vi.fn()
 const addWorkoutExercise = vi.fn()
 const reorderWorkoutExercises = vi.fn()
+const substituteWorkoutExercise = vi.fn()
 
 vi.mock('../api/actions/fetchActiveWorkout', () => ({
   fetchActiveWorkout: () => fetchActiveWorkout(),
@@ -34,6 +35,9 @@ vi.mock('../api/actions/addWorkoutExercise', () => ({
 }))
 vi.mock('../api/actions/reorderWorkoutExercises', () => ({
   reorderWorkoutExercises: (...args: unknown[]) => reorderWorkoutExercises(...args),
+}))
+vi.mock('../api/actions/substituteWorkoutExercise', () => ({
+  substituteWorkoutExercise: (...args: unknown[]) => substituteWorkoutExercise(...args),
 }))
 vi.mock('@/core/boot/useHideSplash', () => ({ useHideSplash: () => {} }))
 
@@ -109,6 +113,7 @@ beforeEach(() => {
   deleteWorkoutExercise.mockResolvedValue(undefined)
   addWorkoutExercise.mockResolvedValue('e9')
   reorderWorkoutExercises.mockResolvedValue(undefined)
+  substituteWorkoutExercise.mockResolvedValue(undefined)
 })
 
 const renderPage = () =>
@@ -178,6 +183,36 @@ describe('LiveWorkoutPage header', () => {
     // started_at is 09:50:00, so twenty-two and a half minutes have passed.
     expect(await screen.findByText('22:34')).toBeTruthy()
     vi.useRealTimers()
+  })
+})
+
+describe('discarding a workout', () => {
+  // The page button and the dialog's action both read "Discard", so the confirmation is
+  // scoped to the dialog rather than matched by name alone.
+  const discard = async () => {
+    await userEvent.click(screen.getAllByRole('button', { name: 'Discard' })[0])
+    const dialog = await screen.findByRole('alertdialog')
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Discard' }))
+  }
+
+  it('goes back to the routines, not to a summary of what was thrown away', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout('2026-08-23T10:00:00Z'))
+    renderPage()
+    await screen.findByText('Bench')
+
+    await discard()
+
+    await vi.waitFor(() => expect(window.location.pathname).toBe('/routines'))
+  })
+
+  it('marks it abandoned, so nothing counts it as finished', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout('2026-08-23T10:00:00Z'))
+    renderPage()
+    await screen.findByText('Bench')
+
+    await discard()
+
+    await vi.waitFor(() => expect(setWorkoutStatus.mock.calls[0]).toEqual(['w1', 'abandoned']))
   })
 })
 
@@ -367,5 +402,69 @@ describe('finishing after an edit', () => {
 
     expect(updateWorkoutSet).toHaveBeenCalledWith('s1', { reps: 12 })
     await vi.waitFor(() => expect(setWorkoutStatus).toHaveBeenCalled())
+  })
+})
+
+describe('swapping an exercise', () => {
+  const renderWithPicker = () =>
+    render(
+      <I18nextProvider i18n={i18n}>
+        <LiveWorkoutPage
+          renderSubstitutePicker={({ open, onPick }) =>
+            open ? (
+              <button
+                type="button"
+                onClick={() =>
+                  onPick({
+                    id: 'x9',
+                    name: 'Dumbbell Press',
+                    tracking_format: 'weight_reps',
+                    default_rest_seconds: 75,
+                  })
+                }
+              >
+                pick a replacement
+              </button>
+            ) : null
+          }
+        />
+      </I18nextProvider>,
+      { wrapper: withProviders() },
+    )
+
+  it('swaps a planned exercise for the one picked', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderWithPicker()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Swap' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'pick a replacement' }))
+
+    await vi.waitFor(() =>
+      expect(substituteWorkoutExercise.mock.calls[0][0]).toMatchObject({
+        workoutExerciseId: 'e1',
+        exercise: { id: 'x9', name: 'Dumbbell Press' },
+      }),
+    )
+  })
+
+  it('opens no picker for an exercise with logged sets, and says why', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout('2026-08-23T10:00:00Z'))
+    renderWithPicker()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Swap' }))
+
+    expect(await screen.findByRole('alertdialog')).toBeTruthy()
+    expect(screen.getByText(/record of what you did/)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'pick a replacement' })).toBeNull()
+  })
+
+  it('writes nothing when the explanation is dismissed', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout('2026-08-23T10:00:00Z'))
+    renderWithPicker()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Swap' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Got it' }))
+
+    expect(substituteWorkoutExercise).not.toHaveBeenCalled()
   })
 })
