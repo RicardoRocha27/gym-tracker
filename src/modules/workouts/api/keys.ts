@@ -8,4 +8,5 @@ export const workoutKeys = {
    * Finishing reads the workout back, and that read must not overtake an edit.
    */
   setWrites: ['workouts', 'set-write'] as const,
+  days: (from: string, to: string) => ['workouts', 'days', from, to] as const,
 }

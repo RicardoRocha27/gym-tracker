@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useHideSplash } from '@/core/boot/useHideSplash'
 import { useWorkoutHistory } from '@/modules/workouts/api/queries/useWorkoutHistory'
 import { RecentWorkouts } from '@/modules/workouts/components/RecentWorkouts'
+import { TrainingCalendar } from '@/modules/workouts/components/TrainingCalendar'
 
 /**
  * Composed here rather than owned by a slice: home is where features are gathered, and no
@@ -24,6 +25,7 @@ export function HomeRoute() {
       <div className="flex min-h-11 items-center">
         <h1 className="text-3xl font-semibold tracking-tight">{t('home')}</h1>
       </div>
+      <TrainingCalendar />
       <RecentWorkouts />
     </div>
   )

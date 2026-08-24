@@ -85,5 +85,12 @@
   "substituteTitle": "Trocar este exercício",
   "substituteBlockedTitle": "Este exercício já tem séries registadas",
   "substituteBlockedBody": "Essas séries são o registo do que fizeste nele, por isso não pode ser trocado por outro. Adiciona o novo exercício e remove este se já terminaste.",
-  "understood": "Entendi"
+  "understood": "Entendi",
+  "calendarTitle": "Este mês",
+  "calendarPrevious": "Mês anterior",
+  "calendarNext": "Mês seguinte",
+  "calendarTrainedDays_one": "Treinaste {{count}} dia",
+  "calendarTrainedDays_other": "Treinaste {{count}} dias",
+  "calendarNoneYet": "Ainda não há treinos este mês.",
+  "calendarDayLabel": "{{date}} · {{routine}}"
 }
