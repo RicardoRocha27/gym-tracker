@@ -1,0 +1,23 @@
+{
+  "weeklyTitle": "Esta semana",
+  "setTitle": "Definir um objetivo semanal",
+  "setBody": "Quantos treinos queres fazer por semana? Uma semana falhada é reiniciada — não se perde nada.",
+  "setAction": "Definir objetivo",
+  "editAction": "Alterar",
+  "targetLabel": "Treinos por semana",
+  "save": "Guardar",
+  "saving": "A guardar",
+  "cancel": "Cancelar",
+  "pause": "Pausar",
+  "resume": "Retomar",
+  "paused": "Em pausa",
+  "pausedBody": "O teu objetivo de {{target}} por semana fica à espera de quando o quiseres de volta.",
+  "progress": "{{done}} de {{target}} treinos",
+  "met": "Objetivo cumprido — {{done}} de {{target}} treinos",
+  "beaten": "{{done}} treinos, acima do objetivo de {{target}}",
+  "remainingWithTime_one": "Falta {{count}}, com {{days}} dias por jogar",
+  "remainingWithTime_other": "Faltam {{count}}, com {{days}} dias por jogar",
+  "lastDay_one": "Falta {{count}}, e hoje é o último dia",
+  "lastDay_other": "Faltam {{count}}, e hoje é o último dia",
+  "failed": "Não foi guardado. Tenta novamente."
+}

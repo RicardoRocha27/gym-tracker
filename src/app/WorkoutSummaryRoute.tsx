@@ -1,3 +1,4 @@
+import { WeeklyGoalCard } from '@/modules/goals/components/WeeklyGoalCard'
 import { SyncRoutineActions } from '@/modules/routines/components/SyncRoutineActions'
 import { WorkoutSummaryPage } from '@/modules/workouts/components/WorkoutSummaryPage'
 
@@ -8,6 +9,7 @@ import { WorkoutSummaryPage } from '@/modules/workouts/components/WorkoutSummary
 export function WorkoutSummaryRoute() {
   return (
     <WorkoutSummaryPage
+      renderGoalProgress={() => <WeeklyGoalCard showControls={false} />}
       renderRoutineSync={({ routineId, performed, onRoutineCreated }) => (
         <SyncRoutineActions
           routineId={routineId}

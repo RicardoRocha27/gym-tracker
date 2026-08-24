@@ -104,6 +104,39 @@ export type Database = {
         }
         Relationships: []
       }
+      goals: {
+        Row: {
+          created_at: string
+          id: string
+          kind: Database["public"]["Enums"]["goal_kind"]
+          paused_at: string | null
+          period: Database["public"]["Enums"]["goal_period"]
+          target: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: Database["public"]["Enums"]["goal_kind"]
+          paused_at?: string | null
+          period: Database["public"]["Enums"]["goal_period"]
+          target: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["goal_kind"]
+          paused_at?: string | null
+          period?: Database["public"]["Enums"]["goal_period"]
+          target?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -498,6 +531,8 @@ export type Database = {
         | "strongman"
         | "cardio"
       experience_level: "beginner" | "intermediate" | "advanced"
+      goal_kind: "workout_count"
+      goal_period: "week"
       length_unit: "cm" | "in"
       tracking_format:
         | "weight_reps"
@@ -650,6 +685,8 @@ export const Constants = {
         "cardio",
       ],
       experience_level: ["beginner", "intermediate", "advanced"],
+      goal_kind: ["workout_count"],
+      goal_period: ["week"],
       length_unit: ["cm", "in"],
       tracking_format: [
         "weight_reps",

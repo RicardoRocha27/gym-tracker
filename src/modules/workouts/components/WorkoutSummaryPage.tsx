@@ -31,8 +31,11 @@ export type PerformedExercise = {
  * what happened.
  */
 export function WorkoutSummaryPage({
+  renderGoalProgress,
   renderRoutineSync,
 }: {
+  /** Goal progress, which the brief wants read at the moment a workout is finished. */
+  renderGoalProgress?: () => ReactNode
   renderRoutineSync?: (props: {
     routineId: string | undefined
     performed: PerformedExercise[]
@@ -127,6 +130,8 @@ export function WorkoutSummaryPage({
       </dl>
 
       <WorkoutPrs prs={prs ?? []} />
+
+      {justFinished && renderGoalProgress?.()}
 
       {worked.length === 0 ? (
         <p className="text-muted-foreground text-sm">{t('summaryNothingLogged')}</p>

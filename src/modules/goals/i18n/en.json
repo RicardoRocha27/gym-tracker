@@ -1,0 +1,23 @@
+{
+  "weeklyTitle": "This week",
+  "setTitle": "Set a weekly goal",
+  "setBody": "How many workouts do you want to do in a week? A week you miss just resets — nothing is lost.",
+  "setAction": "Set a goal",
+  "editAction": "Change",
+  "targetLabel": "Workouts per week",
+  "save": "Save",
+  "saving": "Saving",
+  "cancel": "Cancel",
+  "pause": "Pause",
+  "resume": "Resume",
+  "paused": "Paused",
+  "pausedBody": "Your target of {{target}} a week is waiting whenever you want it back.",
+  "progress": "{{done}} of {{target}} workouts",
+  "met": "Target met — {{done}} of {{target}} workouts",
+  "beaten": "{{done}} workouts, past a target of {{target}}",
+  "remainingWithTime_one": "{{count}} to go, with {{days}} days left",
+  "remainingWithTime_other": "{{count}} to go, with {{days}} days left",
+  "lastDay_one": "{{count}} to go, and today is the last day",
+  "lastDay_other": "{{count}} to go, and today is the last day",
+  "failed": "That did not save. Try again."
+}

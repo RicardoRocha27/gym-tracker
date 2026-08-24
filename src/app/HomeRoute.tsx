@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useHideSplash } from '@/core/boot/useHideSplash'
+import { WeeklyGoalCard } from '@/modules/goals/components/WeeklyGoalCard'
 import { useWorkoutHistory } from '@/modules/workouts/api/queries/useWorkoutHistory'
 import { RecentWorkouts } from '@/modules/workouts/components/RecentWorkouts'
 import { TrainingCalendar } from '@/modules/workouts/components/TrainingCalendar'
@@ -25,6 +26,7 @@ export function HomeRoute() {
       <div className="flex min-h-11 items-center">
         <h1 className="text-3xl font-semibold tracking-tight">{t('home')}</h1>
       </div>
+      <WeeklyGoalCard />
       <TrainingCalendar />
       <RecentWorkouts />
     </div>
