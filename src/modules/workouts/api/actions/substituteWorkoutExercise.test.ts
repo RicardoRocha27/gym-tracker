@@ -42,7 +42,6 @@ describe('substituteWorkoutExercise', () => {
         exercise_id: 'x9',
         exercise_name: 'Dumbbell Press',
         tracking_format: 'weight_reps',
-        rest_seconds: 75,
       },
     })
   })
@@ -52,14 +51,14 @@ describe('substituteWorkoutExercise', () => {
     expect(Object.keys(updates[0].row)).not.toContain('position')
   })
 
-  it('clears the planned numbers, which belonged to the other movement', async () => {
+  it('clears the numbers and re-times the sets for the new movement', async () => {
     await substituteWorkoutExercise({ workoutExerciseId: 'e1', exercise: picked })
 
     expect(updates[1]).toEqual({
       table: 'workout_sets',
       column: 'workout_exercise_id',
       id: 'e1',
-      row: { weight: null, reps: null, seconds: null },
+      row: { weight: null, reps: null, seconds: null, rest_seconds: 75 },
     })
   })
 

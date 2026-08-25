@@ -56,8 +56,16 @@ const pair = (): WorkoutDetail =>
         exercise_name: 'Bench',
         tracking_format: 'weight_reps',
         position: 1,
-        rest_seconds: 90,
-        workout_sets: [{ id: 's1', position: 1, reps: 8, is_warmup: false, completed_at: null }],
+        workout_sets: [
+          {
+            id: 's1',
+            position: 1,
+            reps: 8,
+            is_warmup: false,
+            completed_at: null,
+            rest_seconds: 90,
+          },
+        ],
       },
       {
         id: 'e2',
@@ -65,8 +73,16 @@ const pair = (): WorkoutDetail =>
         exercise_name: 'Row',
         tracking_format: 'weight_reps',
         position: 2,
-        rest_seconds: 90,
-        workout_sets: [{ id: 's2', position: 1, reps: 8, is_warmup: false, completed_at: null }],
+        workout_sets: [
+          {
+            id: 's2',
+            position: 1,
+            reps: 8,
+            is_warmup: false,
+            completed_at: null,
+            rest_seconds: 90,
+          },
+        ],
       },
     ],
   }) as unknown as WorkoutDetail
@@ -84,7 +100,6 @@ const workout = (completedAt: string | null): WorkoutDetail =>
         exercise_name: 'Bench',
         tracking_format: 'weight_reps',
         position: 1,
-        rest_seconds: 90,
         notes: null,
         workout_sets: [
           {
@@ -97,6 +112,7 @@ const workout = (completedAt: string | null): WorkoutDetail =>
             is_warmup: false,
             notes: null,
             completed_at: completedAt,
+            rest_seconds: 90,
           },
         ],
       },
@@ -513,5 +529,41 @@ describe('swapping an exercise', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Got it' }))
 
     expect(substituteWorkoutExercise).not.toHaveBeenCalled()
+  })
+})
+
+describe('the rest on a set', () => {
+  it('is shown, which it was not before', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    expect(await screen.findByLabelText('Rest')).toBeTruthy()
+    expect((screen.getByLabelText('Rest') as HTMLInputElement).value).toBe('90')
+  })
+
+  it('is written when the field is left', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    const field = await screen.findByLabelText('Rest')
+    await userEvent.clear(field)
+    await userEvent.type(field, '150')
+    await userEvent.tab()
+
+    await vi.waitFor(() =>
+      expect(updateWorkoutSet).toHaveBeenCalledWith('s1', { rest_seconds: 150 }),
+    )
+  })
+
+  it('is not lost by tapping the tick straight after typing it', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    const field = await screen.findByLabelText('Rest')
+    await userEvent.clear(field)
+    await userEvent.type(field, '150')
+    await userEvent.click(screen.getByRole('button', { name: 'Mark done' }))
+
+    expect(updateWorkoutSet).toHaveBeenCalledWith('s1', { rest_seconds: 150 })
   })
 })

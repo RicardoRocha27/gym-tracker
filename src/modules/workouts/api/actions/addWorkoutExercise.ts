@@ -14,8 +14,9 @@ export type PickedExercise = {
  * Adds an exercise to a workout already in progress -- the machine was taken, or there was
  * time for one more thing.
  *
- * Name, format and rest are snapshotted the same way starting a workout snapshots them: what
- * the session ran with should not change when the exercise row does.
+ * Name and format are snapshotted the same way starting a workout snapshots them: what the
+ * session ran with should not change when the exercise row does. The rest goes on the set,
+ * seeded from the exercise's default.
  *
  * The set is a second statement rather than part of a transaction. If it is the one that
  * fails, the exercise arrives with no sets, which the card already renders with its add-set
@@ -39,7 +40,6 @@ export async function addWorkoutExercise({
     exercise_name: exercise.name,
     tracking_format: exercise.tracking_format as WorkoutExercise['tracking_format'],
     position,
-    rest_seconds: exercise.default_rest_seconds,
   })
   if (error) throw error
 
@@ -47,6 +47,8 @@ export async function addWorkoutExercise({
     id: uuidv7(),
     workout_exercise_id: id,
     position: 1,
+    // Rest belongs to the set, and the exercise's own default is what to start it at.
+    rest_seconds: exercise.default_rest_seconds,
   })
   if (setError) throw setError
 

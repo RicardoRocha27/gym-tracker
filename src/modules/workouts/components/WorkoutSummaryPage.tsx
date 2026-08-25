@@ -6,10 +6,10 @@ import { Button } from '@/components/vendor/button'
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/vendor/empty'
 import { useHideSplash } from '@/core/boot/useHideSplash'
 import { paths } from '@/core/navigation/routes'
+import { formatDuration } from '@/lib/formatDuration'
 import { useSetWorkoutRoutine } from '../api/mutations/useSetWorkoutRoutine'
 import { useWorkout } from '../api/queries/useWorkout'
 import { useWorkoutPrs } from '../api/queries/useWorkoutPrs'
-import { formatDuration } from '../utils/formatDuration'
 import { routineState } from '../utils/routineState'
 import { summariseWorkout } from '../utils/summariseWorkout'
 import { WorkoutPrs } from './WorkoutPrs'
@@ -19,8 +19,8 @@ export type PerformedExercise = {
   exercise_id: string | null
   name: string
   tracking_format: string
-  rest_seconds: number | null
-  set_count: number
+  /** One entry per set the session held, carrying the rest that set used. */
+  sets: { rest_seconds: number | null }[]
 }
 
 /**
@@ -92,8 +92,7 @@ export function WorkoutSummaryPage({
     exercise_id: exercise.exercise_id,
     name: exercise.exercise_name,
     tracking_format: exercise.tracking_format,
-    rest_seconds: exercise.rest_seconds,
-    set_count: exercise.workout_sets.length,
+    sets: exercise.workout_sets.map((set) => ({ rest_seconds: set.rest_seconds })),
   }))
 
   return (

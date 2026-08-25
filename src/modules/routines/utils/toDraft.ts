@@ -18,7 +18,6 @@ export function routineToDraft(routine: RoutineDetail): RoutineDraft {
       exercise_id: entry.exercise_id,
       name: entry.exercise?.name ?? '',
       tracking_format: entry.exercise?.tracking_format ?? 'weight_reps',
-      rest_seconds: entry.rest_seconds,
       notes: entry.notes ?? '',
       sets: entry.routine_sets.map((set) => ({
         uid: set.id,
@@ -27,6 +26,7 @@ export function routineToDraft(routine: RoutineDetail): RoutineDraft {
         target_weight: set.target_weight === null ? null : Number(set.target_weight),
         target_seconds: set.target_seconds,
         is_warmup: set.is_warmup,
+        rest_seconds: set.rest_seconds,
       })),
     })),
   }

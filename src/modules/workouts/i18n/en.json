@@ -96,5 +96,8 @@
   "finishConfirmTitle": "Finish with sets left?",
   "finishConfirmBody_one": "{{count}} set is not ticked. It will not count towards this workout, and you cannot add it afterwards.",
   "finishConfirmBody_other": "{{count}} sets are not ticked. They will not count towards this workout, and you cannot add them afterwards.",
-  "finishAnyway": "Finish anyway"
+  "finishAnyway": "Finish anyway",
+  "restSetLabel": "Rest",
+  "restSetNone": "No rest",
+  "restSetEdit": "Rest after this set"
 }

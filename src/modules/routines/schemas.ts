@@ -29,6 +29,8 @@ export const routineSetDraftSchema = z.object({
   target_weight: z.number().min(0).max(9999).nullable(),
   target_seconds: z.number().int().min(0).max(86400).nullable(),
   is_warmup: z.boolean(),
+  /** Rest after this set. Null means none -- the last set of a routine usually wants nothing. */
+  rest_seconds: z.number().int().min(0).max(1800, 'restTooHigh').nullable(),
 })
 
 export const routineExerciseDraftSchema = z.object({
@@ -37,7 +39,6 @@ export const routineExerciseDraftSchema = z.object({
   // Carried for display and dropped before saving: the exercise's own row owns these.
   name: z.string(),
   tracking_format: z.string(),
-  rest_seconds: z.number().int().min(0).max(1800).nullable(),
   notes: z.string().trim().max(500, 'notesTooLong'),
   sets: z.array(routineSetDraftSchema).min(1, 'setRequired'),
 })
@@ -60,6 +61,7 @@ export type ValidationMessage =
   | 'notesTooLong'
   | 'setRequired'
   | 'exerciseRequired'
+  | 'restTooHigh'
 
 export const emptyRoutineDraft: RoutineDraft = {
   name: '',
@@ -68,14 +70,21 @@ export const emptyRoutineDraft: RoutineDraft = {
   exercises: [],
 }
 
-/** A set with nothing filled in, which is what "add set" produces. */
-export function newSet(): RoutineSetDraft {
+/**
+ * A set with nothing filled in but its rest, which is what "add set" produces.
+ *
+ * The rest is seeded because it is the one field that is nearly always the same as the last
+ * set's -- typing it per set would be the cost of moving rest onto sets, and it does not have
+ * to be paid.
+ */
+export function newSet(restSeconds: number | null = null): RoutineSetDraft {
   return {
     uid: uuidv7(),
     target_reps: null,
     target_weight: null,
     target_seconds: null,
     is_warmup: false,
+    rest_seconds: restSeconds,
   }
 }
 
@@ -85,10 +94,9 @@ export function newExerciseDraft(picked: PickedExercise): RoutineExerciseDraft {
     exercise_id: picked.id,
     name: picked.name,
     tracking_format: picked.tracking_format,
-    // Seeded from the exercise so a routine starts with a sensible rest rather than an empty
-    // box to fill in for every exercise.
-    rest_seconds: picked.default_rest_seconds,
     notes: '',
-    sets: [newSet()],
+    // Seeded from the exercise, so a routine starts with a sensible rest rather than an empty
+    // box on every set.
+    sets: [newSet(picked.default_rest_seconds)],
   }
 }

@@ -18,8 +18,7 @@ const resting = (completedAt: string | null, rest: number | null = 90, setId = '
       {
         id: 'e1',
         exercise_name: 'Bench',
-        rest_seconds: rest,
-        workout_sets: [{ id: setId, completed_at: completedAt }],
+        workout_sets: [{ id: setId, completed_at: completedAt, rest_seconds: rest }],
       },
     ],
   }) as unknown as WorkoutDetail

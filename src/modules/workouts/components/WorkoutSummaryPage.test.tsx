@@ -132,7 +132,7 @@ describe('offering to bring the routine in line', () => {
             element={
               <WorkoutSummaryPage
                 renderRoutineSync={({ performed }) => (
-                  <div data-testid="sync">{performed.map((e) => e.set_count).join(',')}</div>
+                  <div data-testid="sync">{performed.map((e) => e.sets.length).join(',')}</div>
                 )}
               />
             }

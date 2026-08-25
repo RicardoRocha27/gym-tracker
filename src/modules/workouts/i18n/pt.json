@@ -96,5 +96,8 @@
   "finishConfirmTitle": "Terminar com séries a faltar?",
   "finishConfirmBody_one": "{{count}} série não está marcada. Não conta para este treino, e não a podes marcar depois.",
   "finishConfirmBody_other": "{{count}} séries não estão marcadas. Não contam para este treino, e não as podes marcar depois.",
-  "finishAnyway": "Terminar mesmo assim"
+  "finishAnyway": "Terminar mesmo assim",
+  "restSetLabel": "Descanso",
+  "restSetNone": "Sem descanso",
+  "restSetEdit": "Descanso depois desta série"
 }

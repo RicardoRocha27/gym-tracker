@@ -10,8 +10,7 @@ const workout = (
     workout_exercises: exercises.map((e, i) => ({
       id: `e${i}`,
       exercise_name: e.name,
-      rest_seconds: e.rest,
-      workout_sets: e.sets.map((s) => ({ id: s.id, completed_at: s.done })),
+      workout_sets: e.sets.map((s) => ({ id: s.id, completed_at: s.done, rest_seconds: e.rest })),
     })),
   }) as unknown as WorkoutDetail
 
@@ -66,5 +65,59 @@ describe('restCandidate', () => {
     expect(restCandidate(workout([]))).toBeNull()
     expect(restCandidate(undefined)).toBeNull()
     expect(restCandidate(null)).toBeNull()
+  })
+})
+
+describe('rest that differs by set', () => {
+  const withSets = (sets: { id: string; done: string | null; rest: number | null }[]) =>
+    ({
+      id: 'w1',
+      workout_exercises: [
+        {
+          id: 'e1',
+          exercise_name: 'Squat',
+          workout_sets: sets.map((set) => ({
+            id: set.id,
+            completed_at: set.done,
+            rest_seconds: set.rest,
+          })),
+        },
+      ],
+    }) as unknown as WorkoutDetail
+
+  it('takes the rest of the set that was completed, not the exercise', () => {
+    // The heavy top set rests three minutes where the ones before it rested ninety seconds.
+    expect(
+      restCandidate(
+        withSets([
+          { id: 's1', done: '2026-08-23T10:00:00Z', rest: 90 },
+          { id: 's2', done: '2026-08-23T10:05:00Z', rest: 180 },
+        ]),
+      ),
+    ).toMatchObject({ setId: 's2', total: 180 })
+  })
+
+  it('rests nothing after a set that plans none, even if others do', () => {
+    expect(
+      restCandidate(
+        withSets([
+          { id: 's1', done: '2026-08-23T10:00:00Z', rest: 90 },
+          { id: 's2', done: '2026-08-23T10:05:00Z', rest: null },
+        ]),
+      ),
+    ).toBeNull()
+  })
+
+  it('still finds an earlier set that does rest, when the last one does not', () => {
+    // Nothing is running after the final set, but a rest partway through is still the latest
+    // one that counts.
+    expect(
+      restCandidate(
+        withSets([
+          { id: 's1', done: '2026-08-23T10:00:00Z', rest: 120 },
+          { id: 's2', done: null, rest: null },
+        ]),
+      ),
+    ).toMatchObject({ setId: 's1', total: 120 })
   })
 })

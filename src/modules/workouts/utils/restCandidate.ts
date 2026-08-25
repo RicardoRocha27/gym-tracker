@@ -18,12 +18,11 @@ export type RestCandidate = {
 export function restCandidate(workout: WorkoutDetail | null | undefined): RestCandidate | null {
   if (!workout) return null
 
-  let latest: RestCandidate | null = null
+  // Nullable total while searching: a set that plans no rest still has to win the search,
+  // because it is what ends the rest before it.
+  let latest: (Omit<RestCandidate, 'total'> & { total: number | null }) | null = null
 
   for (const exercise of workout.workout_exercises) {
-    const total = exercise.rest_seconds
-    if (!total || total <= 0) continue
-
     for (const set of exercise.workout_sets) {
       if (!set.completed_at) continue
 
@@ -32,10 +31,21 @@ export function restCandidate(workout: WorkoutDetail | null | undefined): RestCa
 
       // Finishing a set restarts the rest, even if an earlier exercise had a longer one running.
       if (!latest || completedAt > latest.completedAt) {
-        latest = { setId: set.id, label: exercise.exercise_name, completedAt, total }
+        latest = {
+          setId: set.id,
+          label: exercise.exercise_name,
+          completedAt,
+          // The set's own rest, which is the only place it lives.
+          total: set.rest_seconds,
+        }
       }
     }
   }
 
-  return latest
+  // Read off the set that was completed last, not the last one that happened to plan a rest.
+  // Ticking a set that rests for nothing ends the rest, and searching past it would leave the
+  // previous set's countdown running after the reader had moved on.
+  if (!latest?.total || latest.total <= 0) return null
+
+  return { ...latest, total: latest.total }
 }

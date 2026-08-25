@@ -192,7 +192,6 @@ export type Database = {
           id: string
           notes: string | null
           position: number
-          rest_seconds: number | null
           routine_id: string
           updated_at: string
         }
@@ -202,7 +201,6 @@ export type Database = {
           id?: string
           notes?: string | null
           position: number
-          rest_seconds?: number | null
           routine_id: string
           updated_at?: string
         }
@@ -212,7 +210,6 @@ export type Database = {
           id?: string
           notes?: string | null
           position?: number
-          rest_seconds?: number | null
           routine_id?: string
           updated_at?: string
         }
@@ -239,6 +236,7 @@ export type Database = {
           id: string
           is_warmup: boolean
           position: number
+          rest_seconds: number | null
           routine_exercise_id: string
           target_reps: number | null
           target_seconds: number | null
@@ -249,6 +247,7 @@ export type Database = {
           id?: string
           is_warmup?: boolean
           position: number
+          rest_seconds?: number | null
           routine_exercise_id: string
           target_reps?: number | null
           target_seconds?: number | null
@@ -259,6 +258,7 @@ export type Database = {
           id?: string
           is_warmup?: boolean
           position?: number
+          rest_seconds?: number | null
           routine_exercise_id?: string
           target_reps?: number | null
           target_seconds?: number | null
@@ -318,7 +318,6 @@ export type Database = {
           id: string
           notes: string | null
           position: number
-          rest_seconds: number | null
           tracking_format: Database["public"]["Enums"]["tracking_format"]
           updated_at: string
           workout_id: string
@@ -330,7 +329,6 @@ export type Database = {
           id?: string
           notes?: string | null
           position: number
-          rest_seconds?: number | null
           tracking_format: Database["public"]["Enums"]["tracking_format"]
           updated_at?: string
           workout_id: string
@@ -342,7 +340,6 @@ export type Database = {
           id?: string
           notes?: string | null
           position?: number
-          rest_seconds?: number | null
           tracking_format?: Database["public"]["Enums"]["tracking_format"]
           updated_at?: string
           workout_id?: string
@@ -374,6 +371,7 @@ export type Database = {
           notes: string | null
           position: number
           reps: number | null
+          rest_seconds: number | null
           rpe: number | null
           seconds: number | null
           updated_at: string
@@ -389,6 +387,7 @@ export type Database = {
           notes?: string | null
           position: number
           reps?: number | null
+          rest_seconds?: number | null
           rpe?: number | null
           seconds?: number | null
           updated_at?: string
@@ -404,6 +403,7 @@ export type Database = {
           notes?: string | null
           position?: number
           reps?: number | null
+          rest_seconds?: number | null
           rpe?: number | null
           seconds?: number | null
           updated_at?: string

@@ -18,8 +18,7 @@ export function WorkoutSummaryRoute() {
             exercise_id: exercise.exercise_id,
             name: exercise.name,
             tracking_format: exercise.tracking_format,
-            rest_seconds: exercise.rest_seconds,
-            set_count: exercise.set_count,
+            sets: exercise.sets.map((set) => ({ rest_seconds: set.rest_seconds })),
           }))}
         />
       )}

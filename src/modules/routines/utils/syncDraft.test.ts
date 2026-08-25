@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { RoutineDraft } from '../schemas'
 import { draftDiffers, type PerformedExercise, syncDraft } from './syncDraft'
 
+const REST = 90
+
 const draft = (
   exercises: { id: string; sets: (number | null)[] }[],
   name = 'Push',
@@ -22,17 +24,21 @@ const draft = (
       target_weight: weight,
       target_seconds: null,
       is_warmup: false,
+      rest_seconds: REST,
     })),
   })),
 })
 
-const performed = (exercises: { id: string | null; sets: number }[]): PerformedExercise[] =>
+const performed = (
+  exercises: { id: string | null; sets: number; rest?: number | null }[],
+): PerformedExercise[] =>
   exercises.map((exercise) => ({
     exercise_id: exercise.id,
     name: `Exercise ${exercise.id}`,
     tracking_format: 'weight_reps',
-    rest_seconds: 60,
-    set_count: exercise.sets,
+    sets: Array.from({ length: exercise.sets }, () => ({
+      rest_seconds: exercise.rest === undefined ? REST : exercise.rest,
+    })),
   }))
 
 const shape = (result: RoutineDraft) =>
@@ -239,5 +245,45 @@ describe('never emptying a routine', () => {
         ]),
       ),
     ).toBe(true)
+  })
+})
+
+describe('rest, now per set', () => {
+  it('is carried from the session, set by set', () => {
+    const result = syncDraft(draft([{ id: 'a', sets: [60, 60] }]), [
+      {
+        exercise_id: 'a',
+        name: 'Exercise a',
+        tracking_format: 'weight_reps',
+        sets: [{ rest_seconds: 60 }, { rest_seconds: 180 }],
+      },
+    ])
+
+    expect(result.exercises[0].sets.map((set) => set.rest_seconds)).toEqual([60, 180])
+  })
+
+  it('keeps the targets while taking the rests', () => {
+    const result = syncDraft(draft([{ id: 'a', sets: [60, 80] }]), [
+      {
+        exercise_id: 'a',
+        name: 'Exercise a',
+        tracking_format: 'weight_reps',
+        sets: [{ rest_seconds: 60 }, { rest_seconds: 180 }],
+      },
+    ])
+
+    expect(result.exercises[0].sets.map((set) => set.target_weight)).toEqual([60, 80])
+  })
+
+  it('is a reason to offer, since the sync writes it', () => {
+    expect(
+      draftDiffers(draft([{ id: 'a', sets: [60] }]), performed([{ id: 'a', sets: 1, rest: 150 }])),
+    ).toBe(true)
+  })
+
+  it('is not a difference when every set agrees', () => {
+    expect(draftDiffers(draft([{ id: 'a', sets: [60] }]), performed([{ id: 'a', sets: 1 }]))).toBe(
+      false,
+    )
   })
 })

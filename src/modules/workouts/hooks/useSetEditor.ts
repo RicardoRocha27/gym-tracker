@@ -2,12 +2,13 @@ import { useState } from 'react'
 import type { SetPatch } from '../api/actions/updateWorkoutSet'
 import type { WorkoutSet } from '../api/types'
 
-type Draft = Pick<WorkoutSet, 'weight' | 'reps' | 'seconds'>
+type Draft = Pick<WorkoutSet, 'weight' | 'reps' | 'seconds' | 'rest_seconds'>
 
 const draftOf = (set: Draft): Draft => ({
   weight: set.weight === null ? null : Number(set.weight),
   reps: set.reps,
   seconds: set.seconds,
+  rest_seconds: set.rest_seconds,
 })
 
 /**

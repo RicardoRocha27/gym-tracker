@@ -19,8 +19,7 @@ const performed: PerformedExercise[] = [
     exercise_id: 'a',
     name: 'Bench',
     tracking_format: 'weight_reps',
-    rest_seconds: 90,
-    set_count: 3,
+    sets: [{ rest_seconds: 90 }, { rest_seconds: 90 }, { rest_seconds: 90 }],
   },
 ]
 

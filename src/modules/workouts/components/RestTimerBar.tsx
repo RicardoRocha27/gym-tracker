@@ -1,7 +1,7 @@
 import { Plus, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { formatDuration } from '@/lib/formatDuration'
 import { cn } from '@/lib/utils'
-import { formatDuration } from '../utils/formatDuration'
 
 /**
  * Sits above the bottom navigation, where a resting reader can see it without holding the

@@ -84,5 +84,9 @@
   "syncCreated": "New routine saved.",
   "syncFailed": "The routine did not save. Try again.",
   "syncNewTitle": "Save as a new routine",
-  "syncNewConfirm": "Save"
+  "syncNewConfirm": "Save",
+  "restTooHigh": "Rest cannot be longer than 30 minutes",
+  "restSame": "Rest {{seconds}}s between sets",
+  "restVaries": "Rest varies by set",
+  "restNoneAll": "No rest"
 }

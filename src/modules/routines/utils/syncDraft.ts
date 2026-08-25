@@ -9,14 +9,16 @@ export type PerformedExercise = {
   exercise_id: string | null
   name: string
   tracking_format: string
-  rest_seconds: number | null
-  /** Sets the session held, whether or not they were ticked -- this is structure, not a log. */
-  set_count: number
+  /**
+   * The sets the session held, whether or not they were ticked -- this is structure, not a log.
+   * One entry each, carrying the rest that set planned.
+   */
+  sets: { rest_seconds: number | null }[]
 }
 
 /** Only what a routine can plan with: an exercise that still exists, and at least one set. */
 function plannable(performed: PerformedExercise[]) {
-  return performed.filter((exercise) => exercise.exercise_id !== null && exercise.set_count > 0)
+  return performed.filter((exercise) => exercise.exercise_id !== null && exercise.sets.length > 0)
 }
 
 /**
@@ -38,32 +40,37 @@ export function syncDraft(draft: RoutineDraft, performed: PerformedExercise[]): 
     const index = available.findIndex((existing) => existing.exercise_id === exercise.exercise_id)
     const existing = index === -1 ? null : available.splice(index, 1)[0]
 
-    if (!existing) {
-      const added = newExerciseDraft({
+    const base =
+      existing ??
+      newExerciseDraft({
         id: exercise.exercise_id as string,
         name: exercise.name,
         tracking_format: exercise.tracking_format,
-        default_rest_seconds: exercise.rest_seconds ?? 0,
+        // Rest comes from the session's own sets below, so there is nothing to seed from here.
+        default_rest_seconds: 0,
       })
-      return { ...added, sets: resize(added.sets, exercise.set_count) }
-    }
 
-    return { ...existing, sets: resize(existing.sets, exercise.set_count) }
+    return { ...base, sets: resize(base.sets, exercise.sets) }
   })
 
   return { ...draft, exercises }
 }
 
-/** Trims from the end, and extends by repeating the last set's targets. */
-function resize(sets: RoutineSetDraft[], count: number): RoutineSetDraft[] {
-  if (count <= sets.length) return sets.slice(0, count)
-
+/**
+ * As many sets as the session held, each keeping the targets planned for it and taking the rest
+ * the session used. Trims from the end; extends by repeating the last set's targets.
+ */
+function resize(
+  sets: RoutineSetDraft[],
+  performed: { rest_seconds: number | null }[],
+): RoutineSetDraft[] {
   const seed = sets.at(-1)
-  const added = Array.from({ length: count - sets.length }, () =>
-    seed ? { ...seed, uid: newSet().uid } : newSet(),
-  )
 
-  return [...sets, ...added]
+  return performed.map((set, index) => {
+    const existing = sets[index] ?? (seed ? { ...seed, uid: newSet().uid } : newSet())
+
+    return { ...existing, rest_seconds: set.rest_seconds }
+  })
 }
 
 /**
@@ -85,7 +92,10 @@ export function draftDiffers(draft: RoutineDraft, performed: PerformedExercise[]
   return wanted.some((exercise, index) => {
     const existing = draft.exercises[index]
     return (
-      existing.exercise_id !== exercise.exercise_id || existing.sets.length !== exercise.set_count
+      existing.exercise_id !== exercise.exercise_id ||
+      existing.sets.length !== exercise.sets.length ||
+      // Rest is carried, so a set that rests differently is a reason to offer.
+      exercise.sets.some((set, i) => existing.sets[i]?.rest_seconds !== set.rest_seconds)
     )
   })
 }

@@ -29,7 +29,7 @@ describe('addWorkoutExercise', () => {
     failures = {}
   })
 
-  it('snapshots the name, format and rest onto the workout', async () => {
+  it('snapshots the name and format onto the workout', async () => {
     await addWorkoutExercise({ workoutId: 'w1', exercise: picked, position: 4 })
 
     expect(inserts[0]).toMatchObject({
@@ -40,7 +40,6 @@ describe('addWorkoutExercise', () => {
         exercise_name: 'Cable Fly',
         tracking_format: 'weight_reps',
         position: 4,
-        rest_seconds: 60,
       },
     })
   })
@@ -57,6 +56,13 @@ describe('addWorkoutExercise', () => {
       table: 'workout_sets',
       row: { workout_exercise_id: id, position: 1 },
     })
+  })
+
+  it('puts the rest on the set, seeded from the exercise default', async () => {
+    await addWorkoutExercise({ workoutId: 'w1', exercise: picked, position: 1 })
+
+    expect(inserts[0].row).not.toHaveProperty('rest_seconds')
+    expect(inserts[1].row).toMatchObject({ rest_seconds: 60 })
   })
 
   it('throws without adding a set when the exercise itself is refused', async () => {

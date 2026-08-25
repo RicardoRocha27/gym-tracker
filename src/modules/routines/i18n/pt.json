@@ -84,5 +84,9 @@
   "syncCreated": "Nova rotina guardada.",
   "syncFailed": "A rotina não foi guardada. Tenta novamente.",
   "syncNewTitle": "Guardar como nova rotina",
-  "syncNewConfirm": "Guardar"
+  "syncNewConfirm": "Guardar",
+  "restTooHigh": "O descanso não pode passar de 30 minutos",
+  "restSame": "Descanso de {{seconds}}s entre séries",
+  "restVaries": "Descanso varia por série",
+  "restNoneAll": "Sem descanso"
 }

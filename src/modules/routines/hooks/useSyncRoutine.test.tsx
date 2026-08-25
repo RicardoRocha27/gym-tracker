@@ -30,6 +30,7 @@ const routine = (exerciseIds: string[]) => ({
         target_weight: '60',
         target_seconds: null,
         is_warmup: false,
+        rest_seconds: 90,
       },
     ],
   })),
@@ -40,8 +41,7 @@ const performed = (specs: { id: string | null; sets: number }[]): PerformedExerc
     exercise_id: spec.id,
     name: spec.id ?? 'gone',
     tracking_format: 'weight_reps',
-    rest_seconds: 60,
-    set_count: spec.sets,
+    sets: Array.from({ length: spec.sets }, () => ({ rest_seconds: 90 })),
   }))
 
 const render = (

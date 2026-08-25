@@ -1,5 +1,5 @@
+import { formatDuration } from '@/lib/formatDuration'
 import type { PrKind } from '../api/actions/fetchWorkoutPrs'
-import { formatDuration } from './formatDuration'
 
 /** Rounded to one decimal: plates come in halves, and an estimate to four places is false. */
 const round = (value: number) => Math.round(value * 10) / 10

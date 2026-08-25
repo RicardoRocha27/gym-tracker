@@ -8,6 +8,7 @@ import { paths } from '@/core/navigation/routes'
 import { cn } from '@/lib/utils'
 import { useRoutine } from '../api/queries/useRoutine'
 import { dayLabelKeys, isIsoWeekday } from '../utils/dayLabels'
+import { describeRest } from '../utils/describeRest'
 import { formatSet } from '../utils/formatSet'
 import { RoutineActions } from './RoutineActions'
 
@@ -106,11 +107,7 @@ export function RoutineDetailPage({
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <h2 className="font-semibold break-words">{entry.exercise?.name}</h2>
-                  {entry.rest_seconds !== null && (
-                    <p className="text-muted-foreground text-xs">
-                      {t('restEvery', { seconds: entry.rest_seconds })}
-                    </p>
-                  )}
+                  <RestSummary sets={entry.routine_sets} />
                 </div>
                 <ChevronRight className="text-muted-foreground size-4 shrink-0" aria-hidden />
               </div>
@@ -147,5 +144,19 @@ export function RoutineDetailPage({
         ))}
       </ol>
     </div>
+  )
+}
+
+/** One line for the exercise's rests, whether they agree or not. */
+function RestSummary({ sets }: { sets: { rest_seconds: number | null }[] }) {
+  const { t } = useTranslation('routines')
+  const rest = describeRest(sets)
+
+  if (rest.kind === 'none') return null
+
+  return (
+    <p className="text-muted-foreground text-xs">
+      {rest.kind === 'same' ? t('restSame', { seconds: rest.seconds }) : t('restVaries')}
+    </p>
   )
 }

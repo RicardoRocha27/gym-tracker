@@ -16,13 +16,13 @@ export async function saveRoutine(draft: RoutineDraft, id?: string) {
     target_day: draft.target_day,
     exercises: draft.exercises.map((exercise) => ({
       exercise_id: exercise.exercise_id,
-      rest_seconds: exercise.rest_seconds,
       notes: exercise.notes,
       sets: exercise.sets.map((set) => ({
         target_reps: set.target_reps,
         target_weight: set.target_weight,
         target_seconds: set.target_seconds,
         is_warmup: set.is_warmup,
+        rest_seconds: set.rest_seconds,
       })),
     })),
   }

@@ -2,6 +2,7 @@ import { ChevronDown, ChevronUp, Plus, Trash2, X } from 'lucide-react'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NumberField } from '@/components/molecules/NumberField'
+import { RestField } from '@/components/molecules/RestField'
 import { Button } from '@/components/vendor/button'
 import { Textarea } from '@/components/vendor/textarea'
 import { cn } from '@/lib/utils'
@@ -68,70 +69,83 @@ export function RoutineExerciseEditor({
 
       <ol className="flex flex-col gap-2">
         {exercise.sets.map((set, setIndex) => (
-          <li key={set.uid} className="flex items-end gap-2">
-            <span
-              className={cn(
-                'w-5 shrink-0 pb-2.5 text-center text-xs font-semibold tabular-nums',
-                set.is_warmup ? 'text-primary' : 'text-muted-foreground',
+          <li key={set.uid} className="flex flex-col gap-2">
+            <div className="flex items-end gap-2">
+              <span
+                className={cn(
+                  'w-5 shrink-0 pb-2.5 text-center text-xs font-semibold tabular-nums',
+                  set.is_warmup ? 'text-primary' : 'text-muted-foreground',
+                )}
+              >
+                {set.is_warmup ? t('warmupShort') : setIndex + 1}
+              </span>
+
+              {inputs.reps && (
+                <NumberField
+                  label={t('reps')}
+                  value={set.target_reps}
+                  max={1000}
+                  onChange={(target_reps) => patchSet(setIndex, { target_reps })}
+                />
               )}
-            >
-              {set.is_warmup ? t('warmupShort') : setIndex + 1}
-            </span>
-
-            {inputs.reps && (
-              <NumberField
-                label={t('reps')}
-                value={set.target_reps}
-                max={1000}
-                onChange={(target_reps) => patchSet(setIndex, { target_reps })}
-              />
-            )}
-            {inputs.weight && (
-              <NumberField
-                label={t('weight')}
-                value={set.target_weight}
-                max={9999}
-                step={0.5}
-                onChange={(target_weight) => patchSet(setIndex, { target_weight })}
-              />
-            )}
-            {inputs.seconds && (
-              <NumberField
-                label={t('seconds')}
-                value={set.target_seconds}
-                max={86400}
-                onChange={(target_seconds) => patchSet(setIndex, { target_seconds })}
-              />
-            )}
-
-            {/* Labelled rather than an icon: a flame does not say "warm-up", and the only
-                explanation was an invisible aria-label. The W matches what the set number
-                becomes, so the control and its effect read as the same thing. */}
-            <button
-              type="button"
-              aria-pressed={set.is_warmup}
-              onClick={() => patchSet(setIndex, { is_warmup: !set.is_warmup })}
-              title={t('warmup')}
-              className={cn(
-                'h-10 shrink-0 rounded-full px-3 text-xs font-semibold transition-colors',
-                set.is_warmup
-                  ? 'bg-primary/15 text-primary'
-                  : 'text-muted-foreground hover:text-foreground bg-white/5',
+              {inputs.weight && (
+                <NumberField
+                  label={t('weight')}
+                  value={set.target_weight}
+                  max={9999}
+                  step={0.5}
+                  onChange={(target_weight) => patchSet(setIndex, { target_weight })}
+                />
               )}
-            >
-              <span className="sm:hidden">{t('warmupShort')}</span>
-              <span className="hidden sm:inline">{t('warmup')}</span>
-            </button>
+              {inputs.seconds && (
+                <NumberField
+                  label={t('seconds')}
+                  value={set.target_seconds}
+                  max={86400}
+                  onChange={(target_seconds) => patchSet(setIndex, { target_seconds })}
+                />
+              )}
 
-            <IconButton
-              label={t('removeSet')}
-              disabled={exercise.sets.length === 1}
-              onClick={() =>
-                onChange({ ...exercise, sets: exercise.sets.filter((_, i) => i !== setIndex) })
-              }
-            >
-              <X className="size-4" aria-hidden />
-            </IconButton>
+              {/* Labelled rather than an icon: a flame does not say "warm-up", and the only
+                  explanation was an invisible aria-label. The W matches what the set number
+                  becomes, so the control and its effect read as the same thing. */}
+              <button
+                type="button"
+                aria-pressed={set.is_warmup}
+                onClick={() => patchSet(setIndex, { is_warmup: !set.is_warmup })}
+                title={t('warmup')}
+                className={cn(
+                  'h-10 shrink-0 rounded-full px-3 text-xs font-semibold transition-colors',
+                  set.is_warmup
+                    ? 'bg-primary/15 text-primary'
+                    : 'text-muted-foreground hover:text-foreground bg-white/5',
+                )}
+              >
+                <span className="sm:hidden">{t('warmupShort')}</span>
+                <span className="hidden sm:inline">{t('warmup')}</span>
+              </button>
+
+              <IconButton
+                label={t('removeSet')}
+                disabled={exercise.sets.length === 1}
+                onClick={() =>
+                  onChange({ ...exercise, sets: exercise.sets.filter((_, i) => i !== setIndex) })
+                }
+              >
+                <X className="size-4" aria-hidden />
+              </IconButton>
+            </div>
+
+            {/* Below the targets rather than beside them: a fourth field on the row left every
+                one of them too narrow to read on a phone. Aligned with the set number rather
+                than indented under the inputs: it belongs to the set, not to the reps. Same
+                field the live workout edits, so the two read alike. */}
+            <RestField
+              label={t('restLabel')}
+              noneLabel={t('restNoneAll')}
+              value={set.rest_seconds}
+              onChange={(rest_seconds) => patchSet(setIndex, { rest_seconds })}
+            />
           </li>
         ))}
       </ol>
@@ -142,21 +156,18 @@ export function RoutineExerciseEditor({
         type="button"
         variant="secondary"
         className="h-10 rounded-full"
-        onClick={() => onChange({ ...exercise, sets: [...exercise.sets, newSet()] })}
+        onClick={() =>
+          onChange({
+            ...exercise,
+            // Carried from the set before it: rest is the one field that is nearly always the
+            // same as the last, and moving it onto sets should not mean typing it on each.
+            sets: [...exercise.sets, newSet(exercise.sets.at(-1)?.rest_seconds ?? null)],
+          })
+        }
       >
         <Plus className="size-4" aria-hidden />
         {t('addSet')}
       </Button>
-
-      <div className="flex items-end gap-3">
-        <NumberField
-          label={`${t('restLabel')} (${t('restUnit')})`}
-          value={exercise.rest_seconds}
-          max={1800}
-          onChange={(rest_seconds) => onChange({ ...exercise, rest_seconds })}
-          className="max-w-28"
-        />
-      </div>
 
       <div className="flex flex-col gap-1">
         <label

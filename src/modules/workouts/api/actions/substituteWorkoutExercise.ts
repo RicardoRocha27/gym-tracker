@@ -27,14 +27,20 @@ export async function substituteWorkoutExercise({
       exercise_id: exercise.id,
       exercise_name: exercise.name,
       tracking_format: exercise.tracking_format as WorkoutExercise['tracking_format'],
-      rest_seconds: exercise.default_rest_seconds,
     })
     .eq('id', workoutExerciseId)
   if (error) throw error
 
   const { error: setsError } = await supabase
     .from('workout_sets')
-    .update({ weight: null, reps: null, seconds: null })
+    .update({
+      weight: null,
+      reps: null,
+      seconds: null,
+      // The rest follows the new movement, for the same reason the weight does not follow the
+      // old one: it was a decision about a different exercise.
+      rest_seconds: exercise.default_rest_seconds,
+    })
     .eq('workout_exercise_id', workoutExerciseId)
   if (setsError) throw setsError
 }
