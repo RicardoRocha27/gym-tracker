@@ -92,5 +92,9 @@
   "calendarTrainedDays_one": "Trained {{count}} day",
   "calendarTrainedDays_other": "Trained {{count}} days",
   "calendarNoneYet": "No sessions this month yet.",
-  "calendarDayLabel": "{{date}} · {{routine}}"
+  "calendarDayLabel": "{{date}} · {{routine}}",
+  "finishConfirmTitle": "Finish with sets left?",
+  "finishConfirmBody_one": "{{count}} set is not ticked. It will not count towards this workout, and you cannot add it afterwards.",
+  "finishConfirmBody_other": "{{count}} sets are not ticked. They will not count towards this workout, and you cannot add them afterwards.",
+  "finishAnyway": "Finish anyway"
 }

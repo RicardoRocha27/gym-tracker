@@ -69,6 +69,7 @@ export function LiveWorkoutPage({
   const [discarding, setDiscarding] = useState(false)
   const [removingExerciseId, setRemovingExerciseId] = useState<string | null>(null)
   const [substitutingId, setSubstitutingId] = useState<string | null>(null)
+  const [confirmingFinish, setConfirmingFinish] = useState(false)
   const [blockedName, setBlockedName] = useState<string | null>(null)
   const { data: workout, isPending } = useActiveWorkout()
   const status = useSetWorkoutStatus()
@@ -115,6 +116,23 @@ export function LiveWorkoutPage({
   }
 
   const counts = countSets(workout)
+  const unticked = counts.total - counts.done
+
+  const finish = () =>
+    status.mutate(
+      { id: workout.id, status: 'completed' },
+      {
+        onSuccess: () =>
+          navigate(`${paths.workouts}/${workout.id}`, {
+            replace: true,
+            // Marks this as the session that just ended. The summary is also how a past
+            // workout is read, and offering to rewrite a routine from one of those would
+            // change the plan from a session long finished. Discarding deliberately does not
+            // set it: that session did not happen.
+            state: { justFinished: true },
+          }),
+      },
+    )
 
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-5 p-6">
@@ -226,22 +244,7 @@ export function LiveWorkoutPage({
           size="lg"
           className="h-13 rounded-full"
           disabled={status.isPending || savingSets}
-          onClick={() =>
-            status.mutate(
-              { id: workout.id, status: 'completed' },
-              {
-                onSuccess: () =>
-                  navigate(`${paths.workouts}/${workout.id}`, {
-                    replace: true,
-                    // Marks this as the session that just ended. The summary is also how a
-                    // past workout is read, and offering to rewrite a routine from one of
-                    // those would change the plan from a session long finished. Discarding
-                    // deliberately does not set it: that session did not happen.
-                    state: { justFinished: true },
-                  }),
-              },
-            )
-          }
+          onClick={() => (unticked > 0 ? setConfirmingFinish(true) : finish())}
         >
           {status.isPending || savingSets ? t('finishing') : t('finish')}
         </Button>
@@ -265,6 +268,31 @@ export function LiveWorkoutPage({
           onDismiss={rest.dismiss}
         />
       )}
+
+      {/* Finishing is the one action here that cannot be taken back: an abandoned set cannot
+          be ticked afterwards. Asked only when there is something to lose, so a workout done
+          as planned is still one tap. */}
+      <AlertDialog open={confirmingFinish} onOpenChange={setConfirmingFinish}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('finishConfirmTitle')}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t('finishConfirmBody', { count: unticked })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                setConfirmingFinish(false)
+                finish()
+              }}
+            >
+              {t('finishAnyway')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog
         open={blockedName !== null}

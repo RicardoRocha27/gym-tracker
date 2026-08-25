@@ -216,6 +216,51 @@ describe('discarding a workout', () => {
   })
 })
 
+describe('finishing with sets left', () => {
+  it('asks before finishing when a set is still unticked', async () => {
+    // The fixture's one set is not done.
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Finish workout' }))
+
+    expect(await screen.findByRole('alertdialog')).toBeTruthy()
+    expect(screen.getByText(/1 set is not ticked/)).toBeTruthy()
+    expect(setWorkoutStatus).not.toHaveBeenCalled()
+  })
+
+  it('finishes once that is confirmed', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Finish workout' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Finish anyway' }))
+
+    await vi.waitFor(() => expect(setWorkoutStatus.mock.calls[0]).toEqual(['w1', 'completed']))
+  })
+
+  it('goes nowhere when the question is declined', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout(null))
+    renderPage()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Finish workout' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Cancel' }))
+
+    expect(setWorkoutStatus).not.toHaveBeenCalled()
+    expect(window.location.pathname).not.toBe('/workouts/w1')
+  })
+
+  it('does not ask when every set is done, so a finished workout is one tap', async () => {
+    fetchActiveWorkout.mockResolvedValue(workout('2026-08-23T10:00:00Z'))
+    renderPage()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Finish workout' }))
+
+    expect(screen.queryByRole('alertdialog')).toBeNull()
+    await vi.waitFor(() => expect(setWorkoutStatus).toHaveBeenCalled())
+  })
+})
+
 describe('finishing a workout', () => {
   it('lands on the summary, so the workout does not just disappear', async () => {
     fetchActiveWorkout.mockResolvedValue(workout('2026-08-23T10:00:00Z'))
@@ -399,6 +444,8 @@ describe('finishing after an edit', () => {
     await userEvent.tab()
 
     await userEvent.click(screen.getByRole('button', { name: 'Finish workout' }))
+    // The set was never ticked, so finishing asks first.
+    await userEvent.click(await screen.findByRole('button', { name: 'Finish anyway' }))
 
     expect(updateWorkoutSet).toHaveBeenCalledWith('s1', { reps: 12 })
     await vi.waitFor(() => expect(setWorkoutStatus).toHaveBeenCalled())
