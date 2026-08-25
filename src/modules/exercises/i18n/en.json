@@ -107,5 +107,9 @@
   "customOnly": "My exercises only",
   "pickerTitle": "Add an exercise",
   "pickerHint": "Search your library",
-  "pickerEmpty": "No exercises match"
+  "pickerEmpty": "No exercises match",
+  "pickerCreateNamed": "Create “{{name}}”",
+  "pickerCreateNew": "Create a new exercise",
+  "pickerCreateTitle": "New exercise",
+  "pickerBackToSearch": "Back to search"
 }

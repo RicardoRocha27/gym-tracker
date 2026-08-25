@@ -107,5 +107,9 @@
   "customOnly": "Apenas os meus exercícios",
   "pickerTitle": "Adicionar exercício",
   "pickerHint": "Procure na sua biblioteca",
-  "pickerEmpty": "Nenhum exercício corresponde"
+  "pickerEmpty": "Nenhum exercício corresponde",
+  "pickerCreateNamed": "Criar “{{name}}”",
+  "pickerCreateNew": "Criar um novo exercício",
+  "pickerCreateTitle": "Novo exercício",
+  "pickerBackToSearch": "Voltar à pesquisa"
 }
